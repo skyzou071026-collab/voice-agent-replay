@@ -1,0 +1,16 @@
+{
+  "_comment": "槽位问题库：每轮只允许追问一个缺失槽位（RULE SLOT_ASK）。ids 与 case JSON 的 rounds[].required_slot 对应。",
+  "order_id": "Could you give me the order number so I can pull up the record?",
+  "symptom_detail": "Can you describe exactly where the damage is and how it looks?",
+  "impact": "Is the unit completely unusable right now, and since when?",
+  "consent": "Would you like me to arrange that replacement today?",
+  "address_confirm": "Can you confirm the delivery address and a reachable phone number?",
+  "purchase_date": "Do you remember the purchase date, roughly?",
+  "error_message": "What is the exact error message on screen?",
+  "router_model": "Which router model is the laptop connecting to?",
+  "usage_scene": "How many people need to use it at the same time?",
+  "budget": "Do you have a budget range in mind?",
+  "timeline": "When do you need it delivered by?",
+  "tracking": "Do you have the tracking number from the confirmation email?",
+  "recap": "Let me read that back to you."
+}

@@ -1,0 +1,388 @@
+{
+  "case": {
+    "id": "case_02",
+    "title": "笔记本 Wi-Fi 反复掉线 · 技术排障",
+    "type": "Technical Issue",
+    "sentiment": "Frustrated",
+    "caller": {
+      "name": "Maria Rodriguez",
+      "order": "987654",
+      "product": "LAP-2110"
+    },
+    "audio": "audio/call_recording_03.wav",
+    "source": {
+      "dataset": "Customer Call Center Dataset + Analysis (Rafaqat Khan)",
+      "file": "call_recording_03.wav",
+      "license": "CC BY 4.0",
+      "url": "https://www.kaggle.com/datasets/rafaqatkhan608/customer-call-center-dataset-analysis"
+    },
+    "audio_note": "第 1 轮为用户原始来电录音；第 2–6 轮为脚本化追问，无对应录音。",
+    "lang": "en",
+    "audio_duration_ms": 24450,
+    "warnings": []
+  },
+  "prompt_version": "v1",
+  "rules": [],
+  "streaming": false,
+  "profile": {
+    "_comment": "响应管线延迟模型。离线 MockLLM 用它注入可信的 TTFT / TTS 时序；接入真实模型（--llm api）时这些值被实测值替代。数值按 2026 年国内一线语音客服管线标定（ASR 终结 70ms、首包 TTS 130ms、逐词合成 340ms/词）。",
+    "asr_finalize_ms": 70,
+    "llm_ttft_base_ms": 205,
+    "llm_prefill_ms_per_token": 0.055,
+    "llm_decode_ms_per_token": 2.1,
+    "tts_first_chunk_ms": 130,
+    "tts_ms_per_spoken_word": 300,
+    "inter_chunk_gap_ms": 140,
+    "nonstream_tts_ms_per_word": 45,
+    "nonstream_buffer_ms": 520,
+    "jitter_ms_min": 25,
+    "jitter_ms_max": 75,
+    "dead_air_threshold_ms": 800,
+    "target_first_audio_ms": 700,
+    "target_effective_ms": 2000
+  },
+  "rounds": [
+    {
+      "n": 1,
+      "user": "Hi, this is Maria Rodriguez. I am having trouble with my LAP-2110 laptop, order number 987654. The Wi-Fi keeps disconnecting and I cannot get a stable connection.",
+      "user_dur_ms": 24450,
+      "user_dur_source": "audio",
+      "intent": "identity_and_need",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "identity_and_need",
+        "score": 7.55,
+        "lex_score": 3.6,
+        "margin": 3.15,
+        "evidence": [
+          "this is",
+          "having trouble",
+          "trouble with"
+        ],
+        "confidence": "high",
+        "prior_applied": "identity_and_need",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "identity_and_need",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "Sorry you're stuck on this. I can see order 987654 for a LAP-2110, so the unit is still in its 12-month warranty.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 1951,
+          "end_ms": 8551
+        }
+      ],
+      "silence_ms": 1951,
+      "first_audio_ms": 1951,
+      "effective_ms": 1951,
+      "dead_air": true,
+      "required_slot": "purchase_date",
+      "slot_asked": [],
+      "slot_na": false,
+      "slot_ok": false,
+      "covered": [
+        "apology",
+        "record"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/call_recording_03.wav",
+        "dur_ms": 24450,
+        "source": "recording"
+      }
+    },
+    {
+      "n": 2,
+      "user": "I bought it about two months ago. I have restarted it many times and checked my router, but everything else on the network works fine.",
+      "user_dur_ms": 7500,
+      "user_dur_source": "estimate",
+      "intent": "fact_check",
+      "intent_confidence": "low",
+      "intent_detail": {
+        "intent": "fact_check",
+        "score": 0.35,
+        "lex_score": 0.0,
+        "margin": 1.85,
+        "evidence": [],
+        "confidence": "low",
+        "prior_applied": "fact_check",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "fact_check",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "Since other devices hold the connection, the fault is most likely the laptop's wireless adapter driver, not the router.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 1823,
+          "end_ms": 7523
+        }
+      ],
+      "silence_ms": 1823,
+      "first_audio_ms": 1823,
+      "effective_ms": 1823,
+      "dead_air": true,
+      "required_slot": "symptom_detail",
+      "slot_asked": [],
+      "slot_na": false,
+      "slot_ok": false,
+      "covered": [
+        "narrow"
+      ],
+      "missing": [
+        "first_test"
+      ],
+      "answer_ok": false,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_02/user_r2.mp3",
+        "dur_ms": 7560,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 3,
+      "user": "It happens in the living room, but when I sit next to the router it seems to stay connected longer.",
+      "user_dur_ms": 6000,
+      "user_dur_source": "estimate",
+      "intent": "issue_clarify",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "issue_clarify",
+        "score": 5.15,
+        "lex_score": 2.4,
+        "margin": 5.15,
+        "evidence": [
+          "it happens",
+          "when i"
+        ],
+        "confidence": "high",
+        "prior_applied": "issue_clarify",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "issue_clarify",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "That pattern points to signal strength or band steering rather than a dead adapter.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 1535,
+          "end_ms": 5735
+        }
+      ],
+      "silence_ms": 1535,
+      "first_audio_ms": 1535,
+      "effective_ms": 1535,
+      "dead_air": true,
+      "required_slot": "router_model",
+      "slot_asked": [],
+      "slot_na": false,
+      "slot_ok": false,
+      "covered": [
+        "signal"
+      ],
+      "missing": [
+        "band"
+      ],
+      "answer_ok": false,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_02/user_r3.mp3",
+        "dur_ms": 5436,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 4,
+      "user": "It is a dual-band router from my building. So what do you want me to do now?",
+      "user_dur_ms": 5100,
+      "user_dur_source": "estimate",
+      "intent": "resolution",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "resolution",
+        "score": 5.95,
+        "lex_score": 2.8,
+        "margin": 5.95,
+        "evidence": [
+          "what do you want me to",
+          "so what"
+        ],
+        "confidence": "high",
+        "prior_applied": "resolution",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "resolution",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "Install the LAP-2110 wireless driver 2.4.1 from our support page, then reboot once.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 1508,
+          "end_ms": 5408
+        }
+      ],
+      "silence_ms": 1508,
+      "first_audio_ms": 1508,
+      "effective_ms": 1508,
+      "dead_air": true,
+      "required_slot": "error_message",
+      "slot_asked": [],
+      "slot_na": false,
+      "slot_ok": false,
+      "covered": [
+        "driver"
+      ],
+      "missing": [
+        "collect"
+      ],
+      "answer_ok": false,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_02/user_r4.mp3",
+        "dur_ms": 4788,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 5,
+      "user": "And if the driver update does not fix it, what happens then?",
+      "user_dur_ms": 3600,
+      "user_dur_source": "estimate",
+      "intent": "timing_commitment",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "timing_commitment",
+        "score": 5.15,
+        "lex_score": 2.4,
+        "margin": 5.15,
+        "evidence": [
+          "what happens",
+          "and if"
+        ],
+        "confidence": "high",
+        "prior_applied": "timing_commitment",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "timing_commitment",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "If it still drops after the driver, we book a depot repair with free pickup and a 5-day turnaround.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 1821,
+          "end_ms": 7521
+        }
+      ],
+      "silence_ms": 1821,
+      "first_audio_ms": 1821,
+      "effective_ms": 1821,
+      "dead_air": true,
+      "required_slot": "consent",
+      "slot_asked": [],
+      "slot_na": false,
+      "slot_ok": false,
+      "covered": [
+        "escalate"
+      ],
+      "missing": [
+        "window"
+      ],
+      "answer_ok": false,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_02/user_r5.mp3",
+        "dur_ms": 3780,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 6,
+      "user": "Okay, that is clear. I will try the driver first.",
+      "user_dur_ms": 3000,
+      "user_dur_source": "estimate",
+      "intent": "recap_close",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "recap_close",
+        "score": 4.75,
+        "lex_score": 2.2,
+        "margin": 4.75,
+        "evidence": [
+          "okay",
+          "clear"
+        ],
+        "confidence": "high",
+        "prior_applied": "recap_close",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "recap_close",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "Order 987654, LAP-2110, driver 2.4.1 then retest, depot repair in 5 days if it still drops, ticket TC-2087.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 1761,
+          "end_ms": 7161
+        }
+      ],
+      "silence_ms": 1761,
+      "first_audio_ms": 1761,
+      "effective_ms": 1761,
+      "dead_air": true,
+      "required_slot": "recap",
+      "slot_asked": [],
+      "slot_na": true,
+      "slot_ok": true,
+      "covered": [
+        "recap_all"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_02/user_r6.mp3",
+        "dur_ms": 3780,
+        "source": "minimax"
+      }
+    }
+  ],
+  "metrics": {
+    "rounds": 6,
+    "intent_accuracy": 1.0,
+    "slot_rate": 0.0,
+    "answer_rate": 0.333,
+    "first_audio_p50_ms": 1761,
+    "first_audio_p95_ms": 1951,
+    "effective_p50_ms": 1761,
+    "effective_p95_ms": 1951,
+    "dead_air_rounds": 6,
+    "max_silence_ms": 1951,
+    "total_silence_ms": 10399,
+    "recap_ok": false,
+    "flow_complete": true,
+    "na": [],
+    "low_confidence_rounds": 1
+  }
+}

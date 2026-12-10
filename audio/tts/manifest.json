@@ -1,0 +1,250 @@
+{
+  "model": "speech-02-turbo",
+  "bitrate": 32000,
+  "cases": {
+    "case_01": {
+      "user": {
+        "1": {
+          "file": "audio/call_recording_02.wav",
+          "dur_ms": 25450,
+          "source": "recording"
+        },
+        "2": {
+          "file": "audio/tts/case_01/user_r2.mp3",
+          "dur_ms": 10476,
+          "source": "minimax",
+          "voice": "English_Trustworth_Man"
+        },
+        "3": {
+          "file": "audio/tts/case_01/user_r3.mp3",
+          "dur_ms": 6840,
+          "source": "minimax",
+          "voice": "English_Trustworth_Man"
+        },
+        "4": {
+          "file": "audio/tts/case_01/user_r4.mp3",
+          "dur_ms": 3708,
+          "source": "minimax",
+          "voice": "English_Trustworth_Man"
+        },
+        "5": {
+          "file": "audio/tts/case_01/user_r5.mp3",
+          "dur_ms": 4320,
+          "source": "minimax",
+          "voice": "English_Trustworth_Man"
+        },
+        "6": {
+          "file": "audio/tts/case_01/user_r6.mp3",
+          "dur_ms": 2052,
+          "source": "minimax",
+          "voice": "English_Trustworth_Man"
+        }
+      },
+      "agent": {}
+    },
+    "case_02": {
+      "user": {
+        "1": {
+          "file": "audio/call_recording_03.wav",
+          "dur_ms": 24450,
+          "source": "recording"
+        },
+        "2": {
+          "file": "audio/tts/case_02/user_r2.mp3",
+          "dur_ms": 7560,
+          "source": "minimax",
+          "voice": "English_CalmWoman"
+        },
+        "3": {
+          "file": "audio/tts/case_02/user_r3.mp3",
+          "dur_ms": 5436,
+          "source": "minimax",
+          "voice": "English_CalmWoman"
+        },
+        "4": {
+          "file": "audio/tts/case_02/user_r4.mp3",
+          "dur_ms": 4788,
+          "source": "minimax",
+          "voice": "English_CalmWoman"
+        },
+        "5": {
+          "file": "audio/tts/case_02/user_r5.mp3",
+          "dur_ms": 3780,
+          "source": "minimax",
+          "voice": "English_CalmWoman"
+        },
+        "6": {
+          "file": "audio/tts/case_02/user_r6.mp3",
+          "dur_ms": 3780,
+          "source": "minimax",
+          "voice": "English_CalmWoman"
+        }
+      },
+      "agent": {}
+    },
+    "case_03": {
+      "user": {
+        "1": {
+          "file": "audio/call_recording_01.wav",
+          "dur_ms": 14750,
+          "source": "recording"
+        },
+        "2": {
+          "file": "audio/tts/case_03/user_r2.mp3",
+          "dur_ms": 5796,
+          "source": "minimax",
+          "voice": "English_ConfidentWoman"
+        },
+        "3": {
+          "file": "audio/tts/case_03/user_r3.mp3",
+          "dur_ms": 4788,
+          "source": "minimax",
+          "voice": "English_ConfidentWoman"
+        },
+        "4": {
+          "file": "audio/tts/case_03/user_r4.mp3",
+          "dur_ms": 3744,
+          "source": "minimax",
+          "voice": "English_ConfidentWoman"
+        },
+        "5": {
+          "file": "audio/tts/case_03/user_r5.mp3",
+          "dur_ms": 1188,
+          "source": "minimax",
+          "voice": "English_ConfidentWoman"
+        },
+        "6": {
+          "file": "audio/tts/case_03/user_r6.mp3",
+          "dur_ms": 2196,
+          "source": "minimax",
+          "voice": "English_ConfidentWoman"
+        }
+      },
+      "agent": {}
+    },
+    "case_04": {
+      "user": {
+        "1": {
+          "file": "audio/call_recording_07.wav",
+          "dur_ms": 25150,
+          "source": "recording"
+        },
+        "2": {
+          "file": "audio/tts/case_04/user_r2.mp3",
+          "dur_ms": 8460,
+          "source": "minimax",
+          "voice": "English_CalmWoman"
+        },
+        "3": {
+          "file": "audio/tts/case_04/user_r3.mp3",
+          "dur_ms": 4824,
+          "source": "minimax",
+          "voice": "English_CalmWoman"
+        },
+        "4": {
+          "file": "audio/tts/case_04/user_r4.mp3",
+          "dur_ms": 2088,
+          "source": "minimax",
+          "voice": "English_CalmWoman"
+        },
+        "5": {
+          "file": "audio/tts/case_04/user_r5.mp3",
+          "dur_ms": 3600,
+          "source": "minimax",
+          "voice": "English_CalmWoman"
+        },
+        "6": {
+          "file": "audio/tts/case_04/user_r6.mp3",
+          "dur_ms": 2088,
+          "source": "minimax",
+          "voice": "English_CalmWoman"
+        }
+      },
+      "agent": {}
+    },
+    "case_05": {
+      "user": {
+        "1": {
+          "file": "audio/call_recording_17.wav",
+          "dur_ms": 24000,
+          "source": "recording"
+        },
+        "2": {
+          "file": "audio/tts/case_05/user_r2.mp3",
+          "dur_ms": 5220,
+          "source": "minimax",
+          "voice": "English_ConfidentWoman"
+        },
+        "3": {
+          "file": "audio/tts/case_05/user_r3.mp3",
+          "dur_ms": 5616,
+          "source": "minimax",
+          "voice": "English_ConfidentWoman"
+        },
+        "4": {
+          "file": "audio/tts/case_05/user_r4.mp3",
+          "dur_ms": 3636,
+          "source": "minimax",
+          "voice": "English_ConfidentWoman"
+        },
+        "5": {
+          "file": "audio/tts/case_05/user_r5.mp3",
+          "dur_ms": 3924,
+          "source": "minimax",
+          "voice": "English_ConfidentWoman"
+        },
+        "6": {
+          "file": "audio/tts/case_05/user_r6.mp3",
+          "dur_ms": 2340,
+          "source": "minimax",
+          "voice": "English_ConfidentWoman"
+        }
+      },
+      "agent": {}
+    },
+    "case_06": {
+      "user": {
+        "1": {
+          "file": "audio/tts/case_06/user_r1.mp3",
+          "dur_ms": 5364,
+          "source": "minimax",
+          "voice": "male-qn-qingse"
+        },
+        "2": {
+          "file": "audio/tts/case_06/user_r2.mp3",
+          "dur_ms": 10188,
+          "source": "minimax",
+          "voice": "male-qn-qingse"
+        },
+        "3": {
+          "file": "audio/tts/case_06/user_r3.mp3",
+          "dur_ms": 5616,
+          "source": "minimax",
+          "voice": "male-qn-qingse"
+        },
+        "4": {
+          "file": "audio/tts/case_06/user_r4.mp3",
+          "dur_ms": 3420,
+          "source": "minimax",
+          "voice": "male-qn-qingse"
+        },
+        "5": {
+          "file": "audio/tts/case_06/user_r5.mp3",
+          "dur_ms": 3204,
+          "source": "minimax",
+          "voice": "male-qn-qingse"
+        },
+        "6": {
+          "file": "audio/tts/case_06/user_r6.mp3",
+          "dur_ms": 2556,
+          "source": "minimax",
+          "voice": "male-qn-qingse"
+        }
+      },
+      "agent": {}
+    }
+  },
+  "generated_at": "2026-12-09 19:05:10",
+  "recounted_at": "2026-12-09 19:05:15",
+  "trimmed": "仿真链路的客服语音已移除，只保留用户追问音频与真实链路音频"
+}

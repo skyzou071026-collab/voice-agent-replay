@@ -1,0 +1,153 @@
+{
+  "id": "case_01",
+  "title": "破损冰箱理赔 · 愤怒投诉",
+  "type": "Complaint",
+  "sentiment": "Angry",
+  "lang": "en",
+  "caller": {
+    "name": "John Davis",
+    "order": "123456",
+    "product": "FR-4401"
+  },
+  "source": {
+    "dataset": "Customer Call Center Dataset + Analysis (Rafaqat Khan)",
+    "file": "call_recording_02.wav",
+    "license": "CC BY 4.0",
+    "url": "https://www.kaggle.com/datasets/rafaqatkhan608/customer-call-center-dataset-analysis"
+  },
+  "audio": "audio/call_recording_02.wav",
+  "audio_note": "第 1 轮为用户原始来电录音；第 2–6 轮为脚本化追问，无对应录音。",
+  "rounds": [
+    {
+      "n": 1,
+      "user": "I am extremely dissatisfied with my recent order. My name is John Davis, and the refrigerator I ordered arrived yesterday and it is damaged.",
+      "expect_intent": "identity_and_need",
+      "required_slot": "order_id",
+      "points": [
+        {
+          "id": "apology",
+          "kind": "ack",
+          "text": "I'm sorry about that."
+        },
+        {
+          "id": "record",
+          "kind": "answer",
+          "text": "I'll open the record for your delivery right away."
+        }
+      ],
+      "must_cover": [
+        "apology",
+        "record"
+      ]
+    },
+    {
+      "n": 2,
+      "user": "The order number is 123456. It is the FR-4401, and there is a huge dent on the side. It is not cooling properly either.",
+      "expect_intent": "fact_check",
+      "required_slot": "symptom_detail",
+      "points": [
+        {
+          "id": "confirm_order",
+          "kind": "answer",
+          "text": "I have order 123456, an FR-4401 refrigerator, delivered yesterday."
+        },
+        {
+          "id": "doa_policy",
+          "kind": "answer",
+          "text": "Damage found on arrival qualifies for a free replacement under our dead-on-arrival policy, not a repair."
+        }
+      ],
+      "must_cover": [
+        "confirm_order",
+        "doa_policy"
+      ]
+    },
+    {
+      "n": 3,
+      "user": "I found it right after the delivery team left. I have been without a working fridge for two days now, and the food is spoiling.",
+      "expect_intent": "issue_clarify",
+      "required_slot": "impact",
+      "points": [
+        {
+          "id": "empathy",
+          "kind": "ack",
+          "text": "That's a real problem."
+        },
+        {
+          "id": "priority",
+          "kind": "answer",
+          "text": "I'm marking this as a same-week priority case because the unit is unusable and you're losing food."
+        },
+        {
+          "id": "photo",
+          "kind": "answer",
+          "text": "Two photos of the dent will let the warehouse approve it without a second visit."
+        }
+      ],
+      "must_cover": [
+        "priority",
+        "photo"
+      ]
+    },
+    {
+      "n": 4,
+      "user": "I demand a replacement, and I want it delivered as soon as possible.",
+      "expect_intent": "resolution",
+      "required_slot": "consent",
+      "points": [
+        {
+          "id": "accept_replacement",
+          "kind": "ack",
+          "text": "Replacement it is."
+        },
+        {
+          "id": "pickup",
+          "kind": "answer",
+          "text": "We collect the damaged unit at the same time as we deliver the new one, so you're not left without a fridge."
+        }
+      ],
+      "must_cover": [
+        "accept_replacement",
+        "pickup"
+      ]
+    },
+    {
+      "n": 5,
+      "user": "How fast can you actually get it here? And who pays for the return?",
+      "expect_intent": "timing_commitment",
+      "required_slot": "address_confirm",
+      "points": [
+        {
+          "id": "sla",
+          "kind": "answer",
+          "text": "The replacement ships within 48 hours of approval, and the return pickup is free."
+        },
+        {
+          "id": "no_fee",
+          "kind": "answer",
+          "text": "You pay nothing for the return or the redelivery."
+        }
+      ],
+      "must_cover": [
+        "sla",
+        "no_fee"
+      ]
+    },
+    {
+      "n": 6,
+      "user": "Alright, that works for me. Nothing else.",
+      "expect_intent": "recap_close",
+      "required_slot": "recap",
+      "points": [
+        {
+          "id": "recap_all",
+          "kind": "answer",
+          "text": "Order 123456, FR-4401, free replacement, pickup and delivery within 48 hours, ticket TC-1042."
+        }
+      ],
+      "must_cover": [
+        "recap_all"
+      ]
+    }
+  ]
+}

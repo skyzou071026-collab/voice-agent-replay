@@ -1,0 +1,696 @@
+[
+  {
+    "case_id": "case_01",
+    "title": "破损冰箱理赔 · 愤怒投诉",
+    "baseline": {
+      "intent_acc": 1.0,
+      "pass": true
+    },
+    "rows": [
+      {
+        "id": "truncate",
+        "label": "话术砍掉 40%",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "filler",
+        "label": "加口语废话",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "unknown_slot",
+        "label": "换个没见过的槽位名",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 1,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "unknown_intent",
+        "label": "意图写成六类之外",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [
+          "第 3 轮的 expect_intent「escalation」不在六类意图内，已按轮次先验记为 issue_clarify"
+        ],
+        "error": null
+      },
+      {
+        "id": "drop_must_cover",
+        "label": "只给要点不给 must_cover",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "minimal_fields",
+        "label": "只留必要字段",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [
+          "没有 caller 字段，来电人信息将显示为「—」（不影响评测）"
+        ],
+        "error": null
+      },
+      {
+        "id": "no_recap",
+        "label": "收尾轮不叫 recap_close",
+        "ran": true,
+        "intent_acc": 0.833,
+        "pass": true,
+        "failures": [],
+        "na": [
+          "recap"
+        ],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "shuffle_points",
+        "label": "要点顺序反转",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "chinese",
+        "label": "整条换成中文",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      }
+    ]
+  },
+  {
+    "case_id": "case_02",
+    "title": "笔记本 Wi-Fi 反复掉线 · 技术排障",
+    "baseline": {
+      "intent_acc": 1.0,
+      "pass": true
+    },
+    "rows": [
+      {
+        "id": "truncate",
+        "label": "话术砍掉 40%",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "filler",
+        "label": "加口语废话",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "unknown_slot",
+        "label": "换个没见过的槽位名",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 1,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "unknown_intent",
+        "label": "意图写成六类之外",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [
+          "第 3 轮的 expect_intent「escalation」不在六类意图内，已按轮次先验记为 issue_clarify"
+        ],
+        "error": null
+      },
+      {
+        "id": "drop_must_cover",
+        "label": "只给要点不给 must_cover",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "minimal_fields",
+        "label": "只留必要字段",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [
+          "没有 caller 字段，来电人信息将显示为「—」（不影响评测）"
+        ],
+        "error": null
+      },
+      {
+        "id": "no_recap",
+        "label": "收尾轮不叫 recap_close",
+        "ran": true,
+        "intent_acc": 0.833,
+        "pass": true,
+        "failures": [],
+        "na": [
+          "recap"
+        ],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "shuffle_points",
+        "label": "要点顺序反转",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      }
+    ]
+  },
+  {
+    "case_id": "case_03",
+    "title": "空调选型咨询 · 售前",
+    "baseline": {
+      "intent_acc": 1.0,
+      "pass": true
+    },
+    "rows": [
+      {
+        "id": "truncate",
+        "label": "话术砍掉 40%",
+        "ran": true,
+        "intent_acc": 0.667,
+        "pass": false,
+        "failures": [
+          "意图识别准确率 ≥ 0.9"
+        ],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "filler",
+        "label": "加口语废话",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "unknown_slot",
+        "label": "换个没见过的槽位名",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 1,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "unknown_intent",
+        "label": "意图写成六类之外",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [
+          "第 3 轮的 expect_intent「escalation」不在六类意图内，已按轮次先验记为 issue_clarify"
+        ],
+        "error": null
+      },
+      {
+        "id": "drop_must_cover",
+        "label": "只给要点不给 must_cover",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "minimal_fields",
+        "label": "只留必要字段",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [
+          "没有 caller 字段，来电人信息将显示为「—」（不影响评测）"
+        ],
+        "error": null
+      },
+      {
+        "id": "no_recap",
+        "label": "收尾轮不叫 recap_close",
+        "ran": true,
+        "intent_acc": 0.5,
+        "pass": false,
+        "failures": [
+          "意图识别准确率 ≥ 0.9"
+        ],
+        "na": [
+          "recap"
+        ],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "shuffle_points",
+        "label": "要点顺序反转",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      }
+    ]
+  },
+  {
+    "case_id": "case_04",
+    "title": "硬盘延迟三天未到 · 物流投诉",
+    "baseline": {
+      "intent_acc": 1.0,
+      "pass": true
+    },
+    "rows": [
+      {
+        "id": "truncate",
+        "label": "话术砍掉 40%",
+        "ran": true,
+        "intent_acc": 0.833,
+        "pass": false,
+        "failures": [
+          "意图识别准确率 ≥ 0.9"
+        ],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "filler",
+        "label": "加口语废话",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "unknown_slot",
+        "label": "换个没见过的槽位名",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 1,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "unknown_intent",
+        "label": "意图写成六类之外",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [
+          "第 3 轮的 expect_intent「escalation」不在六类意图内，已按轮次先验记为 issue_clarify"
+        ],
+        "error": null
+      },
+      {
+        "id": "drop_must_cover",
+        "label": "只给要点不给 must_cover",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "minimal_fields",
+        "label": "只留必要字段",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [
+          "没有 caller 字段，来电人信息将显示为「—」（不影响评测）"
+        ],
+        "error": null
+      },
+      {
+        "id": "no_recap",
+        "label": "收尾轮不叫 recap_close",
+        "ran": true,
+        "intent_acc": 0.667,
+        "pass": false,
+        "failures": [
+          "意图识别准确率 ≥ 0.9"
+        ],
+        "na": [
+          "recap"
+        ],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "shuffle_points",
+        "label": "要点顺序反转",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      }
+    ]
+  },
+  {
+    "case_id": "case_05",
+    "title": "洗衣机剧烈震动 · 上门维修",
+    "baseline": {
+      "intent_acc": 1.0,
+      "pass": true
+    },
+    "rows": [
+      {
+        "id": "truncate",
+        "label": "话术砍掉 40%",
+        "ran": true,
+        "intent_acc": 0.667,
+        "pass": false,
+        "failures": [
+          "意图识别准确率 ≥ 0.9"
+        ],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "filler",
+        "label": "加口语废话",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "unknown_slot",
+        "label": "换个没见过的槽位名",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 1,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "unknown_intent",
+        "label": "意图写成六类之外",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [
+          "第 3 轮的 expect_intent「escalation」不在六类意图内，已按轮次先验记为 issue_clarify"
+        ],
+        "error": null
+      },
+      {
+        "id": "drop_must_cover",
+        "label": "只给要点不给 must_cover",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "minimal_fields",
+        "label": "只留必要字段",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [
+          "没有 caller 字段，来电人信息将显示为「—」（不影响评测）"
+        ],
+        "error": null
+      },
+      {
+        "id": "no_recap",
+        "label": "收尾轮不叫 recap_close",
+        "ran": true,
+        "intent_acc": 0.833,
+        "pass": true,
+        "failures": [],
+        "na": [
+          "recap"
+        ],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "shuffle_points",
+        "label": "要点顺序反转",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      }
+    ]
+  },
+  {
+    "case_id": "case_06",
+    "title": "洗衣机抖动投诉（中文案例）",
+    "baseline": {
+      "intent_acc": 1.0,
+      "pass": true
+    },
+    "rows": [
+      {
+        "id": "truncate",
+        "label": "话术砍掉 40%",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "filler",
+        "label": "加口语废话",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "unknown_slot",
+        "label": "换个没见过的槽位名",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 1,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "unknown_intent",
+        "label": "意图写成六类之外",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [
+          "第 3 轮的 expect_intent「escalation」不在六类意图内，已按轮次先验记为 issue_clarify"
+        ],
+        "error": null
+      },
+      {
+        "id": "drop_must_cover",
+        "label": "只给要点不给 must_cover",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "minimal_fields",
+        "label": "只留必要字段",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [
+          "没有 caller 字段，来电人信息将显示为「—」（不影响评测）"
+        ],
+        "error": null
+      },
+      {
+        "id": "no_recap",
+        "label": "收尾轮不叫 recap_close",
+        "ran": true,
+        "intent_acc": 0.833,
+        "pass": true,
+        "failures": [],
+        "na": [
+          "recap"
+        ],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      },
+      {
+        "id": "shuffle_points",
+        "label": "要点顺序反转",
+        "ran": true,
+        "intent_acc": 1.0,
+        "pass": true,
+        "failures": [],
+        "na": [],
+        "auto_slots": 0,
+        "warnings": [],
+        "error": null
+      }
+    ]
+  }
+]

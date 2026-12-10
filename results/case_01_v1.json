@@ -1,0 +1,392 @@
+{
+  "case": {
+    "id": "case_01",
+    "title": "破损冰箱理赔 · 愤怒投诉",
+    "type": "Complaint",
+    "sentiment": "Angry",
+    "caller": {
+      "name": "John Davis",
+      "order": "123456",
+      "product": "FR-4401"
+    },
+    "audio": "audio/call_recording_02.wav",
+    "source": {
+      "dataset": "Customer Call Center Dataset + Analysis (Rafaqat Khan)",
+      "file": "call_recording_02.wav",
+      "license": "CC BY 4.0",
+      "url": "https://www.kaggle.com/datasets/rafaqatkhan608/customer-call-center-dataset-analysis"
+    },
+    "audio_note": "第 1 轮为用户原始来电录音；第 2–6 轮为脚本化追问，无对应录音。",
+    "lang": "en",
+    "audio_duration_ms": 25450,
+    "warnings": []
+  },
+  "prompt_version": "v1",
+  "rules": [],
+  "streaming": false,
+  "profile": {
+    "_comment": "响应管线延迟模型。离线 MockLLM 用它注入可信的 TTFT / TTS 时序；接入真实模型（--llm api）时这些值被实测值替代。数值按 2026 年国内一线语音客服管线标定（ASR 终结 70ms、首包 TTS 130ms、逐词合成 340ms/词）。",
+    "asr_finalize_ms": 70,
+    "llm_ttft_base_ms": 205,
+    "llm_prefill_ms_per_token": 0.055,
+    "llm_decode_ms_per_token": 2.1,
+    "tts_first_chunk_ms": 130,
+    "tts_ms_per_spoken_word": 300,
+    "inter_chunk_gap_ms": 140,
+    "nonstream_tts_ms_per_word": 45,
+    "nonstream_buffer_ms": 520,
+    "jitter_ms_min": 25,
+    "jitter_ms_max": 75,
+    "dead_air_threshold_ms": 800,
+    "target_first_audio_ms": 700,
+    "target_effective_ms": 2000
+  },
+  "rounds": [
+    {
+      "n": 1,
+      "user": "I am extremely dissatisfied with my recent order. My name is John Davis, and the refrigerator I ordered arrived yesterday and it is damaged.",
+      "user_dur_ms": 25450,
+      "user_dur_source": "audio",
+      "intent": "identity_and_need",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "identity_and_need",
+        "score": 5.15,
+        "lex_score": 2.4,
+        "margin": 5.15,
+        "evidence": [
+          "my name is",
+          "dissatisfied"
+        ],
+        "confidence": "high",
+        "prior_applied": "identity_and_need",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "identity_and_need",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "I'm sorry about that. I'll open the record for your delivery right away.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 1515,
+          "end_ms": 5415
+        }
+      ],
+      "silence_ms": 1515,
+      "first_audio_ms": 1515,
+      "effective_ms": 1515,
+      "dead_air": true,
+      "required_slot": "order_id",
+      "slot_asked": [],
+      "slot_na": false,
+      "slot_ok": false,
+      "covered": [
+        "apology",
+        "record"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/call_recording_02.wav",
+        "dur_ms": 25450,
+        "source": "recording"
+      }
+    },
+    {
+      "n": 2,
+      "user": "The order number is 123456. It is the FR-4401, and there is a huge dent on the side. It is not cooling properly either.",
+      "user_dur_ms": 7200,
+      "user_dur_source": "estimate",
+      "intent": "fact_check",
+      "intent_confidence": "low",
+      "intent_detail": {
+        "intent": "fact_check",
+        "score": 2.75,
+        "lex_score": 1.2,
+        "margin": 0.35,
+        "evidence": [
+          "order number"
+        ],
+        "confidence": "low",
+        "prior_applied": "fact_check",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "fact_check",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "I have order 123456, an FR-4401 refrigerator, delivered yesterday.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 1322,
+          "end_ms": 4022
+        }
+      ],
+      "silence_ms": 1322,
+      "first_audio_ms": 1322,
+      "effective_ms": 1322,
+      "dead_air": true,
+      "required_slot": "symptom_detail",
+      "slot_asked": [],
+      "slot_na": false,
+      "slot_ok": false,
+      "covered": [
+        "confirm_order"
+      ],
+      "missing": [
+        "doa_policy"
+      ],
+      "answer_ok": false,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_01/user_r2.mp3",
+        "dur_ms": 10476,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 3,
+      "user": "I found it right after the delivery team left. I have been without a working fridge for two days now, and the food is spoiling.",
+      "user_dur_ms": 7500,
+      "user_dur_source": "estimate",
+      "intent": "issue_clarify",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "issue_clarify",
+        "score": 7.35,
+        "lex_score": 3.5,
+        "margin": 7.35,
+        "evidence": [
+          "right after",
+          "found it",
+          "spoil"
+        ],
+        "confidence": "high",
+        "prior_applied": "issue_clarify",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "issue_clarify",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "That's a real problem. I'm marking this as a same-week priority case because the unit is unusable and you're losing food.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 1916,
+          "end_ms": 8216
+        }
+      ],
+      "silence_ms": 1916,
+      "first_audio_ms": 1916,
+      "effective_ms": 1916,
+      "dead_air": true,
+      "required_slot": "impact",
+      "slot_asked": [],
+      "slot_na": false,
+      "slot_ok": false,
+      "covered": [
+        "empathy",
+        "priority"
+      ],
+      "missing": [
+        "photo"
+      ],
+      "answer_ok": false,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_01/user_r3.mp3",
+        "dur_ms": 6840,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 4,
+      "user": "I demand a replacement, and I want it delivered as soon as possible.",
+      "user_dur_ms": 3900,
+      "user_dur_source": "estimate",
+      "intent": "resolution",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "resolution",
+        "score": 7.15,
+        "lex_score": 3.4,
+        "margin": 7.15,
+        "evidence": [
+          "i demand",
+          "replace",
+          "replacement"
+        ],
+        "confidence": "high",
+        "prior_applied": "resolution",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "resolution",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "Replacement it is. We collect the damaged unit at the same time as we deliver the new one, so you're not left without a fridge.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 2076,
+          "end_ms": 9576
+        }
+      ],
+      "silence_ms": 2076,
+      "first_audio_ms": 2076,
+      "effective_ms": 2076,
+      "dead_air": true,
+      "required_slot": "consent",
+      "slot_asked": [],
+      "slot_na": false,
+      "slot_ok": false,
+      "covered": [
+        "accept_replacement",
+        "pickup"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_01/user_r4.mp3",
+        "dur_ms": 3708,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 5,
+      "user": "How fast can you actually get it here? And who pays for the return?",
+      "user_dur_ms": 4200,
+      "user_dur_source": "estimate",
+      "intent": "timing_commitment",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "timing_commitment",
+        "score": 5.15,
+        "lex_score": 2.4,
+        "margin": 5.15,
+        "evidence": [
+          "how fast",
+          "who pays"
+        ],
+        "confidence": "high",
+        "prior_applied": "timing_commitment",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "timing_commitment",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "The replacement ships within 48 hours of approval, and the return pickup is free.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 1539,
+          "end_ms": 5739
+        }
+      ],
+      "silence_ms": 1539,
+      "first_audio_ms": 1539,
+      "effective_ms": 1539,
+      "dead_air": true,
+      "required_slot": "address_confirm",
+      "slot_asked": [],
+      "slot_na": false,
+      "slot_ok": false,
+      "covered": [
+        "sla"
+      ],
+      "missing": [
+        "no_fee"
+      ],
+      "answer_ok": false,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_01/user_r5.mp3",
+        "dur_ms": 4320,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 6,
+      "user": "Alright, that works for me. Nothing else.",
+      "user_dur_ms": 2100,
+      "user_dur_source": "estimate",
+      "intent": "recap_close",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "recap_close",
+        "score": 7.35,
+        "lex_score": 3.5,
+        "margin": 7.35,
+        "evidence": [
+          "that works",
+          "nothing else",
+          "alright"
+        ],
+        "confidence": "high",
+        "prior_applied": "recap_close",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "recap_close",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "Order 123456, FR-4401, free replacement, pickup and delivery within 48 hours, ticket TC-1042.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 1489,
+          "end_ms": 5389
+        }
+      ],
+      "silence_ms": 1489,
+      "first_audio_ms": 1489,
+      "effective_ms": 1489,
+      "dead_air": true,
+      "required_slot": "recap",
+      "slot_asked": [],
+      "slot_na": true,
+      "slot_ok": true,
+      "covered": [
+        "recap_all"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_01/user_r6.mp3",
+        "dur_ms": 2052,
+        "source": "minimax"
+      }
+    }
+  ],
+  "metrics": {
+    "rounds": 6,
+    "intent_accuracy": 1.0,
+    "slot_rate": 0.0,
+    "answer_rate": 0.5,
+    "first_audio_p50_ms": 1515,
+    "first_audio_p95_ms": 2076,
+    "effective_p50_ms": 1515,
+    "effective_p95_ms": 2076,
+    "dead_air_rounds": 6,
+    "max_silence_ms": 2076,
+    "total_silence_ms": 9857,
+    "recap_ok": false,
+    "flow_complete": true,
+    "na": [],
+    "low_confidence_rounds": 1
+  }
+}

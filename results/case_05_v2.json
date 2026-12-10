@@ -1,0 +1,459 @@
+{
+  "case": {
+    "id": "case_05",
+    "title": "洗衣机剧烈震动 · 上门维修",
+    "type": "Complaint",
+    "sentiment": "Angry",
+    "caller": {
+      "name": "Angela Ramirez",
+      "order": "765432",
+      "product": "WASHER-DRYER-COMBO"
+    },
+    "audio": "audio/call_recording_17.wav",
+    "source": {
+      "dataset": "Customer Call Center Dataset + Analysis (Rafaqat Khan)",
+      "file": "call_recording_17.wav",
+      "license": "CC BY 4.0",
+      "url": "https://www.kaggle.com/datasets/rafaqatkhan608/customer-call-center-dataset-analysis"
+    },
+    "audio_note": "第 1 轮为用户原始来电录音；第 2–6 轮为脚本化追问，无对应录音。",
+    "lang": "en",
+    "audio_duration_ms": 24000,
+    "warnings": []
+  },
+  "prompt_version": "v2",
+  "rules": [
+    "ACK_FIRST",
+    "STREAM_SHORT_CHUNKS",
+    "ONE_SLOT_PER_TURN",
+    "COVER_ALL_POINTS",
+    "RECAP_AT_CLOSE",
+    "SPOKEN_BREVITY",
+    "ONE_IDEA_PER_SENTENCE",
+    "COMPANY_VOICE"
+  ],
+  "streaming": true,
+  "profile": {
+    "_comment": "响应管线延迟模型。离线 MockLLM 用它注入可信的 TTFT / TTS 时序；接入真实模型（--llm api）时这些值被实测值替代。数值按 2026 年国内一线语音客服管线标定（ASR 终结 70ms、首包 TTS 130ms、逐词合成 340ms/词）。",
+    "asr_finalize_ms": 70,
+    "llm_ttft_base_ms": 205,
+    "llm_prefill_ms_per_token": 0.055,
+    "llm_decode_ms_per_token": 2.1,
+    "tts_first_chunk_ms": 130,
+    "tts_ms_per_spoken_word": 300,
+    "inter_chunk_gap_ms": 140,
+    "nonstream_tts_ms_per_word": 45,
+    "nonstream_buffer_ms": 520,
+    "jitter_ms_min": 25,
+    "jitter_ms_max": 75,
+    "dead_air_threshold_ms": 800,
+    "target_first_audio_ms": 700,
+    "target_effective_ms": 2000
+  },
+  "rounds": [
+    {
+      "n": 1,
+      "user": "I am calling to complain about the washer-dryer combo I purchased. This is Angela Ramirez, and my order number is 765432. It is making an incredibly loud noise.",
+      "user_dur_ms": 24000,
+      "user_dur_source": "audio",
+      "intent": "identity_and_need",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "identity_and_need",
+        "score": 5.35,
+        "lex_score": 2.5,
+        "margin": 2.95,
+        "evidence": [
+          "this is",
+          "i am calling"
+        ],
+        "confidence": "high",
+        "prior_applied": "identity_and_need",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "identity_and_need",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "ack",
+          "text": "Sorry, that sounds alarming.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 521,
+          "end_ms": 1721
+        },
+        {
+          "kind": "answer",
+          "text": "I have order 765432 for the WASHER-DRYER-COMBO, still inside the two-year warranty.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 1924,
+          "end_ms": 5524
+        },
+        {
+          "kind": "question",
+          "text": "Can you describe exactly where the damage is and how it looks?",
+          "slot": "symptom_detail",
+          "slot_source": "catalog",
+          "start_ms": 5719,
+          "end_ms": 9319
+        }
+      ],
+      "silence_ms": 521,
+      "first_audio_ms": 521,
+      "effective_ms": 1924,
+      "dead_air": false,
+      "required_slot": "symptom_detail",
+      "slot_asked": [
+        "symptom_detail"
+      ],
+      "slot_na": false,
+      "slot_ok": true,
+      "covered": [
+        "apology",
+        "record"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/call_recording_17.wav",
+        "dur_ms": 24000,
+        "source": "recording"
+      }
+    },
+    {
+      "n": 2,
+      "user": "It shakes violently during the spin cycle, and I am worried it is going to break down completely.",
+      "user_dur_ms": 5400,
+      "user_dur_source": "estimate",
+      "intent": "issue_clarify",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "issue_clarify",
+        "score": 6.6,
+        "lex_score": 3.3,
+        "margin": 6.25,
+        "evidence": [
+          "shakes",
+          "shake",
+          "worried"
+        ],
+        "confidence": "high",
+        "prior_applied": "fact_check",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "issue_clarify",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "Please stop using the spin cycle until the technician has seen it, because violent shaking can damage the drum bearing. Three causes cover most cases: shipping bolts still in place, an unlevel floor, or a worn shock absorber.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 674,
+          "end_ms": 12074
+        },
+        {
+          "kind": "question",
+          "text": "Is the unit completely unusable right now, and since when?",
+          "slot": "impact",
+          "slot_source": "catalog",
+          "start_ms": 12263,
+          "end_ms": 15263
+        }
+      ],
+      "silence_ms": 674,
+      "first_audio_ms": 674,
+      "effective_ms": 674,
+      "dead_air": false,
+      "required_slot": "impact",
+      "slot_asked": [
+        "impact"
+      ],
+      "slot_na": false,
+      "slot_ok": true,
+      "covered": [
+        "safety",
+        "cause"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_05/user_r2.mp3",
+        "dur_ms": 5220,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 3,
+      "user": "The shipping bolts were removed at installation, and the floor is tiled and level. So what now?",
+      "user_dur_ms": 5100,
+      "user_dur_source": "estimate",
+      "intent": "resolution",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "resolution",
+        "score": 2.4,
+        "lex_score": 1.2,
+        "margin": 2.05,
+        "evidence": [
+          "so what"
+        ],
+        "confidence": "high",
+        "prior_applied": "issue_clarify",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "resolution",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "With bolts out and a level floor, the shock absorbers are the likely fault and they are a covered part. I can book an engineer visit rather than ask you to move the machine.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 642,
+          "end_ms": 10842
+        },
+        {
+          "kind": "question",
+          "text": "Would you like me to arrange that replacement today?",
+          "slot": "consent",
+          "slot_source": "catalog",
+          "start_ms": 11026,
+          "end_ms": 13726
+        }
+      ],
+      "silence_ms": 642,
+      "first_audio_ms": 642,
+      "effective_ms": 642,
+      "dead_air": false,
+      "required_slot": "consent",
+      "slot_asked": [
+        "consent"
+      ],
+      "slot_na": false,
+      "slot_ok": true,
+      "covered": [
+        "diagnose",
+        "offer"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_05/user_r3.mp3",
+        "dur_ms": 5616,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 4,
+      "user": "I want a technician to come out and fix it. When can someone come?",
+      "user_dur_ms": 4200,
+      "user_dur_source": "estimate",
+      "intent": "timing_commitment",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "timing_commitment",
+        "score": 2.4,
+        "lex_score": 1.2,
+        "margin": 2.05,
+        "evidence": [
+          "when can"
+        ],
+        "confidence": "high",
+        "prior_applied": "resolution",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "timing_commitment",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "The first available slot is the day after tomorrow, between 9am and 1pm. The engineer carries the shock absorber kit on the van, so most visits are fixed on the first trip.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 628,
+          "end_ms": 10228
+        },
+        {
+          "kind": "question",
+          "text": "Can you confirm the delivery address and a reachable phone number?",
+          "slot": "address_confirm",
+          "slot_source": "catalog",
+          "start_ms": 10423,
+          "end_ms": 13723
+        }
+      ],
+      "silence_ms": 628,
+      "first_audio_ms": 628,
+      "effective_ms": 628,
+      "dead_air": false,
+      "required_slot": "address_confirm",
+      "slot_asked": [
+        "address_confirm"
+      ],
+      "slot_na": false,
+      "slot_ok": true,
+      "covered": [
+        "slot1",
+        "parts"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_05/user_r4.mp3",
+        "dur_ms": 3636,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 5,
+      "user": "And what if he does not have the part? And is the visit chargeable?",
+      "user_dur_ms": 4200,
+      "user_dur_source": "estimate",
+      "intent": "timing_commitment",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "timing_commitment",
+        "score": 2.55,
+        "lex_score": 1.1,
+        "margin": 2.55,
+        "evidence": [
+          "charge"
+        ],
+        "confidence": "high",
+        "prior_applied": "timing_commitment",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "timing_commitment",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "The visit and parts are free under warranty; there is no call-out charge. If the part is missing, we rebook within 48 hours and you keep the same case number.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 610,
+          "end_ms": 9610
+        },
+        {
+          "kind": "question",
+          "text": "Do you remember the purchase date, roughly?",
+          "slot": "purchase_date",
+          "slot_source": "catalog",
+          "start_ms": 9785,
+          "end_ms": 11885
+        }
+      ],
+      "silence_ms": 610,
+      "first_audio_ms": 610,
+      "effective_ms": 610,
+      "dead_air": false,
+      "required_slot": "purchase_date",
+      "slot_asked": [
+        "purchase_date"
+      ],
+      "slot_na": false,
+      "slot_ok": true,
+      "covered": [
+        "free",
+        "backup"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_05/user_r5.mp3",
+        "dur_ms": 3924,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 6,
+      "user": "Alright, book it. Thank you.",
+      "user_dur_ms": 1500,
+      "user_dur_source": "estimate",
+      "intent": "recap_close",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "recap_close",
+        "score": 4.95,
+        "lex_score": 2.3,
+        "margin": 4.95,
+        "evidence": [
+          "thank you",
+          "alright"
+        ],
+        "confidence": "high",
+        "prior_applied": "recap_close",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "recap_close",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "Let me read that back to you.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 527,
+          "end_ms": 2627
+        },
+        {
+          "kind": "answer",
+          "text": "To confirm: Order 765432, WASHER-DRYER-COMBO, engineer visit day after tomorrow 9am-1pm, parts and labour free, ticket TC-5120.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 2860,
+          "end_ms": 7960
+        }
+      ],
+      "silence_ms": 527,
+      "first_audio_ms": 527,
+      "effective_ms": 527,
+      "dead_air": false,
+      "required_slot": "recap",
+      "slot_asked": [],
+      "slot_na": true,
+      "slot_ok": true,
+      "covered": [
+        "recap_all"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_05/user_r6.mp3",
+        "dur_ms": 2340,
+        "source": "minimax"
+      }
+    }
+  ],
+  "metrics": {
+    "rounds": 6,
+    "intent_accuracy": 1.0,
+    "slot_rate": 1.0,
+    "answer_rate": 1.0,
+    "first_audio_p50_ms": 610,
+    "first_audio_p95_ms": 674,
+    "effective_p50_ms": 628,
+    "effective_p95_ms": 1924,
+    "dead_air_rounds": 0,
+    "max_silence_ms": 674,
+    "total_silence_ms": 3602,
+    "recap_ok": true,
+    "flow_complete": true,
+    "na": [],
+    "low_confidence_rounds": 0
+  }
+}

@@ -1,0 +1,717 @@
+{
+  "case_id": "case_05",
+  "version": "v1",
+  "model": "deepseek-chat",
+  "asr_model": "asr-1.0",
+  "filler": {
+    "file": "audio/tts_live/filler_en.mp3",
+    "dur_ms": 2052,
+    "text": "that — right? Pulling that up now."
+  },
+  "rounds": [
+    {
+      "n": 1,
+      "echo": {
+        "text": "So — calling to complain about the washer dryer combo you purchased? Let me check.",
+        "file": "audio/tts_live/case_05/echo_r1.mp3",
+        "dur_ms": 4104,
+        "tts_first_ms": 249
+      },
+      "user_text_script": "I am calling to complain about the washer-dryer combo I purchased. This is Angela Ramirez, and my order number is 765432. It is making an incredibly loud noise.",
+      "user_audio": {
+        "file": "audio/call_recording_17.wav"
+      },
+      "asr": {
+        "text": "I am calling to complain about the washer dryer combo I purchased. This is Angela Ramirez, and my order number is seven six five four three two. It's making an incredibly loud noise and it's shaking violently during the spin cycle. I'm worried it's going to break down completely. I want a technician to come out and fix this as soon as possible. This is unacceptable for a brand new appliance.",
+        "ms": 2774,
+        "dur_s": 24
+      },
+      "reply": "Thank you for calling, Ramirez. I'm sorry to hear about the problems with your washer dryer combo — I completely understand your frustration, especially with a brand new appliance. Let me first confirm I have your details correct: your name is Angela Ramirez, and your order number is 7-6-5-4-3-2. Is that right? Based on what you've described — the loud noise and violent shaking during the spin cycle — this could be something like an unbalanced load, shipping bolts that weren't removed, or a fault with the drum or suspension. Regardless of the cause, I'll get a technician visit set up for you. Here's what I'll do:\n1. I'll pull up your order and verify your warranty and service coverage.\n2. I'll book the earliest available technician appointment at your address and confirm the date and time window with you.\n3. I'll note the symptoms on the service request so the technician comes prepared.\n4. I'll give you a case reference number so you can track the repair. Before I proceed, could you confirm a couple of things for me?\n- The best contact phone number and the service address where the appliance is located.\n- Your preferred days and times for the appointment — for example, mornings or afternoons on weekdays.\n- Whether the machine is currently empty, and whether you've noticed any error codes on the display. Once I have those, I'll get the appointment booked right away.",
+      "llm": {
+        "ttft_ms": 726,
+        "total_ms": 2272,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "Thank you for calling, Ramirez.",
+          "file": "audio/tts_live/case_05/v1_r1_0.mp3",
+          "dur_ms": 2052,
+          "tts_first_ms": 236,
+          "tts_total_ms": 495
+        },
+        {
+          "text": "I'm sorry to hear about the problems with your washer dryer combo — I completely understand your frustration, especially with a brand new appliance.",
+          "file": "audio/tts_live/case_05/v1_r1_1.mp3",
+          "dur_ms": 7920,
+          "tts_first_ms": 282,
+          "tts_total_ms": 1036
+        },
+        {
+          "text": "Let me first confirm I have your details correct: your name is Angela Ramirez, and your order number is 7-6-5-4-3-2.",
+          "file": "audio/tts_live/case_05/v1_r1_2.mp3",
+          "dur_ms": 8604,
+          "tts_first_ms": 291,
+          "tts_total_ms": 999
+        },
+        {
+          "text": "Is that right?",
+          "file": "audio/tts_live/case_05/v1_r1_3.mp3",
+          "dur_ms": 1188,
+          "tts_first_ms": 269,
+          "tts_total_ms": 498
+        },
+        {
+          "text": "Based on what you've described — the loud noise and violent shaking during the spin cycle — this could be something like an unbalanced load, shipping bolts that weren't removed, or a fault with the drum or suspension.",
+          "file": "audio/tts_live/case_05/v1_r1_4.mp3",
+          "dur_ms": 11628,
+          "tts_first_ms": 281,
+          "tts_total_ms": 1245
+        },
+        {
+          "text": "Regardless of the cause, I'll get a technician visit set up for you.",
+          "file": "audio/tts_live/case_05/v1_r1_5.mp3",
+          "dur_ms": 3420,
+          "tts_first_ms": 261,
+          "tts_total_ms": 631
+        },
+        {
+          "text": "Here's what I'll do:\n1.",
+          "file": "audio/tts_live/case_05/v1_r1_6.mp3",
+          "dur_ms": 1728,
+          "tts_first_ms": 229,
+          "tts_total_ms": 464
+        },
+        {
+          "text": "I'll pull up your order and verify your warranty and service coverage.",
+          "file": "audio/tts_live/case_05/v1_r1_7.mp3",
+          "dur_ms": 3996,
+          "tts_first_ms": 251,
+          "tts_total_ms": 640
+        },
+        {
+          "text": "2.",
+          "file": "audio/tts_live/case_05/v1_r1_8.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 296,
+          "tts_total_ms": 515
+        },
+        {
+          "text": "I'll book the earliest available technician appointment at your address and confirm the date and time window with you.",
+          "file": "audio/tts_live/case_05/v1_r1_9.mp3",
+          "dur_ms": 5508,
+          "tts_first_ms": 247,
+          "tts_total_ms": 712
+        },
+        {
+          "text": "3.",
+          "file": "audio/tts_live/case_05/v1_r1_10.mp3",
+          "dur_ms": 972,
+          "tts_first_ms": 278,
+          "tts_total_ms": 462
+        },
+        {
+          "text": "I'll note the symptoms on the service request so the technician comes prepared.",
+          "file": "audio/tts_live/case_05/v1_r1_11.mp3",
+          "dur_ms": 3600,
+          "tts_first_ms": 350,
+          "tts_total_ms": 685
+        },
+        {
+          "text": "4.",
+          "file": "audio/tts_live/case_05/v1_r1_12.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 237,
+          "tts_total_ms": 435
+        },
+        {
+          "text": "I'll give you a case reference number so you can track the repair.",
+          "file": "audio/tts_live/case_05/v1_r1_13.mp3",
+          "dur_ms": 2808,
+          "tts_first_ms": 239,
+          "tts_total_ms": 576
+        },
+        {
+          "text": "Before I proceed, could you confirm a couple of things for me?",
+          "file": "audio/tts_live/case_05/v1_r1_14.mp3",
+          "dur_ms": 3132,
+          "tts_first_ms": 254,
+          "tts_total_ms": 594
+        },
+        {
+          "text": "- The best contact phone number and the service address where the appliance is located.",
+          "file": "audio/tts_live/case_05/v1_r1_15.mp3",
+          "dur_ms": 4248,
+          "tts_first_ms": 227,
+          "tts_total_ms": 640
+        },
+        {
+          "text": "- Your preferred days and times for the appointment — for example, mornings or afternoons on weekdays.",
+          "file": "audio/tts_live/case_05/v1_r1_16.mp3",
+          "dur_ms": 5076,
+          "tts_first_ms": 292,
+          "tts_total_ms": 799
+        },
+        {
+          "text": "- Whether the machine is currently empty, and whether you've noticed any error codes on the display.",
+          "file": "audio/tts_live/case_05/v1_r1_17.mp3",
+          "dur_ms": 5004,
+          "tts_first_ms": 243,
+          "tts_total_ms": 694
+        },
+        {
+          "text": "Once I have those, I'll get the appointment booked right away.",
+          "file": "audio/tts_live/case_05/v1_r1_18.mp3",
+          "dur_ms": 3060,
+          "tts_first_ms": 261,
+          "tts_total_ms": 593
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 3736,
+          "effective_ms": 3736
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 3736,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 60157
+    },
+    {
+      "n": 2,
+      "echo": {
+        "text": "It shakes violently during the spin cycle, and you are worried it is going to break down completely — right? Pulling that up now.",
+        "file": "audio/tts_live/case_05/echo_r2.mp3",
+        "dur_ms": 6624,
+        "tts_first_ms": 244
+      },
+      "user_text_script": "It shakes violently during the spin cycle, and I am worried it is going to break down completely.",
+      "user_audio": {
+        "file": "audio/tts/case_05/user_r2.mp3"
+      },
+      "asr": {
+        "text": "It shakes violently during the spin cycle, and I am worried it is going to break down completely.",
+        "ms": 564,
+        "dur_s": 5.184
+      },
+      "reply": "I understand, Ramirez — a machine shaking that violently during the spin cycle is definitely a concern, and it's reasonable to worry it could fail completely. Let's get this resolved quickly. To move forward with booking the technician, I just need a few details from you: 1. The best contact phone number and the service address where the appliance is located.\n2. Your preferred days and times for the appointment — for example, weekday mornings or afternoons.\n3. Whether the machine is currently empty, and whether you've seen any error codes on the display. In the meantime, as a safety precaution, I'd recommend not running the spin cycle until the technician has looked at it — and if you do need to use it, keep the load small and balanced to reduce the shaking. Once you give me those details, I'll book the earliest available appointment and give you a case reference number to track the repair.",
+      "llm": {
+        "ttft_ms": 394,
+        "total_ms": 1252,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "I understand, Ramirez — a machine shaking that violently during the spin cycle is definitely a concern, and it's reasonable to worry it could fail completely.",
+          "file": "audio/tts_live/case_05/v1_r2_0.mp3",
+          "dur_ms": 9216,
+          "tts_first_ms": 323,
+          "tts_total_ms": 1068
+        },
+        {
+          "text": "Let's get this resolved quickly.",
+          "file": "audio/tts_live/case_05/v1_r2_1.mp3",
+          "dur_ms": 1476,
+          "tts_first_ms": 322,
+          "tts_total_ms": 542
+        },
+        {
+          "text": "To move forward with booking the technician, I just need a few details from you: 1.",
+          "file": "audio/tts_live/case_05/v1_r2_2.mp3",
+          "dur_ms": 5076,
+          "tts_first_ms": 301,
+          "tts_total_ms": 802
+        },
+        {
+          "text": "The best contact phone number and the service address where the appliance is located.",
+          "file": "audio/tts_live/case_05/v1_r2_3.mp3",
+          "dur_ms": 4716,
+          "tts_first_ms": 299,
+          "tts_total_ms": 778
+        },
+        {
+          "text": "2.",
+          "file": "audio/tts_live/case_05/v1_r2_4.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 278,
+          "tts_total_ms": 456
+        },
+        {
+          "text": "Your preferred days and times for the appointment — for example, weekday mornings or afternoons.",
+          "file": "audio/tts_live/case_05/v1_r2_5.mp3",
+          "dur_ms": 5220,
+          "tts_first_ms": 393,
+          "tts_total_ms": 866
+        },
+        {
+          "text": "3.",
+          "file": "audio/tts_live/case_05/v1_r2_6.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 294,
+          "tts_total_ms": 476
+        },
+        {
+          "text": "Whether the machine is currently empty, and whether you've seen any error codes on the display.",
+          "file": "audio/tts_live/case_05/v1_r2_7.mp3",
+          "dur_ms": 5400,
+          "tts_first_ms": 283,
+          "tts_total_ms": 873
+        },
+        {
+          "text": "In the meantime, as a safety precaution, I'd recommend not running the spin cycle until the technician has looked at it — and if you do need to use it, keep the load small and balanced to reduce the shaking.",
+          "file": "audio/tts_live/case_05/v1_r2_8.mp3",
+          "dur_ms": 10368,
+          "tts_first_ms": 556,
+          "tts_total_ms": 1488
+        },
+        {
+          "text": "Once you give me those details, I'll book the earliest available appointment and give you a case reference number to track the repair.",
+          "file": "audio/tts_live/case_05/v1_r2_9.mp3",
+          "dur_ms": 6912,
+          "tts_first_ms": 401,
+          "tts_total_ms": 1027
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 1281,
+          "effective_ms": 1281
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 1281,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 31149
+    },
+    {
+      "n": 3,
+      "echo": {
+        "text": "Right — the shipping bolts were removed at installation and the floor is tiled and level. Bear with me.",
+        "file": "audio/tts_live/case_05/echo_r3.mp3",
+        "dur_ms": 4824,
+        "tts_first_ms": 236
+      },
+      "user_text_script": "The shipping bolts were removed at installation, and the floor is tiled and level. So what now?",
+      "user_audio": {
+        "file": "audio/tts/case_05/user_r3.mp3"
+      },
+      "asr": {
+        "text": "The shipping bolts were removed at installation and the floor is tiled and level. So what now?",
+        "ms": 658,
+        "dur_s": 5.58
+      },
+      "reply": "Thank you for that information, Ramirez — that's helpful. Since the shipping bolts were properly removed and the floor is tiled and level, we can rule out the two most common causes of violent shaking. That points to a likely fault inside the machine — something like the drum suspension, shock absorbers, or an internal imbalance — which is exactly the kind of thing a technician needs to inspect and repair. So here's what happens now: 1. I'll book a technician visit for you. I just need your best contact phone number, the service address, and your preferred days and times — for example, weekday mornings or afternoons.\n2. I'll note on the service request that the shipping bolts were removed at installation and the floor is level, along with the loud noise and violent shaking during the spin cycle, so the technician arrives prepared.\n3. I'll give you a case reference number so you can track the repair. In the meantime, please don't run the spin cycle — with shaking this severe, it's safer to hold off until the technician has inspected it. Just give me those contact and scheduling details, and I'll get the appointment booked right away.",
+      "llm": {
+        "ttft_ms": 455,
+        "total_ms": 1536,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "Thank you for that information, Ramirez — that's helpful.",
+          "file": "audio/tts_live/case_05/v1_r3_0.mp3",
+          "dur_ms": 2808,
+          "tts_first_ms": 292,
+          "tts_total_ms": 575
+        },
+        {
+          "text": "Since the shipping bolts were properly removed and the floor is tiled and level, we can rule out the two most common causes of violent shaking.",
+          "file": "audio/tts_live/case_05/v1_r3_1.mp3",
+          "dur_ms": 7560,
+          "tts_first_ms": 298,
+          "tts_total_ms": 928
+        },
+        {
+          "text": "That points to a likely fault inside the machine — something like the drum suspension, shock absorbers, or an internal imbalance — which is exactly the kind of thing a technician needs to inspect and repair.",
+          "file": "audio/tts_live/case_05/v1_r3_2.mp3",
+          "dur_ms": 11052,
+          "tts_first_ms": 327,
+          "tts_total_ms": 1284
+        },
+        {
+          "text": "So here's what happens now: 1.",
+          "file": "audio/tts_live/case_05/v1_r3_3.mp3",
+          "dur_ms": 2160,
+          "tts_first_ms": 280,
+          "tts_total_ms": 554
+        },
+        {
+          "text": "I'll book a technician visit for you.",
+          "file": "audio/tts_live/case_05/v1_r3_4.mp3",
+          "dur_ms": 1836,
+          "tts_first_ms": 267,
+          "tts_total_ms": 507
+        },
+        {
+          "text": "I just need your best contact phone number, the service address, and your preferred days and times — for example, weekday mornings or afternoons.",
+          "file": "audio/tts_live/case_05/v1_r3_5.mp3",
+          "dur_ms": 8604,
+          "tts_first_ms": 294,
+          "tts_total_ms": 1131
+        },
+        {
+          "text": "2.",
+          "file": "audio/tts_live/case_05/v1_r3_6.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 225,
+          "tts_total_ms": 409
+        },
+        {
+          "text": "I'll note on the service request that the shipping bolts were removed at installation and the floor is level, along with the loud noise and violent shaking during the spin cycle, so the technician arrives prepared.",
+          "file": "audio/tts_live/case_05/v1_r3_7.mp3",
+          "dur_ms": 10728,
+          "tts_first_ms": 268,
+          "tts_total_ms": 1289
+        },
+        {
+          "text": "3.",
+          "file": "audio/tts_live/case_05/v1_r3_8.mp3",
+          "dur_ms": 1008,
+          "tts_first_ms": 263,
+          "tts_total_ms": 458
+        },
+        {
+          "text": "I'll give you a case reference number so you can track the repair.",
+          "file": "audio/tts_live/case_05/v1_r3_9.mp3",
+          "dur_ms": 3024,
+          "tts_first_ms": 347,
+          "tts_total_ms": 870
+        },
+        {
+          "text": "In the meantime, please don't run the spin cycle — with shaking this severe, it's safer to hold off until the technician has inspected it.",
+          "file": "audio/tts_live/case_05/v1_r3_10.mp3",
+          "dur_ms": 7020,
+          "tts_first_ms": 310,
+          "tts_total_ms": 969
+        },
+        {
+          "text": "Just give me those contact and scheduling details, and I'll get the appointment booked right away.",
+          "file": "audio/tts_live/case_05/v1_r3_11.mp3",
+          "dur_ms": 4824,
+          "tts_first_ms": 254,
+          "tts_total_ms": 718
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 1405,
+          "effective_ms": 1405
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 1405,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 41160
+    },
+    {
+      "n": 4,
+      "echo": {
+        "text": "Got it — you want a technician to come out and fix it. Give me a second.",
+        "file": "audio/tts_live/case_05/echo_r4.mp3",
+        "dur_ms": 3312,
+        "tts_first_ms": 234
+      },
+      "user_text_script": "I want a technician to come out and fix it. When can someone come?",
+      "user_audio": {
+        "file": "audio/tts/case_05/user_r4.mp3"
+      },
+      "asr": {
+        "text": "I want a technician to come out and fix it. When can someone come?",
+        "ms": 524,
+        "dur_s": 3.6
+      },
+      "reply": "I'd be glad to get that booked for you, Ramirez. To schedule the technician, I need three things: 1. Your best contact phone number.\n2. The service address where the appliance is located.\n3. Your preferred days and times — for example, weekday mornings or afternoons, or a weekend slot if that works better for you. Once I have those, I'll book the earliest available appointment and confirm the date and time window with you, along with a case reference number to track the repair. And as a reminder, please don't run the spin cycle until the technician has inspected it — with shaking this severe, it's safer to hold off.",
+      "llm": {
+        "ttft_ms": 481,
+        "total_ms": 1025,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "I'd be glad to get that booked for you, Ramirez.",
+          "file": "audio/tts_live/case_05/v1_r4_0.mp3",
+          "dur_ms": 2520,
+          "tts_first_ms": 276,
+          "tts_total_ms": 560
+        },
+        {
+          "text": "To schedule the technician, I need three things: 1.",
+          "file": "audio/tts_live/case_05/v1_r4_1.mp3",
+          "dur_ms": 3276,
+          "tts_first_ms": 254,
+          "tts_total_ms": 593
+        },
+        {
+          "text": "Your best contact phone number.",
+          "file": "audio/tts_live/case_05/v1_r4_2.mp3",
+          "dur_ms": 2088,
+          "tts_first_ms": 257,
+          "tts_total_ms": 540
+        },
+        {
+          "text": "2.",
+          "file": "audio/tts_live/case_05/v1_r4_3.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 278,
+          "tts_total_ms": 449
+        },
+        {
+          "text": "The service address where the appliance is located.",
+          "file": "audio/tts_live/case_05/v1_r4_4.mp3",
+          "dur_ms": 2664,
+          "tts_first_ms": 308,
+          "tts_total_ms": 618
+        },
+        {
+          "text": "3.",
+          "file": "audio/tts_live/case_05/v1_r4_5.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 268,
+          "tts_total_ms": 471
+        },
+        {
+          "text": "Your preferred days and times — for example, weekday mornings or afternoons, or a weekend slot if that works better for you.",
+          "file": "audio/tts_live/case_05/v1_r4_6.mp3",
+          "dur_ms": 6516,
+          "tts_first_ms": 237,
+          "tts_total_ms": 795
+        },
+        {
+          "text": "Once I have those, I'll book the earliest available appointment and confirm the date and time window with you, along with a case reference number to track the repair.",
+          "file": "audio/tts_live/case_05/v1_r4_7.mp3",
+          "dur_ms": 8280,
+          "tts_first_ms": 294,
+          "tts_total_ms": 1055
+        },
+        {
+          "text": "And as a reminder, please don't run the spin cycle until the technician has inspected it — with shaking this severe, it's safer to hold off.",
+          "file": "audio/tts_live/case_05/v1_r4_8.mp3",
+          "dur_ms": 7452,
+          "tts_first_ms": 265,
+          "tts_total_ms": 911
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 1281,
+          "effective_ms": 1281
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 1281,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 28366
+    },
+    {
+      "n": 5,
+      "echo": {
+        "text": "Let me make sure — and what if he does not have the part, and is the visit chargeable?",
+        "file": "audio/tts_live/case_05/echo_r5.mp3",
+        "dur_ms": 4068,
+        "tts_first_ms": 280
+      },
+      "user_text_script": "And what if he does not have the part? And is the visit chargeable?",
+      "user_audio": {
+        "file": "audio/tts/case_05/user_r5.mp3"
+      },
+      "asr": {
+        "text": "And what if he does not have the part, and is the visit chargeable?",
+        "ms": 560,
+        "dur_s": 3.888
+      },
+      "reply": "Those are both good questions, Ramirez, and I'm glad you asked. **If the technician doesn't have the part:** The technician will diagnose the fault on the first visit. If a part is needed and isn't on the van, they'll order it and schedule a follow-up visit to complete the repair. You won't be charged for a separate diagnostic visit in that case — the repair is completed under the same service request. I'll make sure the symptoms are noted on the request so the technician comes as prepared as possible. **Whether the visit is chargeable:** Since this is a brand new appliance and the symptoms point to an internal fault rather than something like shipping bolts or an unlevel floor, the visit should be covered under your warranty — so there would typically be no charge to you. I'll verify your warranty and service coverage when I pull up your order, and I'll confirm the coverage with you before the appointment is finalized so there are no surprises. To get this moving, I just need your best contact phone number, the service address, and your preferred days and times. Once I have those, I'll book the earliest available appointment and give you a case reference number.",
+      "llm": {
+        "ttft_ms": 425,
+        "total_ms": 1634,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "Those are both good questions, Ramirez, and I'm glad you asked.",
+          "file": "audio/tts_live/case_05/v1_r5_0.mp3",
+          "dur_ms": 3924,
+          "tts_first_ms": 231,
+          "tts_total_ms": 637
+        },
+        {
+          "text": "**If the technician doesn't have the part:** The technician will diagnose the fault on the first visit.",
+          "file": "audio/tts_live/case_05/v1_r5_1.mp3",
+          "dur_ms": 4572,
+          "tts_first_ms": 323,
+          "tts_total_ms": 814
+        },
+        {
+          "text": "If a part is needed and isn't on the van, they'll order it and schedule a follow-up visit to complete the repair.",
+          "file": "audio/tts_live/case_05/v1_r5_2.mp3",
+          "dur_ms": 5220,
+          "tts_first_ms": 479,
+          "tts_total_ms": 1017
+        },
+        {
+          "text": "You won't be charged for a separate diagnostic visit in that case — the repair is completed under the same service request.",
+          "file": "audio/tts_live/case_05/v1_r5_3.mp3",
+          "dur_ms": 6192,
+          "tts_first_ms": 440,
+          "tts_total_ms": 1047
+        },
+        {
+          "text": "I'll make sure the symptoms are noted on the request so the technician comes as prepared as possible.",
+          "file": "audio/tts_live/case_05/v1_r5_4.mp3",
+          "dur_ms": 4932,
+          "tts_first_ms": 268,
+          "tts_total_ms": 742
+        },
+        {
+          "text": "**Whether the visit is chargeable:** Since this is a brand new appliance and the symptoms point to an internal fault rather than something like shipping bolts or an unlevel floor, the visit should be covered under your warranty — so there would typically be no charge to you.",
+          "file": "audio/tts_live/case_05/v1_r5_5.mp3",
+          "dur_ms": 13176,
+          "tts_first_ms": 335,
+          "tts_total_ms": 1275
+        },
+        {
+          "text": "I'll verify your warranty and service coverage when I pull up your order, and I'll confirm the coverage with you before the appointment is finalized so there are no surprises.",
+          "file": "audio/tts_live/case_05/v1_r5_6.mp3",
+          "dur_ms": 8064,
+          "tts_first_ms": 287,
+          "tts_total_ms": 901
+        },
+        {
+          "text": "To get this moving, I just need your best contact phone number, the service address, and your preferred days and times.",
+          "file": "audio/tts_live/case_05/v1_r5_7.mp3",
+          "dur_ms": 7740,
+          "tts_first_ms": 405,
+          "tts_total_ms": 1088
+        },
+        {
+          "text": "Once I have those, I'll book the earliest available appointment and give you a case reference number.",
+          "file": "audio/tts_live/case_05/v1_r5_8.mp3",
+          "dur_ms": 6120,
+          "tts_first_ms": 467,
+          "tts_total_ms": 1018
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 1216,
+          "effective_ms": 1216
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 1216,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 32029
+    },
+    {
+      "n": 6,
+      "echo": {
+        "text": "So, all right, book it? Let me see what I can do.",
+        "file": "audio/tts_live/case_05/echo_r6.mp3",
+        "dur_ms": 3060,
+        "tts_first_ms": 290
+      },
+      "user_text_script": "Alright, book it. Thank you.",
+      "user_audio": {
+        "file": "audio/tts/case_05/user_r6.mp3"
+      },
+      "asr": {
+        "text": "All right, book it. Thank you.",
+        "ms": 567,
+        "dur_s": 2.304
+      },
+      "reply": "I'm happy to book it, Ramirez — but I still need a few details before I can finalize the appointment: 1. Your best contact phone number.\n2. The service address where the appliance is located.\n3. Your preferred days and times — for example, weekday mornings or afternoons, or a weekend slot. Once you give me those, I'll book the earliest available appointment, confirm the date and time window, verify your warranty coverage, and give you a case reference number to track the repair. And just to reiterate — please don't run the spin cycle until the technician has inspected the machine.",
+      "llm": {
+        "ttft_ms": 347,
+        "total_ms": 804,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "I'm happy to book it, Ramirez — but I still need a few details before I can finalize the appointment: 1.",
+          "file": "audio/tts_live/case_05/v1_r6_0.mp3",
+          "dur_ms": 6372,
+          "tts_first_ms": 291,
+          "tts_total_ms": 819
+        },
+        {
+          "text": "Your best contact phone number.",
+          "file": "audio/tts_live/case_05/v1_r6_1.mp3",
+          "dur_ms": 2844,
+          "tts_first_ms": 267,
+          "tts_total_ms": 552
+        },
+        {
+          "text": "2.",
+          "file": "audio/tts_live/case_05/v1_r6_2.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 250,
+          "tts_total_ms": 415
+        },
+        {
+          "text": "The service address where the appliance is located.",
+          "file": "audio/tts_live/case_05/v1_r6_3.mp3",
+          "dur_ms": 2556,
+          "tts_first_ms": 274,
+          "tts_total_ms": 578
+        },
+        {
+          "text": "3.",
+          "file": "audio/tts_live/case_05/v1_r6_4.mp3",
+          "dur_ms": 900,
+          "tts_first_ms": 231,
+          "tts_total_ms": 429
+        },
+        {
+          "text": "Your preferred days and times — for example, weekday mornings or afternoons, or a weekend slot.",
+          "file": "audio/tts_live/case_05/v1_r6_5.mp3",
+          "dur_ms": 6120,
+          "tts_first_ms": 264,
+          "tts_total_ms": 777
+        },
+        {
+          "text": "Once you give me those, I'll book the earliest available appointment, confirm the date and time window, verify your warranty coverage, and give you a case reference number to track the repair.",
+          "file": "audio/tts_live/case_05/v1_r6_6.mp3",
+          "dur_ms": 9540,
+          "tts_first_ms": 359,
+          "tts_total_ms": 1265
+        },
+        {
+          "text": "And just to reiterate — please don't run the spin cycle until the technician has inspected the machine.",
+          "file": "audio/tts_live/case_05/v1_r6_7.mp3",
+          "dur_ms": 5076,
+          "tts_first_ms": 261,
+          "tts_total_ms": 770
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 1205,
+          "effective_ms": 1205
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 1205,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 24575
+    }
+  ],
+  "generated_at": "2026-12-10 08:14:35"
+}

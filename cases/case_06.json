@@ -1,0 +1,78 @@
+{
+  "id": "case_06",
+  "title": "洗衣机抖动投诉（中文案例）",
+  "type": "Complaint",
+  "sentiment": "Angry",
+  "lang": "zh",
+  "caller": {"name": "王先生", "order": "800123", "product": "WASHER-9000"},
+  "source": {"dataset": "中文改写样例（用于验证双语链路）", "file": "", "license": "本作品原创", "url": ""},
+  "audio": "",
+  "audio_note": "中文样例没有配套录音，用于验证「换一组中文数据」也能跑通。",
+  "rounds": [
+    {
+      "n": 1,
+      "user": "我要投诉。我姓王，洗衣机昨天刚送到，一开机就不对劲。",
+      "expect_intent": "identity_and_need",
+      "required_slot": "order_id",
+      "points": [
+        {"id": "apology", "kind": "ack", "text": "非常抱歉给您添麻烦了。"},
+        {"id": "record", "kind": "answer", "text": "我先把您的订单记录调出来。"}
+      ],
+      "must_cover": ["apology", "record"]
+    },
+    {
+      "n": 2,
+      "user": "订单号是 800123，型号 WASHER-9000。脱水的时候声音特别大，整个机器都在抖。",
+      "expect_intent": "fact_check",
+      "required_slot": "symptom_detail",
+      "points": [
+        {"id": "confirm_order", "kind": "answer", "text": "我查到订单 800123，WASHER-9000，昨天到货，还在两年保修期内。"},
+        {"id": "safety", "kind": "answer", "text": "在师傅上门之前，建议先不要用脱水功能，剧烈抖动可能会伤到减震件。"}
+      ],
+      "must_cover": ["confirm_order", "safety"]
+    },
+    {
+      "n": 3,
+      "user": "我试过把地脚调平了，还是没有用，而且现在机器已经不敢用了。",
+      "expect_intent": "issue_clarify",
+      "required_slot": "impact",
+      "points": [
+        {"id": "diagnose", "kind": "answer", "text": "地脚调平后仍然抖动，大概率是减震器的问题，这属于保修范围。"},
+        {"id": "photo", "kind": "answer", "text": "您方便拍一段十秒的视频吗？师傅上门前可以先判断要带哪个配件。"}
+      ],
+      "must_cover": ["diagnose", "photo"]
+    },
+    {
+      "n": 4,
+      "user": "你们打算怎么处理？我要换一台。",
+      "expect_intent": "resolution",
+      "required_slot": "consent",
+      "points": [
+        {"id": "replace", "kind": "ack", "text": "可以，我给您安排换机。"},
+        {"id": "process", "kind": "answer", "text": "换机走以旧换新流程，旧机我们上门拉走，运费和上门费都不收。"}
+      ],
+      "must_cover": ["replace", "process"]
+    },
+    {
+      "n": 5,
+      "user": "换的话多久能到？上门费谁出？",
+      "expect_intent": "timing_commitment",
+      "required_slot": "address_confirm",
+      "points": [
+        {"id": "sla", "kind": "answer", "text": "确认后 48 小时内送到，上门费和运费都由我们承担。"},
+        {"id": "credit", "kind": "answer", "text": "另外这次延误我给您补一张运费券。"}
+      ],
+      "must_cover": ["sla", "credit"]
+    },
+    {
+      "n": 6,
+      "user": "好的，那就这样，谢谢。",
+      "expect_intent": "recap_close",
+      "required_slot": "recap",
+      "points": [
+        {"id": "recap_all", "kind": "answer", "text": "订单 800123，WASHER-9000，免费换机，48 小时内送达，工单 TC-6601。"}
+      ],
+      "must_cover": ["recap_all"]
+    }
+  ]
+}

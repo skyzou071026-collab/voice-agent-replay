@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>语音客服 · 六轮回放台</title>
+<style>
+  :root{
+    --bg:#0a0f1e; --panel:#111a30; --panel2:#0e1526; --line:#1f2b45;
+    --text:#e8eefc; --muted:#8493ad; --teal:#37d3b6; --teal-dim:#1d8e7c;
+    --red:#ff6b6b; --red-dim:#5d2430; --amber:#f5b642; --blue:#5b9dff;
+    --mono:"Cascadia Mono","JetBrains Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    background:radial-gradient(1200px 600px at 20% -10%, #12224a 0%, var(--bg) 55%);
+    color:var(--text);
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    font-size:14px; line-height:1.5;
+  }
+  header{
+    display:flex; align-items:center; gap:12px; padding:12px 20px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); background:rgba(10,15,30,.85);
+    position:sticky; top:0; z-index:20; backdrop-filter:blur(8px);
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.5px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal)}
+  .sub{color:var(--muted);font-size:12px;margin-left:2px}
+  .grow{flex:1}
+  select,button{
+    font:inherit; color:var(--text); background:var(--panel);
+    border:1px solid var(--line); border-radius:8px; padding:6px 11px; cursor:pointer;
+  }
+  select{max-width:280px}
+  select:focus,button:focus{outline:2px solid var(--teal-dim); outline-offset:1px}
+  button.primary{background:linear-gradient(180deg,#2fbfa6,#199b86);border-color:#37d3b6;color:#04120f;font-weight:700}
+  button.ghost{background:transparent}
+  button:disabled{opacity:.5;cursor:progress}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  .seg button{border:0;border-radius:0;background:transparent;padding:7px 12px}
+  .seg button.on{background:var(--teal);color:#04120f;font-weight:700}
+
+  main{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:16px;padding:16px 20px 40px;align-items:start}
+  main > section,main > aside{min-width:0}
+  body{overflow-x:hidden}
+  @media (max-width:1024px){ main{grid-template-columns:1fr} }
+
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+  .kpi .label{color:var(--muted);font-size:12px}
+  .kpi .value{font-family:var(--mono);font-size:22px;font-weight:700;margin-top:2px}
+  .kpi.ok .value{color:var(--teal)} .kpi.bad .value{color:var(--red)}
+  .kpi .hint{color:var(--muted);font-size:11px}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .card h3{margin:0;padding:12px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.4px}
+
+  .round{padding:12px 14px;border-bottom:1px solid var(--line);min-width:0}
+  .round:last-child{border-bottom:0}
+  .round-head{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:8px;flex-wrap:wrap}
+  .tag{font-family:var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--text)}
+  .tag.ok{color:var(--teal);border-color:var(--teal-dim)}
+  .tag.bad{color:var(--red);border-color:var(--red-dim)}
+  .track{position:relative;height:26px;background:var(--panel2);border-radius:6px;overflow:hidden;margin:5px 0 8px;width:100%}
+  .seg-bar{position:absolute;top:3px;bottom:3px;border-radius:4px;opacity:.95}
+  .seg-user{background:#2c3a5c}
+  .seg-gap{background:repeating-linear-gradient(45deg,#5d2430,#5d2430 4px,#3a1620 4px,#3a1620 8px)}
+  .seg-ack{background:linear-gradient(90deg,#2fbfa6,#37d3b6)}
+  .seg-answer{background:linear-gradient(90deg,#3b7ddd,#5b9dff)}
+  .seg-q{background:linear-gradient(90deg,#b98a25,#f5b642)}
+  .playhead{position:absolute;top:0;bottom:0;width:2px;background:#fff;opacity:.85;display:none}
+  .bubble{display:flex;gap:8px;margin:6px 0;align-items:flex-start;min-width:0}
+  .who{flex:0 0 42px;font-size:11px;color:var(--muted);font-family:var(--mono);padding-top:5px}
+  .bubble > div:last-child{flex:1;min-width:0}
+  .txt{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:7px 10px;max-width:100%;word-break:break-word}
+  .bubble.user .txt{background:#16233d;border-color:#24355a}
+  .bubble.ack .txt{border-color:var(--teal-dim)}
+  .bubble.answer .txt{border-color:#2d4a7a}
+  .bubble.question .txt{border-color:#6b5320}
+  .meta{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:3px}
+  /* 未到时间点的气泡直接不占位：否则整页会先撑出几千像素空白，看起来像没渲染 */
+  .bubble.hidden-b:not(.show-b){display:none}
+  .show-b{animation:popIn .2s ease both}
+  @keyframes popIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  aside{display:flex;flex-direction:column;gap:14px}
+  .checks{display:flex;flex-direction:column}
+  .check{display:flex;gap:8px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);font-size:12.5px}
+  .check:last-child{border-bottom:0}
+  .check .v{font-family:var(--mono);color:var(--muted);margin-left:auto}
+  .ico-ok{color:var(--teal)} .ico-bad{color:var(--red)} .ico-na{color:var(--muted)}
+  .tag.base{color:var(--muted);border-color:var(--line);font-weight:400}
+  .h3hint{color:var(--muted);font-weight:400;font-size:11px;margin-left:6px}
+  .srctag{font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-weight:400}
+  .srctag.live{color:#04120f;background:var(--teal);border-color:var(--teal);font-weight:700}
+  .check.is-na{opacity:.62}
+
+  .fail{padding:9px 14px;border-bottom:1px solid var(--line);font-size:12.5px}
+  .fail:last-child{border-bottom:0}
+  .fail code{font-family:var(--mono);color:var(--amber);font-size:11.5px}
+  .rules{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px}
+  .rule{font-family:var(--mono);font-size:11px;border:1px solid var(--teal-dim);color:var(--teal);border-radius:999px;padding:2px 9px}
+
+  .diff{padding:8px 12px;font-family:var(--mono);font-size:11.5px;max-height:320px;overflow:auto;white-space:pre-wrap}
+  .diff .add{color:#7ee0c4;background:rgba(55,211,182,.08);display:block;padding:1px 4px;border-radius:3px}
+  .diff .del{color:#ff9b9b;background:rgba(255,107,107,.08);display:block;padding:1px 4px;border-radius:3px;text-decoration:line-through}
+  .diff .ctx{color:var(--muted);display:block;padding:1px 4px}
+  .diff .hunk{color:var(--blue);display:block;padding:3px 4px}
+
+  audio{width:calc(100% - 28px);margin:10px 14px 14px}
+  .note{padding:0 14px 12px;color:var(--muted);font-size:11.5px}
+  .toast{
+    position:fixed;right:22px;bottom:22px;background:#16233d;border:1px solid var(--teal-dim);
+    color:var(--text);padding:10px 16px;border-radius:10px;opacity:0;transform:translateY(8px);
+    transition:.25s;pointer-events:none;z-index:99;max-width:420px;
+  }
+  .toast.on{opacity:1;transform:none}
+  .empty{padding:26px 14px;color:var(--muted);text-align:center}
+  .voicebar{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  .voicebar .wave{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);animation:pulse 1s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .voicebar button{padding:3px 10px;font-size:12px}
+  .round.playing{background:rgba(55,211,182,.05)}
+  .banner{
+    margin-bottom:12px;padding:9px 13px;border-radius:10px;font-size:12.5px;line-height:1.55;
+    background:rgba(245,182,66,.1);border:1px solid rgba(245,182,66,.45);color:#f3d79b;
+  }
+  .banner.bad{background:rgba(255,107,107,.1);border-color:rgba(255,107,107,.5);color:#ffb3b3}
+  .banner b{color:#fff}
+  body.dragover::after{
+    content:"松手导入这份案例 JSON";position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    background:rgba(10,15,30,.82);border:3px dashed var(--teal);font-size:22px;color:var(--teal);z-index:99;
+  }
+  .legend{display:flex;gap:12px;padding:8px 14px;color:var(--muted);font-size:11.5px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+  .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span class="dot"></span>语音客服 · 六轮回放台</div>
+  <div class="sub">用户说完 → 有效回答 的耗时，看得见、可复测</div>
+  <div class="grow"></div>
+  <select id="caseSel" title="选择案例"></select>
+  <button id="btnImport" class="ghost" title="导入一份新的案例 JSON（也可以直接把文件拖进页面）">＋ 导入案例</button>
+  <input id="fileInput" type="file" accept=".json,application/json" style="display:none" />
+  <button id="btnLiveOnce" class="primary" title="现场跑一遍：ASR → 开场白与模型并行 → 合成语音，全程实测">⚡ 实时生成一遍</button>
+  <div class="seg" id="verSeg">
+    <button data-v="v1">v1 基线</button>
+    <button data-v="v2" class="on">v2 调优后</button>
+    <button data-v="compare">并排对比</button>
+  </div>
+  <button id="btnRun" class="primary">▶ 回放</button>
+  <button id="btnVoice" class="ghost" title="按真实节奏播放六轮对话（需要客服语音，即真实 Agent 链路）">🎧 语音回放</button>
+  <button id="btnRetest" class="ghost" title="同一案例、同一输入再跑一次，核对结果是否一致">⟳ 复测</button>
+</header>
+
+<main>
+  <section>
+    <div id="banner" class="banner" style="display:none"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="card">
+      <h3>六轮通话时间线 <span id="caseTitle" style="color:var(--teal);font-weight:400"></span> <span id="srcTag" class="srctag">仿真链路</span></h3>
+      <div class="legend">
+        <span><i class="sw" style="background:#2c3a5c"></i>用户说话</span>
+        <span><i class="sw" style="background:#5d2430"></i>静默（&gt;800ms 记为无反馈）</span>
+        <span><i class="sw" style="background:#37d3b6"></i>确认语</span>
+        <span><i class="sw" style="background:#5b9dff"></i>有效回答</span>
+        <span><i class="sw" style="background:#f5b642"></i>追问</span>
+      </div>
+      <div id="voiceBar" class="voicebar" style="display:none"></div>
+      <div id="timeline"><div class="empty">选择一个案例，点「回放」</div></div>
+    </div>
+  </section>
+
+  <aside>
+    <div class="card">
+      <h3>门禁检查 <span class="h3hint">当前 v2 · 右标为 v1 基线在同一项的结果</span></h3>
+      <div class="checks" id="checks"><div class="empty">—</div></div>
+    </div>
+    <div class="card">
+      <h3>失败归因（基线 v1）</h3>
+      <div id="fails"><div class="empty">—</div></div>
+      <h3 style="border-top:1px solid var(--line)">自动注入的规则</h3>
+      <div class="rules" id="rules"><span class="note" style="padding:0">—</span></div>
+    </div>
+    <div class="card">
+      <h3>提示词 diff（v1 → v2）</h3>
+      <div class="diff" id="diff"><div class="empty">—</div></div>
+    </div>
+    <div class="card">
+      <h3>原始来电录音</h3>
+      <audio id="audio" controls preload="none"></audio>
+      <div class="note" id="audioNote">—</div>
+    </div>
+  </aside>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const state = {cases:[], caseId:null, ver:'v2', lastPayload:null, playing:false};
+
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(t._t); t._t = setTimeout(()=>t.classList.remove('on'), 2600);
+}
+function esc(s){ return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+function showBanner(text, kind){
+  const b = $('#banner');
+  if(!text){ b.style.display='none'; b.innerHTML=''; return; }
+  b.className = 'banner' + (kind==='bad' ? ' bad' : '');
+  b.innerHTML = text;
+  b.style.display = 'block';
+}
+
+function renderCaseList(){
+  const sel = $('#caseSel');
+  sel.innerHTML = state.cases.map(c=>{
+    const bad = c.error ? '（载入失败）' : '';
+    return `<option value="${c.id}">${esc(c.title)}${bad}（${esc(c.type||'—')}）</option>`;
+  }).join('');
+  if(state.caseId) sel.value = state.caseId;
+}
+
+async function api(path){
+  const r = await fetch(path);
+  if(!r.ok){ const e = await r.text(); throw new Error(e); }
+  return r.json();
+}
+
+function caseHasLive(id, ver){
+  const c = state.cases.find(x=>x.id===id);
+  return !!(c && c.live && c.live.includes(ver));
+}
+
+function setSourceTag(){
+  const tag = $('#srcTag');
+  if(!tag) return;
+  const isLive = true;
+  tag.textContent = isLive ? '真实 Agent 链路 · MiniMax 实测' : '仿真链路 · 确定性';
+  tag.className = 'srctag' + (isLive ? ' live' : '');
+}
+
+async function boot(){
+  const vp = new URLSearchParams(location.search).get('view');
+  if(vp === 'compare'){ state.ver = 'compare'; document.querySelectorAll('#verSeg button').forEach(x=>x.classList.toggle('on', x.dataset.v==='compare')); }
+  state.cases = await api('/api/cases');
+  const wantCase = new URLSearchParams(location.search).get('case');
+  state.caseId = (wantCase && state.cases.some(c=>c.id===wantCase)) ? wantCase : (state.cases[0]?.id || null);
+  renderCaseList();
+  $('#caseSel').onchange = () => { state.caseId = $('#caseSel').value; state.lastPayload = null; $('#timeline').innerHTML='<div class="empty">点「回放」开始</div>'; loadMeta(); };
+  setSourceTag();
+  await loadMeta();
+  await run();
+  if(new URLSearchParams(location.search).get('voice') === '1') setTimeout(()=>voicePlay(), 700);
+}
+
+async function loadMeta(){
+  if(!state.caseId) return;
+  const meta = state.cases.find(c=>c.id===state.caseId);
+  if(meta && meta.error){
+    showBanner(`<b>这份案例载入失败</b>：${esc(meta.error)}<br>修好 JSON 后重新导入即可，其余案例不受影响。`, 'bad');
+    $('#timeline').innerHTML = '<div class="empty">案例载入失败，详见上方说明</div>';
+    $('#kpis').innerHTML = '';
+    return;
+  }
+  let c;
+  try { c = await api('/api/case?id='+state.caseId); }
+  catch(e){ showBanner('读取案例失败：'+esc(e.message), 'bad'); return; }
+  $('#caseTitle').textContent = `· ${c.title}`;
+  const audioFile = (c.audio||'').split('/').pop();
+  if(audioFile){
+    $('#audio').src = '/audio/' + audioFile;
+    $('#audio').style.display = '';
+  } else {
+    $('#audio').removeAttribute('src');
+    $('#audio').style.display = 'none';
+  }
+  const realDur = c.audio_duration_ms ? `原始录音 ${(c.audio_duration_ms/1000).toFixed(1)} 秒（第 1 轮时长直接取自它）` : '';
+  $('#audioNote').textContent = [c.audio_note, realDur].filter(Boolean).join('　') || (audioFile ? '' : '这份案例没有附原始录音（不影响延迟测量与复测）');
+  if(c.warnings && c.warnings.length){
+    showBanner('案例已按默认规则补全：' + c.warnings.map(esc).join('；'));
+  } else if(!(meta && meta.error)){
+    showBanner('');
+  }
+  const p = await api('/api/prompts');
+  renderDiff(p.diff);
+  loadCompare();
+}
+
+async function loadCompare(){
+  if(!state.caseId) return;
+  if(!caseHasLive(state.caseId, 'v1')){ return; }
+  const d = await api('/api/compare?id='+state.caseId);
+  state.baseChecks = d.v1.eval.checks;
+  renderChecks(d.v2.eval.checks, d.v1.eval.checks);
+  renderFails(d.diagnosis);
+  renderRules(d.rules);
+  if(state.ver === 'compare'){ renderCompare(d); renderKpis(d.v2.session.metrics, d.v1.session.metrics, d.v2.session); }
+}
+
+function renderKpis(m, m1, session){
+  if(m.source === 'live'){
+    const llm = session ? Math.round(session.rounds.reduce((a,r)=>a+(r.llm_ttft_ms||0),0)/Math.max(1,session.rounds.length)) : 0;
+    const asr = session ? Math.round(session.rounds.reduce((a,r)=>a+(r.asr_ms||0),0)/Math.max(1,session.rounds.length)) : 0;
+    $('#kpis').innerHTML = [
+      {label:'起始应答 P95', value:m.first_audio_p95_ms+'ms', hint:'实测：用户说完 → 客服开口', ok:m.first_audio_p95_ms<=700},
+      {label:'无反馈等待', value:`${m.dead_air_rounds}/${m.rounds}`, hint:'静默超过 800ms 的轮数', ok:m.dead_air_rounds===0},
+      {label:'模型首字 P50', value:llm+'ms', hint:(session && session.live && session.live.model ? session.live.model : '模型') + ' 实测首字延迟', ok:llm<=1000},
+      {label:'语音识别 P50', value:asr+'ms', hint:(session && session.live && session.live.asr_model ? session.live.asr_model : 'ASR') + ' 实测转写耗时', ok:asr<=800},
+    ].map(c=>`<div class="kpi ${c.ok?'ok':'bad'}"><div class="label">${c.label}</div><div class="value">${c.value}</div><div class="hint">${c.hint}</div></div>`).join('');
+    return;
+  }
+  const cards = [
+    {label:'起始应答 P95', value:m.first_audio_p95_ms+'ms', hint:'用户说完 → 第一句开始播', ok:m.first_audio_p95_ms<=700},
+    {label:'无反馈等待', value:`${m.dead_air_rounds}/${m.rounds}`, hint:'静默超过 800ms 的轮数', ok:m.dead_air_rounds===0},
+    {label:'有效回答 P50', value:m.effective_p50_ms+'ms', hint:'→ 实质内容开始播', ok:m.effective_p50_ms<=2000},
+    {label:'追问 + 覆盖', value:`${Math.round(m.slot_rate*100)}% / ${Math.round(m.answer_rate*100)}%`, hint:'关键信息追问 / 要点覆盖', ok:m.slot_rate>=.95 && m.answer_rate>=.9},
+  ];
+  $('#kpis').innerHTML = cards.map(c=>`
+    <div class="kpi ${c.ok?'ok':'bad'}">
+      <div class="label">${c.label}</div>
+      <div class="value">${c.value}</div>
+      <div class="hint">${c.hint}</div>
+    </div>`).join('');
+}
+
+function renderChecks(checks2, checks1){
+  const fmt = (c) => {
+    if(c.na) return '不适用';
+    if(c.unit === 'ratio') return (c.value*100).toFixed(0)+'%';
+    if(c.unit === 'ms') return c.value+'ms';
+    if(c.unit === 'bool') return c.value ? '是' : '否';
+    return c.value;
+  };
+  const sameCase = checks1 && checks2 && checks1.length === checks2.length;
+  $('#checks').innerHTML = checks2.map((c,i)=>{
+    const base = (checks1 || []).find(x=>x.name===c.name);
+    const showBase = sameCase && base && !c.na && !base.na && base.pass !== c.pass;
+    const icon = c.na ? '<span class="ico-na">—</span>'
+                      : `<span class="${c.pass?'ico-ok':'ico-bad'}">${c.pass?'✔':'✘'}</span>`;
+    return `<div class="check ${c.na?'is-na':''}">
+      ${icon}
+      <span>${esc(c.name)}</span>
+      <span class="v">${fmt(c)}</span>
+      ${showBase ? `<span class="tag base" title="v1 基线在这一项：${fmt(base)}">v1 ${base.pass?'通过':'未过'}</span>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function renderFails(diag){
+  if(!diag.items.length){ $('#fails').innerHTML = '<div class="empty">基线无失败项</div>'; return; }
+  const shown = diag.items.slice(0,8);
+  $('#fails').innerHTML = shown.map(i=>`
+    <div class="fail"><code>${i.code}</code> · R${i.round}<br>${esc(i.detail)}</div>`).join('')
+    + (diag.items.length>8?`<div class="fail" style="color:var(--muted)">…共 ${diag.items.length} 项</div>`:'');
+}
+
+function renderRules(rules){
+  $('#rules').innerHTML = rules.length ? rules.map(r=>`<span class="rule">${r}</span>`).join('')
+    : '<span class="note" style="padding:0">无</span>';
+}
+
+function renderDiff(diff){
+  if(!diff || !diff.length){ $('#diff').innerHTML='<div class="empty">—</div>'; return; }
+  $('#diff').innerHTML = diff.map(d=>`<span class="${d.op}">${esc(d.text)||' '}</span>`).join('');
+}
+
+function chunkClass(kind){ return kind==='ack'?'ack':kind==='question'?'question':'answer'; }
+
+function renderRound(r, opts){
+  // 时间轴以"用户开口"为 0；agent 的 start_ms 以"用户说完"(T0) 为 0，需要平移 user_dur。
+  // opts.offset 是这一轮在整通电话里的起点，不加它六轮会同时开始回放
+  const off = (opts && opts.offset) || 0;
+  const lastEnd = r.chunks.length ? r.chunks[r.chunks.length-1].end_ms : 0;
+  const scale = Math.max(r.user_dur_ms + lastEnd + 300, r.user_dur_ms + 600);
+  const pct = v => (v / scale * 100).toFixed(2) + '%';
+  const bars = [];
+  bars.push(`<div class="seg-bar seg-user" style="left:0;width:${pct(r.user_dur_ms)}" title="用户说话 ${r.user_dur_ms}ms"></div>`);
+  const first = r.chunks[0];
+  if(first && first.start_ms > 0){
+    bars.push(`<div class="seg-bar seg-gap" style="left:${pct(r.user_dur_ms)};width:${pct(first.start_ms)}" title="静默 ${first.start_ms}ms"></div>`);
+  }
+  r.chunks.forEach(c=>{
+    const left = r.user_dur_ms + c.start_ms;
+    bars.push(`<div class="seg-bar ${c.kind==='ack'?'seg-ack':c.kind==='question'?'seg-q':'seg-answer'}" style="left:${pct(left)};width:${pct(Math.max(c.end_ms-c.start_ms,120))}" title="${c.kind} ${c.start_ms}ms"></div>`);
+  });
+  const bubbles = r.chunks.map((c,i)=>`
+    <div class="bubble ${chunkClass(c.kind)} hidden-b" data-t="${off + r.user_dur_ms + c.start_ms}">
+      <div class="who">${c.kind==='ack'?'客服·确认':c.kind==='question'?'客服·追问':'客服'}</div>
+      <div>
+        <div class="txt">${esc(c.text)}</div>
+        <div class="meta">▶ 用户说完后 ${c.start_ms}ms 起播${c.slot?' · slot: '+c.slot:''}</div>
+      </div>
+    </div>`).join('');
+  const badge = r.dead_air ? '<span class="tag bad">⚠ 无反馈 '+r.silence_ms+'ms</span>' : '<span class="tag ok">首声 '+r.first_audio_ms+'ms</span>';
+  return `
+  <div class="round" data-round="${r.n}">
+    <div class="round-head">
+      <span class="tag">R${r.n}</span>
+      <span>${opts.label?`<b style="color:${opts.color}">${opts.label}</b>`:''}</span>
+      ${badge}
+      ${r.intent && r.intent !== '—' ? `<span class="tag ${r.intent_ok?'ok':'bad'}">意图 ${r.intent}</span>` : ''}
+      ${r.asr_measured === false ? `<span class="tag bad">ASR 未测得</span><span class="tag">模型首字 ${r.llm_ttft_ms}ms</span>` : (r.asr_ms ? `<span class="tag">ASR ${r.asr_ms}ms</span><span class="tag">模型首字 ${r.llm_ttft_ms}ms</span>` : '')}
+      ${r.slot_ok?'':'<span class="tag bad">漏追问</span>'}
+      ${r.answer_ok?'':'<span class="tag bad">漏要点 '+r.missing.join(',')+'</span>'}
+      <span style="margin-left:auto">有效回答 ${r.effective_ms}ms</span>
+    </div>
+    <div class="track">${bars.join('')}</div>
+    <div class="bubble user hidden-b" data-t="${off}">
+      <div class="who">用户</div>
+      <div><div class="txt">${esc(r.user)}</div><div class="meta">${r.user_dur_source==='audio' ? '原始录音 ' : '说了 '}${r.user_dur_ms}ms</div></div>
+    </div>
+    ${bubbles}
+  </div>`;
+}
+
+function roundDur(r){
+  const lastEnd = r.chunks.length ? r.chunks[r.chunks.length-1].end_ms : 0;
+  return r.user_dur_ms + lastEnd + 300;
+}
+
+function renderSingle(session){
+  let clock = 0;
+  $('#timeline').innerHTML = session.rounds.map(r=>{
+    const html = renderRound(r, {offset: clock});
+    clock += roundDur(r) + 200;
+    return html;
+  }).join('');
+  renderKpis(session.metrics, null, session);
+}
+
+function renderCompare(d){
+  const rounds1 = d.v1.session.rounds, rounds2 = d.v2.session.rounds;
+  let clock = 0;
+  $('#timeline').innerHTML = rounds1.map((r,i)=>{
+    const off = clock;
+    clock += Math.max(roundDur(r), roundDur(rounds2[i])) + 200;
+    return `
+    <div style="border-bottom:1px solid var(--line)">
+      ${renderRound(r, {label:'v1 基线', color:'var(--red)', offset: off})}
+      ${renderRound(rounds2[i], {label:'v2 调优后', color:'var(--teal)', offset: off})}
+    </div>`;
+  }).join('');
+}
+
+const PLAY_SPEED = 2.0;   // 回放加速倍率：真实通话 1 分钟，这里 30 秒看完
+let playSeq = 0;   // 播放序号：重新渲染后旧循环自动作废，避免新内容永远不出现
+function play(){
+  const seq = ++playSeq;
+  state.playing = true;
+  const items = [...document.querySelectorAll('#timeline .hidden-b, #timeline .show-b')];
+  items.forEach(el=>el.classList.remove('show-b'));
+  const queue = items.map(el=>({el, t:parseInt(el.dataset.t||'0',10)})).sort((a,b)=>a.t-b.t);
+  if(!queue.length){ state.playing=false; return; }
+  const t0 = performance.now();
+  const tick = () => {
+    if(seq !== playSeq) return;                       // 已被新的一轮播放取代
+    const now = (performance.now() - t0) * PLAY_SPEED;
+    while(queue.length && queue[0].t <= now){ queue.shift().el.classList.add('show-b'); }
+    if(queue.length) requestAnimationFrame(tick);
+    else state.playing = false;
+  };
+  requestAnimationFrame(tick);
+}
+
+async function run(){
+  if(!state.caseId) return;
+  const meta = state.cases.find(c=>c.id===state.caseId);
+  if(meta && meta.error){ showBanner(`<b>这份案例载入失败</b>：${esc(meta.error)}`, 'bad'); return; }
+  const ver = state.ver === 'compare' ? 'v2' : state.ver;
+  $('#btnRun').disabled = true;
+  try{
+    if(state.ver === 'compare'){
+      const d = await api('/api/compare?id='+state.caseId);
+      state.lastSession = d.v2.session;
+      renderCompare(d); renderKpis(d.v2.session.metrics, d.v1.session.metrics, d.v2.session);
+      renderChecks(d.v2.eval.checks, d.v1.eval.checks); renderFails(d.diagnosis); renderRules(d.rules);
+      state.lastPayload = d;
+    } else {
+      const p = await api(`/api/run?id=${state.caseId}&prompt=${ver}`);
+      renderSingle(p.session);
+      state.lastSession = p.session;
+      renderChecks(p.eval.checks, ver === 'v2' ? state.baseChecks : null);
+      state.lastPayload = p;
+    }
+    if(location.search.indexOf('still')>=0){ document.querySelectorAll('#timeline .hidden-b').forEach(el=>el.classList.add('show-b')); }
+    else play();
+  }catch(e){ toast('运行失败：'+e.message); }
+  finally{ $('#btnRun').disabled = false; }
+}
+
+async function retest(){
+  if(!state.caseId) return;
+  const before = JSON.stringify(state.lastPayload);
+  await run();
+  const after = JSON.stringify(state.lastPayload);
+  if(before && before === after) toast('复测一致：同一案例、同一输入，时间线与指标完全相同 ✔');
+  else toast('已重新跑一次');
+}
+
+document.querySelectorAll('#verSeg button').forEach(b=>{
+  b.onclick = () => {
+    document.querySelectorAll('#verSeg button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); state.ver = b.dataset.v; state.lastPayload = null;
+    run();
+  };
+});
+/* ---------------- 语音回放：按真实节奏放完六轮 ---------------- */
+state.voiceToken = 0;
+
+function voiceStop(){
+  state.voiceToken++;
+  if(state.voiceAudio){ try{ state.voiceAudio.pause(); }catch(e){} state.voiceAudio = null; }
+  document.querySelectorAll('#timeline .round.playing').forEach(el=>el.classList.remove('playing'));
+  const bar = $('#voiceBar');
+  if(bar){ bar.style.display='none'; bar.innerHTML=''; }
+}
+
+function vsleep(ms, token){
+  return new Promise(res=>{
+    const t0 = performance.now();
+    const tick = ()=>{
+      if(token !== state.voiceToken) return res();
+      const left = ms - (performance.now() - t0);
+      if(left <= 0) return res();
+      setTimeout(tick, Math.min(120, Math.max(20, left)));
+    };
+    tick();
+  });
+}
+
+function playClip(src, token){
+  return new Promise(res=>{
+    const a = new Audio(src);
+    state.voiceAudio = a;
+    let done = false;
+    const finish = ()=>{ if(done) return; done = true; if(state.voiceAudio === a) state.voiceAudio = null; res(); };
+    a.onended = finish;
+    a.onerror = finish;
+    a.play().catch(finish);
+    const guard = setInterval(()=>{
+      if(token !== state.voiceToken){ clearInterval(guard); try{a.pause();}catch(e){} finish(); }
+    }, 200);
+    a.addEventListener('ended', ()=>clearInterval(guard));
+  });
+}
+
+async function voicePlay(){
+  const sess = state.lastSession;
+  if(!sess){ toast('先点一次「回放」把这一轮加载出来，再点语音回放'); return; }
+  const hasAny = sess.rounds.some(r=>r.user_audio || r.chunks.some(c=>c.audio));
+  const hasAgentVoice = sess.rounds.some(r=>r.chunks.some(c=>c.audio));
+  if(!hasAgentVoice){ toast('这条链路没有客服语音：仿真链路是纯时间线，切到「真实 Agent」听完整通话'); return; }
+  voiceStop();
+  const token = state.voiceToken;
+  const bar = $('#voiceBar');
+  bar.style.display = 'flex';
+  const setBar = (txt)=>{ bar.innerHTML = `<span class="wave"></span><span>${esc(txt)}</span><span style="flex:1"></span><button onclick="voiceStop()">停止</button>`; };
+
+  for(const r of sess.rounds){
+    if(token !== state.voiceToken) return;
+    document.querySelectorAll('#timeline .round.playing').forEach(el=>el.classList.remove('playing'));
+    const el = document.querySelector(`#timeline .round[data-round="${r.n}"]`);
+    if(el){ el.classList.add('playing'); try{ el.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){} }
+
+    setBar(`R${r.n} · 用户在说${r.user_audio && r.user_audio.source==='recording' ? '（原始录音）' : ''}`);
+    if(r.user_audio && r.user_audio.src) await playClip(r.user_audio.src, token);
+    else await vsleep(r.user_dur_ms, token);
+    if(token !== state.voiceToken) return;
+
+    const gap = r.chunks[0] ? r.chunks[0].start_ms : 0;
+    setBar(`R${r.n} · 静默 ${gap}ms${gap > 800 ? '（超过 800ms，判为无反馈）' : ''}`);
+    await vsleep(gap, token);
+
+    for(let i=0;i<r.chunks.length;i++){
+      if(token !== state.voiceToken) return;
+      const c = r.chunks[i];
+      const label = c.kind === 'ack' ? '确认' : c.kind === 'question' ? '追问' : '回答';
+      setBar(`R${r.n} · 客服${label}：${c.text.slice(0,20)}…`);
+      if(c.audio && c.audio.src) await playClip(c.audio.src, token);
+      else await vsleep(600, token);
+      const nx = r.chunks[i+1];
+      if(nx){
+        const played = c.audio && c.audio.dur_ms ? c.audio.dur_ms : 600;
+        const wait = Math.max(120, Math.min(1200, nx.start_ms - (c.start_ms + played)));
+        await vsleep(wait, token);
+      }
+    }
+    await vsleep(450, token);
+  }
+  if(token === state.voiceToken){
+    setBar('六轮播放结束');
+    setTimeout(()=>{ if(token === state.voiceToken) $('#voiceBar').style.display='none'; }, 2200);
+  }
+}
+
+$('#btnVoice').onclick = voicePlay;
+/* ---------------- 实时生成一遍：现场跑 ASR → 并行开场白/模型 → TTS ---------------- */
+$('#btnLiveOnce').onclick = async () => {
+  if(!state.caseId) return;
+  const btn = $('#btnLiveOnce');
+  btn.disabled = true;
+  const old = btn.textContent;
+  btn.textContent = '⏳ 生成中…';
+  showBanner('<b>正在现场跑一遍真实链路</b>：语音识别 → 开场白与模型并行生成 → 语音合成。六轮大约需要 40–90 秒，期间不要刷新页面。');
+  const t0 = performance.now();
+  const tick = setInterval(()=>{
+    const s = Math.round((performance.now()-t0)/1000);
+    showBanner(`<b>正在现场生成…</b> 已用 ${s} 秒（六轮 ASR + 模型 + 合成）`);
+  }, 1000);
+  try{
+    const ver = state.ver === 'compare' ? 'v2' : state.ver;
+    const p = await api(`/api/live_once?id=${state.caseId}&prompt=${ver}`);
+    clearInterval(tick);
+    renderSingle(p.session);
+    state.lastSession = p.session;
+    renderChecks(p.eval.checks, null);
+    renderKpis(p.session.metrics, null, p.session);
+    state.lastPayload = p;
+    const secs = ((performance.now()-t0)/1000).toFixed(1);
+    showBanner(`<b>实时生成完成</b>：六轮全部由 MiniMax 语音识别 + 大模型 + 语音合成现场产出，用时 ${secs} 秒。` +
+               (p.eval.failures.length ? ` 门禁未过：${p.eval.failures.join('、')}` : ' 门禁全过。'));
+    play();
+  }catch(e){
+    clearInterval(tick);
+    showBanner('实时生成失败：'+esc(e.message), 'bad');
+  }finally{
+    btn.disabled = false;
+    btn.textContent = old;
+  }
+};
+$('#btnRun').onclick = run;
+$('#btnRetest').onclick = retest;
+
+/* ---------------- 导入新案例（换数据） ---------------- */
+async function importCase(raw, filename){
+  try{
+    const r = await fetch('/api/case', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({case: raw, name: filename || ''})
+    });
+    const data = await r.json();
+    if(!r.ok || !data.ok){
+      const problems = (data.problems || []).slice(0,4)
+        .map(p=>`${esc(p.path)}: ${esc(p.message)}`).join('<br>');
+      showBanner(`<b>这份 JSON 还不能用</b>（${esc(filename||'未命名')}）<br>${problems || esc(data.error||'未知错误')}<br>` +
+                 `字段要求见 cases/_template.json。`, 'bad');
+      return;
+    }
+    state.cases = await api('/api/cases');
+    state.caseId = data.id;
+    renderCaseList();
+    $('#caseSel').value = data.id;
+    state.lastPayload = null;
+    if(data.warnings && data.warnings.length)
+      toast('已导入，但有 ' + data.warnings.length + ' 处按默认值补全');
+    else toast('已导入：' + data.id + '（' + data.rounds + ' 轮）');
+    await loadMeta();
+    run();
+  }catch(e){ showBanner('导入失败：'+esc(e.message), 'bad'); }
+}
+
+$('#btnImport').onclick = () => $('#fileInput').click();
+$('#fileInput').onchange = async (ev) => {
+  const f = ev.target.files[0];
+  if(!f) return;
+  try{
+    const raw = JSON.parse(await f.text());
+    await importCase(raw, f.name);
+  }catch(e){ showBanner('这个文件不是合法 JSON：'+esc(e.message), 'bad'); }
+  ev.target.value = '';
+};
+
+let dragDepth = 0;
+window.addEventListener('dragenter', e=>{ e.preventDefault(); dragDepth++; document.body.classList.add('dragover'); });
+window.addEventListener('dragover', e=>{ e.preventDefault(); });
+window.addEventListener('dragleave', e=>{ e.preventDefault(); if(--dragDepth<=0) document.body.classList.remove('dragover'); });
+window.addEventListener('drop', async e=>{
+  e.preventDefault(); dragDepth = 0; document.body.classList.remove('dragover');
+  const f = e.dataTransfer.files && e.dataTransfer.files[0];
+  if(!f) return;
+  try{ await importCase(JSON.parse(await f.text()), f.name); }
+  catch(err){ showBanner('这个文件不是合法 JSON：'+esc(err.message), 'bad'); }
+});
+
+boot();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

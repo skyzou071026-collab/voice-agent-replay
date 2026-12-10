@@ -1,0 +1,36 @@
+{
+  "_怎么用": [
+    "1. 复制这个文件成 my_case.json，改 id / title / caller / rounds。",
+    "2. rounds 必须是 6 轮，字段含义见下。",
+    "3. 跑：python eval/run_eval.py --case-file cases/my_case.json",
+    "4. 或起服务后在页面加 ?case=my_case 复测（把新文件放回 cases/ 目录即可自动出现在下拉框）。"
+  ],
+  "id": "my_case",
+  "title": "换数据复测示例",
+  "type": "Complaint | Technical Issue | Product Inquiry | Order Placement | Compliment",
+  "sentiment": "Angry | Frustrated | Neutral | Happy | Confused",
+  "lang": "en",
+  "caller": {"name": "来电人姓名", "order": "订单号或 N/A", "product": "产品型号"},
+  "source": {"dataset": "数据来源", "file": "对应录音文件", "license": "CC BY 4.0", "url": ""},
+  "audio": "audio/xxx.wav",
+  "audio_note": "第 1 轮为原始录音，其余为脚本化追问",
+  "rounds": [
+    {
+      "n": 1,
+      "user": "这一轮用户会说的话（英文，用于意图识别与语音时长估算）",
+      "expect_intent": "identity_and_need",
+      "required_slot": "order_id",
+      "points": [
+        {"id": "apology", "kind": "ack", "text": "确认语（不超过 8 个词），没有 ACK_FIRST 规则时会并进正文。"},
+        {"id": "record", "kind": "answer", "text": "实质回答要点。v1 只取第一条，所以后面的政策/时效/费用会被漏掉。"}
+      ],
+      "must_cover": ["apology", "record"]
+    }
+  ],
+  "_字段说明": {
+    "expect_intent": "六选一：identity_and_need / fact_check / issue_clarify / resolution / timing_commitment / recap_close",
+    "required_slot": "对应 agent/slots.json 里的槽位 key；recap 表示不需要追问",
+    "points.kind": "ack=确认语；answer=实质回答；第一条 answer 之外的要点依赖 COVER_ALL_POINTS 规则才会被说出",
+    "must_cover": "必须出现在回答里的 point id，漏掉即判 ANSWER_INCOMPLETE"
+  }
+}

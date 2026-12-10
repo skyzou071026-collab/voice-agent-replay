@@ -1,0 +1,470 @@
+{
+  "case": {
+    "id": "case_06",
+    "title": "洗衣机抖动投诉（中文案例）",
+    "type": "Complaint",
+    "sentiment": "Angry",
+    "caller": {
+      "name": "王先生",
+      "order": "800123",
+      "product": "WASHER-9000"
+    },
+    "audio": "",
+    "source": {
+      "dataset": "中文改写样例（用于验证双语链路）",
+      "file": "",
+      "license": "本作品原创",
+      "url": ""
+    },
+    "audio_note": "中文样例没有配套录音，用于验证「换一组中文数据」也能跑通。",
+    "lang": "zh",
+    "audio_duration_ms": null,
+    "warnings": []
+  },
+  "prompt_version": "v2",
+  "rules": [
+    "ACK_FIRST",
+    "STREAM_SHORT_CHUNKS",
+    "ONE_SLOT_PER_TURN",
+    "COVER_ALL_POINTS",
+    "RECAP_AT_CLOSE",
+    "SPOKEN_BREVITY",
+    "ONE_IDEA_PER_SENTENCE",
+    "COMPANY_VOICE"
+  ],
+  "streaming": true,
+  "profile": {
+    "_comment": "响应管线延迟模型。离线 MockLLM 用它注入可信的 TTFT / TTS 时序；接入真实模型（--llm api）时这些值被实测值替代。数值按 2026 年国内一线语音客服管线标定（ASR 终结 70ms、首包 TTS 130ms、逐词合成 340ms/词）。",
+    "asr_finalize_ms": 70,
+    "llm_ttft_base_ms": 205,
+    "llm_prefill_ms_per_token": 0.055,
+    "llm_decode_ms_per_token": 2.1,
+    "tts_first_chunk_ms": 130,
+    "tts_ms_per_spoken_word": 300,
+    "inter_chunk_gap_ms": 140,
+    "nonstream_tts_ms_per_word": 45,
+    "nonstream_buffer_ms": 520,
+    "jitter_ms_min": 25,
+    "jitter_ms_max": 75,
+    "dead_air_threshold_ms": 800,
+    "target_first_audio_ms": 700,
+    "target_effective_ms": 2000
+  },
+  "rounds": [
+    {
+      "n": 1,
+      "user": "我要投诉。我姓王，洗衣机昨天刚送到，一开机就不对劲。",
+      "user_dur_ms": 300,
+      "user_dur_source": "estimate",
+      "intent": "identity_and_need",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "identity_and_need",
+        "score": 4.75,
+        "lex_score": 2.2,
+        "margin": 4.75,
+        "evidence": [
+          "我姓",
+          "投诉"
+        ],
+        "confidence": "high",
+        "prior_applied": "identity_and_need",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "identity_and_need",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "ack",
+          "text": "非常抱歉给您添麻烦了。",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 493,
+          "end_ms": 793
+        },
+        {
+          "kind": "answer",
+          "text": "我先把您的订单记录调出来。",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 940,
+          "end_ms": 1240
+        },
+        {
+          "kind": "question",
+          "text": "方便说一下订单号吗？我这边把记录调出来。",
+          "slot": "order_id",
+          "slot_source": "catalog",
+          "start_ms": 1390,
+          "end_ms": 1690
+        }
+      ],
+      "silence_ms": 493,
+      "first_audio_ms": 493,
+      "effective_ms": 940,
+      "dead_air": false,
+      "required_slot": "order_id",
+      "slot_asked": [
+        "order_id"
+      ],
+      "slot_na": false,
+      "slot_ok": true,
+      "covered": [
+        "apology",
+        "record"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_06/user_r1.mp3",
+        "dur_ms": 5364,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 2,
+      "user": "订单号是 800123，型号 WASHER-9000。脱水的时候声音特别大，整个机器都在抖。",
+      "user_dur_ms": 900,
+      "user_dur_source": "estimate",
+      "intent": "fact_check",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "fact_check",
+        "score": 6.95,
+        "lex_score": 3.3,
+        "margin": 4.75,
+        "evidence": [
+          "订单号",
+          "型号",
+          "单号"
+        ],
+        "confidence": "high",
+        "prior_applied": "fact_check",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "fact_check",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "我查到订单 800123，WASHER-9000，昨天到货，还在两年保修期内。 在师傅上门之前，建议先不要用脱水功能，剧烈抖动可能会伤到减震件。",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 506,
+          "end_ms": 1406
+        },
+        {
+          "kind": "question",
+          "text": "能具体说下是哪里坏了、什么表现吗？",
+          "slot": "symptom_detail",
+          "slot_source": "catalog",
+          "start_ms": 1555,
+          "end_ms": 1855
+        }
+      ],
+      "silence_ms": 506,
+      "first_audio_ms": 506,
+      "effective_ms": 506,
+      "dead_air": false,
+      "required_slot": "symptom_detail",
+      "slot_asked": [
+        "symptom_detail"
+      ],
+      "slot_na": false,
+      "slot_ok": true,
+      "covered": [
+        "confirm_order",
+        "safety"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_06/user_r2.mp3",
+        "dur_ms": 10188,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 3,
+      "user": "我试过把地脚调平了，还是没有用，而且现在机器已经不敢用了。",
+      "user_dur_ms": 300,
+      "user_dur_source": "estimate",
+      "intent": "issue_clarify",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "issue_clarify",
+        "score": 4.75,
+        "lex_score": 2.2,
+        "margin": 4.75,
+        "evidence": [
+          "我试过",
+          "而且"
+        ],
+        "confidence": "high",
+        "prior_applied": "issue_clarify",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "issue_clarify",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "地脚调平后仍然抖动，大概率是减震器的问题，这属于保修范围。 您方便拍一段十秒的视频吗？师傅上门前可以先判断要带哪个配件。",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 494,
+          "end_ms": 1094
+        },
+        {
+          "kind": "question",
+          "text": "现在是完全用不了吗？从什么时候开始的？",
+          "slot": "impact",
+          "slot_source": "catalog",
+          "start_ms": 1244,
+          "end_ms": 1544
+        }
+      ],
+      "silence_ms": 494,
+      "first_audio_ms": 494,
+      "effective_ms": 494,
+      "dead_air": false,
+      "required_slot": "impact",
+      "slot_asked": [
+        "impact"
+      ],
+      "slot_na": false,
+      "slot_ok": true,
+      "covered": [
+        "diagnose",
+        "photo"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_06/user_r3.mp3",
+        "dur_ms": 5616,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 4,
+      "user": "你们打算怎么处理？我要换一台。",
+      "user_dur_ms": 300,
+      "user_dur_source": "estimate",
+      "intent": "resolution",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "resolution",
+        "score": 4.75,
+        "lex_score": 2.2,
+        "margin": 4.75,
+        "evidence": [
+          "你们打算",
+          "换一台"
+        ],
+        "confidence": "high",
+        "prior_applied": "resolution",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "resolution",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "ack",
+          "text": "可以，我给您安排换机。",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 494,
+          "end_ms": 794
+        },
+        {
+          "kind": "answer",
+          "text": "换机走以旧换新流程，旧机我们上门拉走，运费和上门费都不收。",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 947,
+          "end_ms": 1247
+        },
+        {
+          "kind": "question",
+          "text": "那我现在就按这个方案给您安排，可以吗？",
+          "slot": "consent",
+          "slot_source": "catalog",
+          "start_ms": 1397,
+          "end_ms": 1697
+        }
+      ],
+      "silence_ms": 494,
+      "first_audio_ms": 494,
+      "effective_ms": 947,
+      "dead_air": false,
+      "required_slot": "consent",
+      "slot_asked": [
+        "consent"
+      ],
+      "slot_na": false,
+      "slot_ok": true,
+      "covered": [
+        "replace",
+        "process"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_06/user_r4.mp3",
+        "dur_ms": 3420,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 5,
+      "user": "换的话多久能到？上门费谁出？",
+      "user_dur_ms": 300,
+      "user_dur_source": "estimate",
+      "intent": "timing_commitment",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "timing_commitment",
+        "score": 2.55,
+        "lex_score": 1.1,
+        "margin": 2.55,
+        "evidence": [
+          "多久"
+        ],
+        "confidence": "high",
+        "prior_applied": "timing_commitment",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "timing_commitment",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "确认后 48 小时内送到，上门费和运费都由我们承担。 另外这次延误我给您补一张运费券。",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 516,
+          "end_ms": 1716
+        },
+        {
+          "kind": "question",
+          "text": "麻烦确认一下收货地址和联系电话。",
+          "slot": "address_confirm",
+          "slot_source": "catalog",
+          "start_ms": 1864,
+          "end_ms": 2164
+        }
+      ],
+      "silence_ms": 516,
+      "first_audio_ms": 516,
+      "effective_ms": 516,
+      "dead_air": false,
+      "required_slot": "address_confirm",
+      "slot_asked": [
+        "address_confirm"
+      ],
+      "slot_na": false,
+      "slot_ok": true,
+      "covered": [
+        "sla",
+        "credit"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_06/user_r5.mp3",
+        "dur_ms": 3204,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 6,
+      "user": "好的，那就这样，谢谢。",
+      "user_dur_ms": 300,
+      "user_dur_source": "estimate",
+      "intent": "recap_close",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "recap_close",
+        "score": 6.95,
+        "lex_score": 3.3,
+        "margin": 6.95,
+        "evidence": [
+          "好的",
+          "谢谢",
+          "就这样"
+        ],
+        "confidence": "high",
+        "prior_applied": "recap_close",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "recap_close",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "我把关键信息跟您核对一下。",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 509,
+          "end_ms": 809
+        },
+        {
+          "kind": "answer",
+          "text": "确认一下：订单 800123，WASHER-9000，免费换机，48 小时内送达，工单 TC-6601。",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 978,
+          "end_ms": 2178
+        }
+      ],
+      "silence_ms": 509,
+      "first_audio_ms": 509,
+      "effective_ms": 509,
+      "dead_air": false,
+      "required_slot": "recap",
+      "slot_asked": [],
+      "slot_na": true,
+      "slot_ok": true,
+      "covered": [
+        "recap_all"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_06/user_r6.mp3",
+        "dur_ms": 2556,
+        "source": "minimax"
+      }
+    }
+  ],
+  "metrics": {
+    "rounds": 6,
+    "intent_accuracy": 1.0,
+    "slot_rate": 1.0,
+    "answer_rate": 1.0,
+    "first_audio_p50_ms": 494,
+    "first_audio_p95_ms": 516,
+    "effective_p50_ms": 509,
+    "effective_p95_ms": 947,
+    "dead_air_rounds": 0,
+    "max_silence_ms": 516,
+    "total_silence_ms": 3012,
+    "recap_ok": true,
+    "flow_complete": true,
+    "na": [],
+    "low_confidence_rounds": 0
+  }
+}

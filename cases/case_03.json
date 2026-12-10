@@ -1,0 +1,148 @@
+{
+  "id": "case_03",
+  "title": "空调选型咨询 · 售前",
+  "type": "Product Inquiry",
+  "sentiment": "Neutral",
+  "lang": "en",
+  "caller": {
+    "name": "Sarah Miller",
+    "order": "N/A",
+    "product": "AC-7892"
+  },
+  "source": {
+    "dataset": "Customer Call Center Dataset + Analysis (Rafaqat Khan)",
+    "file": "call_recording_01.wav",
+    "license": "CC BY 4.0",
+    "url": "https://www.kaggle.com/datasets/rafaqatkhan608/customer-call-center-dataset-analysis"
+  },
+  "audio": "audio/call_recording_01.wav",
+  "audio_note": "第 1 轮为用户原始来电录音；第 2–6 轮为脚本化追问，无对应录音。",
+  "rounds": [
+    {
+      "n": 1,
+      "user": "Hello, I am Sarah Miller. I am calling to inquire about the AC-7892 air conditioner unit. I saw it on your website and I have a few questions.",
+      "expect_intent": "identity_and_need",
+      "required_slot": "usage_scene",
+      "points": [
+        {
+          "id": "greet",
+          "kind": "ack",
+          "text": "Happy to help."
+        },
+        {
+          "id": "intro",
+          "kind": "answer",
+          "text": "The AC-7892 is a split inverter unit for rooms up to 30 square meters."
+        }
+      ],
+      "must_cover": [
+        "greet",
+        "intro"
+      ]
+    },
+    {
+      "n": 2,
+      "user": "It is for a bedroom of about 18 square meters. First question: what is the BTU rating?",
+      "expect_intent": "fact_check",
+      "required_slot": "budget",
+      "points": [
+        {
+          "id": "btu",
+          "kind": "answer",
+          "text": "It is rated at 12,000 BTU, which suits 18 square meters comfortably."
+        },
+        {
+          "id": "inverter",
+          "kind": "answer",
+          "text": "Because it is an inverter model, it holds the temperature instead of cycling on and off, so it is quieter at night."
+        }
+      ],
+      "must_cover": [
+        "btu",
+        "inverter"
+      ]
+    },
+    {
+      "n": 3,
+      "user": "Second question: does it come with a remote control, or is that sold separately?",
+      "expect_intent": "fact_check",
+      "required_slot": "address_confirm",
+      "points": [
+        {
+          "id": "remote",
+          "kind": "answer",
+          "text": "The remote is included in the box, and there is a wall bracket for it as well."
+        },
+        {
+          "id": "app",
+          "kind": "answer",
+          "text": "It also pairs with our app over Wi-Fi if you would rather schedule it from your phone."
+        }
+      ],
+      "must_cover": [
+        "remote",
+        "app"
+      ]
+    },
+    {
+      "n": 4,
+      "user": "Good. What about installation, and how long does delivery take?",
+      "expect_intent": "timing_commitment",
+      "required_slot": "timeline",
+      "points": [
+        {
+          "id": "install",
+          "kind": "answer",
+          "text": "Standard installation is included: bracket, drilling and a 3-metre pipe run."
+        },
+        {
+          "id": "extra",
+          "kind": "answer",
+          "text": "Extra pipe beyond 3 metres is charged per metre, and the technician quotes it before starting."
+        }
+      ],
+      "must_cover": [
+        "install",
+        "extra"
+      ]
+    },
+    {
+      "n": 5,
+      "user": "And what is the warranty?",
+      "expect_intent": "timing_commitment",
+      "required_slot": "consent",
+      "points": [
+        {
+          "id": "warranty",
+          "kind": "answer",
+          "text": "Five years on the compressor and two years on parts and labour."
+        },
+        {
+          "id": "stock",
+          "kind": "answer",
+          "text": "It is in stock now, and delivery slots are usually within three working days."
+        }
+      ],
+      "must_cover": [
+        "warranty",
+        "stock"
+      ]
+    },
+    {
+      "n": 6,
+      "user": "That answers everything, thank you.",
+      "expect_intent": "recap_close",
+      "required_slot": "recap",
+      "points": [
+        {
+          "id": "recap_all",
+          "kind": "answer",
+          "text": "AC-7892, 12,000 BTU, remote included, installation inside 3 metres, 5-year compressor warranty, delivery within 3 working days."
+        }
+      ],
+      "must_cover": [
+        "recap_all"
+      ]
+    }
+  ]
+}

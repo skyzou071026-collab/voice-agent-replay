@@ -1,0 +1,388 @@
+{
+  "case_id": "case_04",
+  "version": "v2",
+  "model": "deepseek-chat",
+  "asr_model": "asr-1.0",
+  "filler": {
+    "file": "audio/tts_live/filler_en.mp3",
+    "dur_ms": 2052,
+    "text": "that — right? Pulling that up now."
+  },
+  "rounds": [
+    {
+      "n": 1,
+      "echo": {
+        "text": "Right — calling about the H D two seven seven one hard drive you ordered. Bear with me.",
+        "file": "audio/tts_live/case_04/echo_r1.mp3",
+        "dur_ms": 4464,
+        "tts_first_ms": 329
+      },
+      "user_text_script": "I am calling about the HD-2771 hard drive I ordered. This is Linda Garcia. It was supposed to arrive three days ago and I have had no updates.",
+      "user_audio": {
+        "file": "audio/call_recording_07.wav"
+      },
+      "asr": {
+        "text": "I'm calling about the H D two seven seven one hard drive I ordered. This is Linda Garcia and the order number is six five four three two one. It was supposed to arrive three days ago and I haven't received any updates. The tracking information online is useless. I need this for my business and this delay is causing problems. Can you please look into this and tell me where my order is?",
+        "ms": 1511,
+        "dur_s": 25.15
+      },
+      "reply": "I'm sorry about that. We'll look into order six five four three two one right away. Can you confirm the model number of the drive?",
+      "llm": {
+        "ttft_ms": 343,
+        "total_ms": 542,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "I'm sorry about that.",
+          "file": "audio/tts_live/case_04/v2_r1_0.mp3",
+          "dur_ms": 1152,
+          "tts_first_ms": 222,
+          "tts_total_ms": 435
+        },
+        {
+          "text": "We'll look into order six five four three two one right away.",
+          "file": "audio/tts_live/case_04/v2_r1_1.mp3",
+          "dur_ms": 2880,
+          "tts_first_ms": 329,
+          "tts_total_ms": 682
+        },
+        {
+          "text": "Can you confirm the model number of the drive?",
+          "file": "audio/tts_live/case_04/v2_r1_2.mp3",
+          "dur_ms": 2268,
+          "tts_first_ms": 829,
+          "tts_total_ms": 1073
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 2076,
+          "effective_ms": 2076
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 2076,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 5096
+    },
+    {
+      "n": 2,
+      "echo": {
+        "text": "Got it — the order number is six five four three two one. Give me a second.",
+        "file": "audio/tts_live/case_04/echo_r2.mp3",
+        "dur_ms": 4320,
+        "tts_first_ms": 295
+      },
+      "user_text_script": "The order number is 654321. The tracking page just says in transit, and it has said that for five days.",
+      "user_audio": {
+        "file": "audio/tts/case_04/user_r2.mp3"
+      },
+      "asr": {
+        "text": "The order number is six five four three two one, the tracking page just says in transit and it has said that for five days.",
+        "ms": 707,
+        "dur_s": 8.424
+      },
+      "reply": "I'm sorry about that. The tracking has been stuck for five days. We'll trace the shipment with the carrier now. Can you confirm the model number of the drive?",
+      "llm": {
+        "ttft_ms": 442,
+        "total_ms": 698,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "I'm sorry about that.",
+          "file": "audio/tts_live/case_04/v2_r2_0.mp3",
+          "dur_ms": 1224,
+          "tts_first_ms": 320,
+          "tts_total_ms": 545
+        },
+        {
+          "text": "The tracking has been stuck for five days.",
+          "file": "audio/tts_live/case_04/v2_r2_1.mp3",
+          "dur_ms": 2268,
+          "tts_first_ms": 250,
+          "tts_total_ms": 542
+        },
+        {
+          "text": "We'll trace the shipment with the carrier now.",
+          "file": "audio/tts_live/case_04/v2_r2_2.mp3",
+          "dur_ms": 1908,
+          "tts_first_ms": 294,
+          "tts_total_ms": 559
+        },
+        {
+          "text": "Can you confirm the model number of the drive?",
+          "file": "audio/tts_live/case_04/v2_r2_3.mp3",
+          "dur_ms": 2088,
+          "tts_first_ms": 273,
+          "tts_total_ms": 542
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 1469,
+          "effective_ms": 1469
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 1469,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 4380
+    },
+    {
+      "n": 3,
+      "echo": {
+        "text": "Let me make sure — you need this for your business?",
+        "file": "audio/tts_live/case_04/echo_r3.mp3",
+        "dur_ms": 2376,
+        "tts_first_ms": 250
+      },
+      "user_text_script": "I need this for my business. The delay is already causing problems for my clients.",
+      "user_audio": {
+        "file": "audio/tts/case_04/user_r3.mp3"
+      },
+      "asr": {
+        "text": "I need this for my business. The delay is already causing problems for my clients.",
+        "ms": 556,
+        "dur_s": 4.788
+      },
+      "reply": "I understand the urgency. We'll escalate this as a priority trace with the carrier. Can you confirm the model number of the drive?",
+      "llm": {
+        "ttft_ms": 456,
+        "total_ms": 612,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "I understand the urgency.",
+          "file": "audio/tts_live/case_04/v2_r3_0.mp3",
+          "dur_ms": 1512,
+          "tts_first_ms": 255,
+          "tts_total_ms": 493
+        },
+        {
+          "text": "We'll escalate this as a priority trace with the carrier.",
+          "file": "audio/tts_live/case_04/v2_r3_1.mp3",
+          "dur_ms": 3096,
+          "tts_first_ms": 274,
+          "tts_total_ms": 586
+        },
+        {
+          "text": "Can you confirm the model number of the drive?",
+          "file": "audio/tts_live/case_04/v2_r3_2.mp3",
+          "dur_ms": 2268,
+          "tts_first_ms": 237,
+          "tts_total_ms": 498
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 1267,
+          "effective_ms": 1267
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 1267,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 3300
+    },
+    {
+      "n": 4,
+      "echo": {
+        "text": "So, so what are we going to do about it? Let me see what I can do.",
+        "file": "audio/tts_live/case_04/echo_r4.mp3",
+        "dur_ms": 4392,
+        "tts_first_ms": 341
+      },
+      "user_text_script": "So what are you going to do about it?",
+      "user_audio": {
+        "file": "audio/tts/case_04/user_r4.mp3"
+      },
+      "asr": {
+        "text": "So what are you going to do about it?",
+        "ms": 541,
+        "dur_s": 2.052
+      },
+      "reply": "We'll open a priority trace with the carrier today. If it isn't located within 48 hours, we'll ship a replacement at no cost. Can you confirm the model number of the drive?",
+      "llm": {
+        "ttft_ms": 448,
+        "total_ms": 617,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "We'll open a priority trace with the carrier today.",
+          "file": "audio/tts_live/case_04/v2_r4_0.mp3",
+          "dur_ms": 2772,
+          "tts_first_ms": 264,
+          "tts_total_ms": 534
+        },
+        {
+          "text": "If it isn't located within 48 hours, we'll ship a replacement at no cost.",
+          "file": "audio/tts_live/case_04/v2_r4_1.mp3",
+          "dur_ms": 4284,
+          "tts_first_ms": 304,
+          "tts_total_ms": 746
+        },
+        {
+          "text": "Can you confirm the model number of the drive?",
+          "file": "audio/tts_live/case_04/v2_r4_2.mp3",
+          "dur_ms": 2376,
+          "tts_first_ms": 346,
+          "tts_total_ms": 646
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 1253,
+          "effective_ms": 1253
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 1253,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 11751
+    },
+    {
+      "n": 5,
+      "echo": {
+        "text": "Okay, so send the second one, but you want to know when it will actually be here? I'll look into it.",
+        "file": "audio/tts_live/case_04/echo_r5.mp3",
+        "dur_ms": 4536,
+        "tts_first_ms": 260
+      },
+      "user_text_script": "Send the second one, but I want to know when it will actually be here.",
+      "user_audio": {
+        "file": "audio/tts/case_04/user_r5.mp3"
+      },
+      "asr": {
+        "text": "Send the second one, but I want to know when it will actually be here.",
+        "ms": 671,
+        "dur_s": 3.564
+      },
+      "reply": "Understood. The replacement ships within 48 hours if the trace fails. It arrives in two to three business days after that. Can you confirm the model number of the drive?",
+      "llm": {
+        "ttft_ms": 411,
+        "total_ms": 727,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "Understood.",
+          "file": "audio/tts_live/case_04/v2_r5_0.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 284,
+          "tts_total_ms": 469
+        },
+        {
+          "text": "The replacement ships within 48 hours if the trace fails.",
+          "file": "audio/tts_live/case_04/v2_r5_1.mp3",
+          "dur_ms": 3744,
+          "tts_first_ms": 285,
+          "tts_total_ms": 640
+        },
+        {
+          "text": "It arrives in two to three business days after that.",
+          "file": "audio/tts_live/case_04/v2_r5_2.mp3",
+          "dur_ms": 2520,
+          "tts_first_ms": 246,
+          "tts_total_ms": 535
+        },
+        {
+          "text": "Can you confirm the model number of the drive?",
+          "file": "audio/tts_live/case_04/v2_r5_3.mp3",
+          "dur_ms": 2268,
+          "tts_first_ms": 424,
+          "tts_total_ms": 729
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 1366,
+          "effective_ms": 1366
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 1366,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 16687
+    },
+    {
+      "n": 6,
+      "echo": {
+        "text": "Understood. Fine, Thursday then? I'll take a look.",
+        "file": "audio/tts_live/case_04/echo_r6.mp3",
+        "dur_ms": 3168,
+        "tts_first_ms": 242
+      },
+      "user_text_script": "Fine. Thursday then.",
+      "user_audio": {
+        "file": "audio/tts/case_04/user_r6.mp3"
+      },
+      "asr": {
+        "text": "Fine, Thursday then.",
+        "ms": 469,
+        "dur_s": 2.052
+      },
+      "reply": "Thank you. We'll note Thursday as the expected arrival. Can you confirm the model number of the drive?",
+      "llm": {
+        "ttft_ms": 507,
+        "total_ms": 684,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "Thank you.",
+          "file": "audio/tts_live/case_04/v2_r6_0.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 243,
+          "tts_total_ms": 407
+        },
+        {
+          "text": "We'll note Thursday as the expected arrival.",
+          "file": "audio/tts_live/case_04/v2_r6_1.mp3",
+          "dur_ms": 1800,
+          "tts_first_ms": 357,
+          "tts_total_ms": 620
+        },
+        {
+          "text": "Can you confirm the model number of the drive?",
+          "file": "audio/tts_live/case_04/v2_r6_2.mp3",
+          "dur_ms": 2268,
+          "tts_first_ms": 276,
+          "tts_total_ms": 566
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 1219,
+          "effective_ms": 1219
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 1219,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 11210
+    }
+  ],
+  "generated_at": "2026-12-10 08:28:33"
+}

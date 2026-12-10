@@ -1,0 +1,467 @@
+{
+  "case": {
+    "id": "case_04",
+    "title": "硬盘延迟三天未到 · 物流投诉",
+    "type": "Complaint",
+    "sentiment": "Angry",
+    "caller": {
+      "name": "Linda Garcia",
+      "order": "654321",
+      "product": "HD-2771"
+    },
+    "audio": "audio/call_recording_07.wav",
+    "source": {
+      "dataset": "Customer Call Center Dataset + Analysis (Rafaqat Khan)",
+      "file": "call_recording_07.wav",
+      "license": "CC BY 4.0",
+      "url": "https://www.kaggle.com/datasets/rafaqatkhan608/customer-call-center-dataset-analysis"
+    },
+    "audio_note": "第 1 轮为用户原始来电录音；第 2–6 轮为脚本化追问，无对应录音。",
+    "lang": "en",
+    "audio_duration_ms": 25150,
+    "warnings": []
+  },
+  "prompt_version": "v2",
+  "rules": [
+    "ACK_FIRST",
+    "STREAM_SHORT_CHUNKS",
+    "ONE_SLOT_PER_TURN",
+    "COVER_ALL_POINTS",
+    "RECAP_AT_CLOSE",
+    "SPOKEN_BREVITY",
+    "ONE_IDEA_PER_SENTENCE",
+    "COMPANY_VOICE"
+  ],
+  "streaming": true,
+  "profile": {
+    "_comment": "响应管线延迟模型。离线 MockLLM 用它注入可信的 TTFT / TTS 时序；接入真实模型（--llm api）时这些值被实测值替代。数值按 2026 年国内一线语音客服管线标定（ASR 终结 70ms、首包 TTS 130ms、逐词合成 340ms/词）。",
+    "asr_finalize_ms": 70,
+    "llm_ttft_base_ms": 205,
+    "llm_prefill_ms_per_token": 0.055,
+    "llm_decode_ms_per_token": 2.1,
+    "tts_first_chunk_ms": 130,
+    "tts_ms_per_spoken_word": 300,
+    "inter_chunk_gap_ms": 140,
+    "nonstream_tts_ms_per_word": 45,
+    "nonstream_buffer_ms": 520,
+    "jitter_ms_min": 25,
+    "jitter_ms_max": 75,
+    "dead_air_threshold_ms": 800,
+    "target_first_audio_ms": 700,
+    "target_effective_ms": 2000
+  },
+  "rounds": [
+    {
+      "n": 1,
+      "user": "I am calling about the HD-2771 hard drive I ordered. This is Linda Garcia. It was supposed to arrive three days ago and I have had no updates.",
+      "user_dur_ms": 25150,
+      "user_dur_source": "audio",
+      "intent": "identity_and_need",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "identity_and_need",
+        "score": 7.75,
+        "lex_score": 3.7,
+        "margin": 7.75,
+        "evidence": [
+          "this is",
+          "i am calling",
+          "calling about"
+        ],
+        "confidence": "high",
+        "prior_applied": "identity_and_need",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "identity_and_need",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "ack",
+          "text": "Sorry for the silence.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 475,
+          "end_ms": 1675
+        },
+        {
+          "kind": "answer",
+          "text": "I'll trace the shipment now and give you the status on the line.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 1875,
+          "end_ms": 5775
+        },
+        {
+          "kind": "question",
+          "text": "Could you give me the order number so I can pull up the record?",
+          "slot": "order_id",
+          "slot_source": "catalog",
+          "start_ms": 5976,
+          "end_ms": 10176
+        }
+      ],
+      "silence_ms": 475,
+      "first_audio_ms": 475,
+      "effective_ms": 1875,
+      "dead_air": false,
+      "required_slot": "order_id",
+      "slot_asked": [
+        "order_id"
+      ],
+      "slot_na": false,
+      "slot_ok": true,
+      "covered": [
+        "apology",
+        "record"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/call_recording_07.wav",
+        "dur_ms": 25150,
+        "source": "recording"
+      }
+    },
+    {
+      "n": 2,
+      "user": "The order number is 654321. The tracking page just says in transit, and it has said that for five days.",
+      "user_dur_ms": 6000,
+      "user_dur_source": "estimate",
+      "intent": "fact_check",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "fact_check",
+        "score": 2.75,
+        "lex_score": 1.2,
+        "margin": 2.75,
+        "evidence": [
+          "order number"
+        ],
+        "confidence": "high",
+        "prior_applied": "fact_check",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "fact_check",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "Order 654321, one HD-2771, scanned at the regional hub five days ago. A scan that has not moved for five days means the parcel is stuck at the hub, not lost.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 628,
+          "end_ms": 9928
+        },
+        {
+          "kind": "question",
+          "text": "Do you have the tracking number from the confirmation email?",
+          "slot": "tracking",
+          "slot_source": "catalog",
+          "start_ms": 10118,
+          "end_ms": 13118
+        }
+      ],
+      "silence_ms": 628,
+      "first_audio_ms": 628,
+      "effective_ms": 628,
+      "dead_air": false,
+      "required_slot": "tracking",
+      "slot_asked": [
+        "tracking"
+      ],
+      "slot_na": false,
+      "slot_ok": true,
+      "covered": [
+        "confirm_order",
+        "stuck"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_04/user_r2.mp3",
+        "dur_ms": 8460,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 3,
+      "user": "I need this for my business. The delay is already causing problems for my clients.",
+      "user_dur_ms": 4500,
+      "user_dur_source": "estimate",
+      "intent": "issue_clarify",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "issue_clarify",
+        "score": 5.55,
+        "lex_score": 2.6,
+        "margin": 5.55,
+        "evidence": [
+          "for my business",
+          "need this for"
+        ],
+        "confidence": "high",
+        "prior_applied": "issue_clarify",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "issue_clarify",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "ack",
+          "text": "That's a fair complaint.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 477,
+          "end_ms": 1677
+        },
+        {
+          "kind": "answer",
+          "text": "I'm logging the business impact so the refund and priority rules apply to your case.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 1889,
+          "end_ms": 6389
+        },
+        {
+          "kind": "question",
+          "text": "Is the unit completely unusable right now, and since when?",
+          "slot": "impact",
+          "slot_source": "catalog",
+          "start_ms": 6578,
+          "end_ms": 9578
+        }
+      ],
+      "silence_ms": 477,
+      "first_audio_ms": 477,
+      "effective_ms": 1889,
+      "dead_air": false,
+      "required_slot": "impact",
+      "slot_asked": [
+        "impact"
+      ],
+      "slot_na": false,
+      "slot_ok": true,
+      "covered": [
+        "empathy",
+        "cost"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_04/user_r3.mp3",
+        "dur_ms": 4824,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 4,
+      "user": "So what are you going to do about it?",
+      "user_dur_ms": 2700,
+      "user_dur_source": "estimate",
+      "intent": "resolution",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "resolution",
+        "score": 5.95,
+        "lex_score": 2.8,
+        "margin": 5.95,
+        "evidence": [
+          "what are you going to do",
+          "so what"
+        ],
+        "confidence": "high",
+        "prior_applied": "resolution",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "resolution",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "I can reship a second unit today at no cost and let the carrier sort out the stuck parcel. Or, if you prefer, I can cancel and refund in full within three business days.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 658,
+          "end_ms": 10858
+        },
+        {
+          "kind": "question",
+          "text": "Would you like me to arrange that replacement today?",
+          "slot": "consent",
+          "slot_source": "catalog",
+          "start_ms": 11042,
+          "end_ms": 13742
+        }
+      ],
+      "silence_ms": 658,
+      "first_audio_ms": 658,
+      "effective_ms": 658,
+      "dead_air": false,
+      "required_slot": "consent",
+      "slot_asked": [
+        "consent"
+      ],
+      "slot_na": false,
+      "slot_ok": true,
+      "covered": [
+        "reship",
+        "refund"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_04/user_r4.mp3",
+        "dur_ms": 2088,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 5,
+      "user": "Send the second one, but I want to know when it will actually be here.",
+      "user_dur_ms": 4500,
+      "user_dur_source": "estimate",
+      "intent": "timing_commitment",
+      "intent_confidence": "low",
+      "intent_detail": {
+        "intent": "timing_commitment",
+        "score": 2.95,
+        "lex_score": 1.3,
+        "margin": 0.35,
+        "evidence": [
+          "when it will"
+        ],
+        "confidence": "low",
+        "prior_applied": "timing_commitment",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "timing_commitment",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "The reship goes out tonight and lands in two working days, so Thursday at the latest. I'm also adding a shipping credit for the missed date.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 621,
+          "end_ms": 8421
+        },
+        {
+          "kind": "question",
+          "text": "Can you confirm the delivery address and a reachable phone number?",
+          "slot": "address_confirm",
+          "slot_source": "catalog",
+          "start_ms": 8615,
+          "end_ms": 11915
+        }
+      ],
+      "silence_ms": 621,
+      "first_audio_ms": 621,
+      "effective_ms": 621,
+      "dead_air": false,
+      "required_slot": "address_confirm",
+      "slot_asked": [
+        "address_confirm"
+      ],
+      "slot_na": false,
+      "slot_ok": true,
+      "covered": [
+        "eta",
+        "credit"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_04/user_r5.mp3",
+        "dur_ms": 3600,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 6,
+      "user": "Fine. Thursday then.",
+      "user_dur_ms": 900,
+      "user_dur_source": "estimate",
+      "intent": "recap_close",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "recap_close",
+        "score": 2.55,
+        "lex_score": 1.1,
+        "margin": 2.55,
+        "evidence": [
+          "fine"
+        ],
+        "confidence": "high",
+        "prior_applied": "recap_close",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "recap_close",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "Let me read that back to you.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 484,
+          "end_ms": 2584
+        },
+        {
+          "kind": "answer",
+          "text": "To confirm: Order 654321, HD-2771 reshipped tonight, delivery Thursday, shipping credit applied, ticket TC-3311.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 2803,
+          "end_ms": 7003
+        }
+      ],
+      "silence_ms": 484,
+      "first_audio_ms": 484,
+      "effective_ms": 484,
+      "dead_air": false,
+      "required_slot": "recap",
+      "slot_asked": [],
+      "slot_na": true,
+      "slot_ok": true,
+      "covered": [
+        "recap_all"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_04/user_r6.mp3",
+        "dur_ms": 2088,
+        "source": "minimax"
+      }
+    }
+  ],
+  "metrics": {
+    "rounds": 6,
+    "intent_accuracy": 1.0,
+    "slot_rate": 1.0,
+    "answer_rate": 1.0,
+    "first_audio_p50_ms": 484,
+    "first_audio_p95_ms": 658,
+    "effective_p50_ms": 628,
+    "effective_p95_ms": 1889,
+    "dead_air_rounds": 0,
+    "max_silence_ms": 658,
+    "total_silence_ms": 3343,
+    "recap_ok": true,
+    "flow_complete": true,
+    "na": [],
+    "low_confidence_rounds": 1
+  }
+}

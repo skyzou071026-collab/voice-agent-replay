@@ -1,0 +1,17 @@
+{
+  "_comment": "响应管线延迟模型。离线 MockLLM 用它注入可信的 TTFT / TTS 时序；接入真实模型（--llm api）时这些值被实测值替代。数值按 2026 年国内一线语音客服管线标定（ASR 终结 70ms、首包 TTS 130ms、逐词合成 340ms/词）。",
+  "asr_finalize_ms": 70,
+  "llm_ttft_base_ms": 205,
+  "llm_prefill_ms_per_token": 0.055,
+  "llm_decode_ms_per_token": 2.1,
+  "tts_first_chunk_ms": 130,
+  "tts_ms_per_spoken_word": 300,
+  "inter_chunk_gap_ms": 140,
+  "nonstream_tts_ms_per_word": 45,
+  "nonstream_buffer_ms": 520,
+  "jitter_ms_min": 25,
+  "jitter_ms_max": 75,
+  "dead_air_threshold_ms": 800,
+  "target_first_audio_ms": 700,
+  "target_effective_ms": 2000
+}

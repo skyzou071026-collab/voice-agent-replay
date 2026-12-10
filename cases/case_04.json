@@ -1,0 +1,148 @@
+{
+  "id": "case_04",
+  "title": "硬盘延迟三天未到 · 物流投诉",
+  "type": "Complaint",
+  "sentiment": "Angry",
+  "lang": "en",
+  "caller": {
+    "name": "Linda Garcia",
+    "order": "654321",
+    "product": "HD-2771"
+  },
+  "source": {
+    "dataset": "Customer Call Center Dataset + Analysis (Rafaqat Khan)",
+    "file": "call_recording_07.wav",
+    "license": "CC BY 4.0",
+    "url": "https://www.kaggle.com/datasets/rafaqatkhan608/customer-call-center-dataset-analysis"
+  },
+  "audio": "audio/call_recording_07.wav",
+  "audio_note": "第 1 轮为用户原始来电录音；第 2–6 轮为脚本化追问，无对应录音。",
+  "rounds": [
+    {
+      "n": 1,
+      "user": "I am calling about the HD-2771 hard drive I ordered. This is Linda Garcia. It was supposed to arrive three days ago and I have had no updates.",
+      "expect_intent": "identity_and_need",
+      "required_slot": "order_id",
+      "points": [
+        {
+          "id": "apology",
+          "kind": "ack",
+          "text": "Sorry for the silence."
+        },
+        {
+          "id": "record",
+          "kind": "answer",
+          "text": "I'll trace the shipment now and give you the status on the line."
+        }
+      ],
+      "must_cover": [
+        "apology",
+        "record"
+      ]
+    },
+    {
+      "n": 2,
+      "user": "The order number is 654321. The tracking page just says in transit, and it has said that for five days.",
+      "expect_intent": "fact_check",
+      "required_slot": "tracking",
+      "points": [
+        {
+          "id": "confirm_order",
+          "kind": "answer",
+          "text": "Order 654321, one HD-2771, scanned at the regional hub five days ago."
+        },
+        {
+          "id": "stuck",
+          "kind": "answer",
+          "text": "A scan that has not moved for five days means the parcel is stuck at the hub, not lost."
+        }
+      ],
+      "must_cover": [
+        "confirm_order",
+        "stuck"
+      ]
+    },
+    {
+      "n": 3,
+      "user": "I need this for my business. The delay is already causing problems for my clients.",
+      "expect_intent": "issue_clarify",
+      "required_slot": "impact",
+      "points": [
+        {
+          "id": "empathy",
+          "kind": "ack",
+          "text": "That's a fair complaint."
+        },
+        {
+          "id": "cost",
+          "kind": "answer",
+          "text": "I'm logging the business impact so the refund and priority rules apply to your case."
+        }
+      ],
+      "must_cover": [
+        "empathy",
+        "cost"
+      ]
+    },
+    {
+      "n": 4,
+      "user": "So what are you going to do about it?",
+      "expect_intent": "resolution",
+      "required_slot": "consent",
+      "points": [
+        {
+          "id": "reship",
+          "kind": "answer",
+          "text": "I can reship a second unit today at no cost and let the carrier sort out the stuck parcel."
+        },
+        {
+          "id": "refund",
+          "kind": "answer",
+          "text": "Or, if you prefer, I can cancel and refund in full within three business days."
+        }
+      ],
+      "must_cover": [
+        "reship",
+        "refund"
+      ]
+    },
+    {
+      "n": 5,
+      "user": "Send the second one, but I want to know when it will actually be here.",
+      "expect_intent": "timing_commitment",
+      "required_slot": "address_confirm",
+      "points": [
+        {
+          "id": "eta",
+          "kind": "answer",
+          "text": "The reship goes out tonight and lands in two working days, so Thursday at the latest."
+        },
+        {
+          "id": "credit",
+          "kind": "answer",
+          "text": "I'm also adding a shipping credit for the missed date."
+        }
+      ],
+      "must_cover": [
+        "eta",
+        "credit"
+      ]
+    },
+    {
+      "n": 6,
+      "user": "Fine. Thursday then.",
+      "expect_intent": "recap_close",
+      "required_slot": "recap",
+      "points": [
+        {
+          "id": "recap_all",
+          "kind": "answer",
+          "text": "Order 654321, HD-2771 reshipped tonight, delivery Thursday, shipping credit applied, ticket TC-3311."
+        }
+      ],
+      "must_cover": [
+        "recap_all"
+      ]
+    }
+  ]
+}

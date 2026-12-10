@@ -1,0 +1,459 @@
+{
+  "case": {
+    "id": "case_03",
+    "title": "空调选型咨询 · 售前",
+    "type": "Product Inquiry",
+    "sentiment": "Neutral",
+    "caller": {
+      "name": "Sarah Miller",
+      "order": "N/A",
+      "product": "AC-7892"
+    },
+    "audio": "audio/call_recording_01.wav",
+    "source": {
+      "dataset": "Customer Call Center Dataset + Analysis (Rafaqat Khan)",
+      "file": "call_recording_01.wav",
+      "license": "CC BY 4.0",
+      "url": "https://www.kaggle.com/datasets/rafaqatkhan608/customer-call-center-dataset-analysis"
+    },
+    "audio_note": "第 1 轮为用户原始来电录音；第 2–6 轮为脚本化追问，无对应录音。",
+    "lang": "en",
+    "audio_duration_ms": 14750,
+    "warnings": []
+  },
+  "prompt_version": "v2",
+  "rules": [
+    "ACK_FIRST",
+    "STREAM_SHORT_CHUNKS",
+    "ONE_SLOT_PER_TURN",
+    "COVER_ALL_POINTS",
+    "RECAP_AT_CLOSE",
+    "SPOKEN_BREVITY",
+    "ONE_IDEA_PER_SENTENCE",
+    "COMPANY_VOICE"
+  ],
+  "streaming": true,
+  "profile": {
+    "_comment": "响应管线延迟模型。离线 MockLLM 用它注入可信的 TTFT / TTS 时序；接入真实模型（--llm api）时这些值被实测值替代。数值按 2026 年国内一线语音客服管线标定（ASR 终结 70ms、首包 TTS 130ms、逐词合成 340ms/词）。",
+    "asr_finalize_ms": 70,
+    "llm_ttft_base_ms": 205,
+    "llm_prefill_ms_per_token": 0.055,
+    "llm_decode_ms_per_token": 2.1,
+    "tts_first_chunk_ms": 130,
+    "tts_ms_per_spoken_word": 300,
+    "inter_chunk_gap_ms": 140,
+    "nonstream_tts_ms_per_word": 45,
+    "nonstream_buffer_ms": 520,
+    "jitter_ms_min": 25,
+    "jitter_ms_max": 75,
+    "dead_air_threshold_ms": 800,
+    "target_first_audio_ms": 700,
+    "target_effective_ms": 2000
+  },
+  "rounds": [
+    {
+      "n": 1,
+      "user": "Hello, I am Sarah Miller. I am calling to inquire about the AC-7892 air conditioner unit. I saw it on your website and I have a few questions.",
+      "user_dur_ms": 14750,
+      "user_dur_source": "audio",
+      "intent": "identity_and_need",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "identity_and_need",
+        "score": 5.15,
+        "lex_score": 2.4,
+        "margin": 5.15,
+        "evidence": [
+          "i am calling",
+          "inquire"
+        ],
+        "confidence": "high",
+        "prior_applied": "identity_and_need",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "identity_and_need",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "ack",
+          "text": "Happy to help.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 484,
+          "end_ms": 1384
+        },
+        {
+          "kind": "answer",
+          "text": "The AC-7892 is a split inverter unit for rooms up to 30 square meters.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 1588,
+          "end_ms": 5788
+        },
+        {
+          "kind": "question",
+          "text": "How many people need to use it at the same time?",
+          "slot": "usage_scene",
+          "slot_source": "catalog",
+          "start_ms": 5976,
+          "end_ms": 9276
+        }
+      ],
+      "silence_ms": 484,
+      "first_audio_ms": 484,
+      "effective_ms": 1588,
+      "dead_air": false,
+      "required_slot": "usage_scene",
+      "slot_asked": [
+        "usage_scene"
+      ],
+      "slot_na": false,
+      "slot_ok": true,
+      "covered": [
+        "greet",
+        "intro"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/call_recording_01.wav",
+        "dur_ms": 14750,
+        "source": "recording"
+      }
+    },
+    {
+      "n": 2,
+      "user": "It is for a bedroom of about 18 square meters. First question: what is the BTU rating?",
+      "user_dur_ms": 5100,
+      "user_dur_source": "estimate",
+      "intent": "fact_check",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "fact_check",
+        "score": 5.15,
+        "lex_score": 2.4,
+        "margin": 5.15,
+        "evidence": [
+          "first question",
+          "what is"
+        ],
+        "confidence": "high",
+        "prior_applied": "fact_check",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "fact_check",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "It is rated at 12,000 BTU, which suits 18 square meters comfortably. Because it is an inverter model, it holds the temperature instead of cycling on and off, so it is quieter at night.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 659,
+          "end_ms": 10859
+        },
+        {
+          "kind": "question",
+          "text": "Do you have a budget range in mind?",
+          "slot": "budget",
+          "slot_source": "catalog",
+          "start_ms": 11034,
+          "end_ms": 13434
+        }
+      ],
+      "silence_ms": 659,
+      "first_audio_ms": 659,
+      "effective_ms": 659,
+      "dead_air": false,
+      "required_slot": "budget",
+      "slot_asked": [
+        "budget"
+      ],
+      "slot_na": false,
+      "slot_ok": true,
+      "covered": [
+        "btu",
+        "inverter"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_03/user_r2.mp3",
+        "dur_ms": 5796,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 3,
+      "user": "Second question: does it come with a remote control, or is that sold separately?",
+      "user_dur_ms": 4200,
+      "user_dur_source": "estimate",
+      "intent": "fact_check",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "fact_check",
+        "score": 4.8,
+        "lex_score": 2.4,
+        "margin": 4.45,
+        "evidence": [
+          "second question",
+          "does it"
+        ],
+        "confidence": "high",
+        "prior_applied": "issue_clarify",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "fact_check",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "The remote is included in the box, and there is a wall bracket for it as well. It also pairs with our app over Wi-Fi if you would rather schedule it from your phone.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 649,
+          "end_ms": 10849
+        },
+        {
+          "kind": "question",
+          "text": "Can you confirm the delivery address and a reachable phone number?",
+          "slot": "address_confirm",
+          "slot_source": "catalog",
+          "start_ms": 11043,
+          "end_ms": 14343
+        }
+      ],
+      "silence_ms": 649,
+      "first_audio_ms": 649,
+      "effective_ms": 649,
+      "dead_air": false,
+      "required_slot": "address_confirm",
+      "slot_asked": [
+        "address_confirm"
+      ],
+      "slot_na": false,
+      "slot_ok": true,
+      "covered": [
+        "remote",
+        "app"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_03/user_r3.mp3",
+        "dur_ms": 4788,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 4,
+      "user": "Good. What about installation, and how long does delivery take?",
+      "user_dur_ms": 3000,
+      "user_dur_source": "estimate",
+      "intent": "timing_commitment",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "timing_commitment",
+        "score": 2.4,
+        "lex_score": 1.2,
+        "margin": 2.05,
+        "evidence": [
+          "how long"
+        ],
+        "confidence": "high",
+        "prior_applied": "resolution",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "timing_commitment",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "Standard installation is included: bracket, drilling and a 3-metre pipe run. Extra pipe beyond 3 metres is charged per metre, and the technician quotes it before starting.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 624,
+          "end_ms": 8724
+        },
+        {
+          "kind": "question",
+          "text": "When do you need it delivered by?",
+          "slot": "timeline",
+          "slot_source": "catalog",
+          "start_ms": 8895,
+          "end_ms": 10995
+        }
+      ],
+      "silence_ms": 624,
+      "first_audio_ms": 624,
+      "effective_ms": 624,
+      "dead_air": false,
+      "required_slot": "timeline",
+      "slot_asked": [
+        "timeline"
+      ],
+      "slot_na": false,
+      "slot_ok": true,
+      "covered": [
+        "install",
+        "extra"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_03/user_r4.mp3",
+        "dur_ms": 3744,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 5,
+      "user": "And what is the warranty?",
+      "user_dur_ms": 1500,
+      "user_dur_source": "estimate",
+      "intent": "timing_commitment",
+      "intent_confidence": "low",
+      "intent_detail": {
+        "intent": "timing_commitment",
+        "score": 2.55,
+        "lex_score": 1.1,
+        "margin": 0.15,
+        "evidence": [
+          "warranty"
+        ],
+        "confidence": "low",
+        "prior_applied": "timing_commitment",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "timing_commitment",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "Five years on the compressor and two years on parts and labour. It is in stock now, and delivery slots are usually within three working days.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 588,
+          "end_ms": 8388
+        },
+        {
+          "kind": "question",
+          "text": "Would you like me to arrange that replacement today?",
+          "slot": "consent",
+          "slot_source": "catalog",
+          "start_ms": 8572,
+          "end_ms": 11272
+        }
+      ],
+      "silence_ms": 588,
+      "first_audio_ms": 588,
+      "effective_ms": 588,
+      "dead_air": false,
+      "required_slot": "consent",
+      "slot_asked": [
+        "consent"
+      ],
+      "slot_na": false,
+      "slot_ok": true,
+      "covered": [
+        "warranty",
+        "stock"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_03/user_r5.mp3",
+        "dur_ms": 1188,
+        "source": "minimax"
+      }
+    },
+    {
+      "n": 6,
+      "user": "That answers everything, thank you.",
+      "user_dur_ms": 1500,
+      "user_dur_source": "estimate",
+      "intent": "recap_close",
+      "intent_confidence": "high",
+      "intent_detail": {
+        "intent": "recap_close",
+        "score": 5.15,
+        "lex_score": 2.4,
+        "margin": 5.15,
+        "evidence": [
+          "thank you",
+          "that answers"
+        ],
+        "confidence": "high",
+        "prior_applied": "recap_close",
+        "method": "viterbi+lexicon"
+      },
+      "expect_intent": "recap_close",
+      "intent_declared": true,
+      "intent_ok": true,
+      "chunks": [
+        {
+          "kind": "answer",
+          "text": "Let me read that back to you.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 502,
+          "end_ms": 2602
+        },
+        {
+          "kind": "answer",
+          "text": "To confirm: AC-7892, 12,000 BTU, remote included, installation inside 3 metres, 5-year compressor warranty, delivery within 3 working days.",
+          "slot": null,
+          "slot_source": null,
+          "start_ms": 2845,
+          "end_ms": 8545
+        }
+      ],
+      "silence_ms": 502,
+      "first_audio_ms": 502,
+      "effective_ms": 502,
+      "dead_air": false,
+      "required_slot": "recap",
+      "slot_asked": [],
+      "slot_na": true,
+      "slot_ok": true,
+      "covered": [
+        "recap_all"
+      ],
+      "missing": [],
+      "answer_ok": true,
+      "answer_na": false,
+      "user_audio": {
+        "src": "/audio/tts/case_03/user_r6.mp3",
+        "dur_ms": 2196,
+        "source": "minimax"
+      }
+    }
+  ],
+  "metrics": {
+    "rounds": 6,
+    "intent_accuracy": 1.0,
+    "slot_rate": 1.0,
+    "answer_rate": 1.0,
+    "first_audio_p50_ms": 588,
+    "first_audio_p95_ms": 659,
+    "effective_p50_ms": 624,
+    "effective_p95_ms": 1588,
+    "dead_air_rounds": 0,
+    "max_silence_ms": 659,
+    "total_silence_ms": 3506,
+    "recap_ok": true,
+    "flow_complete": true,
+    "na": [],
+    "low_confidence_rounds": 1
+  }
+}

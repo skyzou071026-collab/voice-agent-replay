@@ -1,0 +1,472 @@
+{
+  "case_id": "case_03",
+  "version": "v1",
+  "model": "deepseek-chat",
+  "asr_model": "asr-1.0",
+  "filler": {
+    "file": "audio/tts_live/filler_en.mp3",
+    "dur_ms": 2052,
+    "text": "that — right? Pulling that up now."
+  },
+  "rounds": [
+    {
+      "n": 1,
+      "echo": {
+        "text": "So, you're Sarah Miller? Let me see what I can do.",
+        "file": "audio/tts_live/case_03/echo_r1.mp3",
+        "dur_ms": 3312,
+        "tts_first_ms": 266
+      },
+      "user_text_script": "Hello, I am Sarah Miller. I am calling to inquire about the AC-7892 air conditioner unit. I saw it on your website and I have a few questions.",
+      "user_audio": {
+        "file": "audio/call_recording_01.wav"
+      },
+      "asr": {
+        "text": "Hello, I'm Sarah Miller. I'm calling to inquire about the A C seven eight nine two air conditioner unit. I saw it on your website and I had a few questions. First, what's the BTU rating? And second, does it come with a remote control or is that sold separately?",
+        "ms": 1233,
+        "dur_s": 14.75
+      },
+      "reply": "Hello Sarah, thank you for calling. I'd be happy to help you with the AC7892 air conditioner unit. Regarding your questions: the BTU rating for the AC7892 is 12,000 BTU, which is suitable for cooling a room of roughly 400 to 550 square feet. As for the remote control, it does come included with the unit at no extra cost—you don't need to purchase it separately. Is there anything else you'd like to know about this model, such as pricing, energy efficiency, or installation requirements?",
+      "llm": {
+        "ttft_ms": 564,
+        "total_ms": 1265,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "Hello Sarah, thank you for calling.",
+          "file": "audio/tts_live/case_03/v1_r1_0.mp3",
+          "dur_ms": 2160,
+          "tts_first_ms": 292,
+          "tts_total_ms": 551
+        },
+        {
+          "text": "I'd be happy to help you with the AC7892 air conditioner unit.",
+          "file": "audio/tts_live/case_03/v1_r1_1.mp3",
+          "dur_ms": 3924,
+          "tts_first_ms": 217,
+          "tts_total_ms": 617
+        },
+        {
+          "text": "Regarding your questions: the BTU rating for the AC7892 is 12,000 BTU, which is suitable for cooling a room of roughly 400 to 550 square feet.",
+          "file": "audio/tts_live/case_03/v1_r1_2.mp3",
+          "dur_ms": 11232,
+          "tts_first_ms": 500,
+          "tts_total_ms": 1373
+        },
+        {
+          "text": "As for the remote control, it does come included with the unit at no extra cost—you don't need to purchase it separately.",
+          "file": "audio/tts_live/case_03/v1_r1_3.mp3",
+          "dur_ms": 6048,
+          "tts_first_ms": 238,
+          "tts_total_ms": 805
+        },
+        {
+          "text": "Is there anything else you'd like to know about this model, such as pricing, energy efficiency, or installation requirements?",
+          "file": "audio/tts_live/case_03/v1_r1_4.mp3",
+          "dur_ms": 6336,
+          "tts_first_ms": 269,
+          "tts_total_ms": 856
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 2089,
+          "effective_ms": 2089
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 2089,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 16359
+    },
+    {
+      "n": 2,
+      "echo": {
+        "text": "Okay, so it is for a bedroom of about eighteen square meters? I'll look into it.",
+        "file": "audio/tts_live/case_03/echo_r2.mp3",
+        "dur_ms": 4680,
+        "tts_first_ms": 261
+      },
+      "user_text_script": "It is for a bedroom of about 18 square meters. First question: what is the BTU rating?",
+      "user_audio": {
+        "file": "audio/tts/case_03/user_r2.mp3"
+      },
+      "asr": {
+        "text": "It is for a bedroom of about eighteen square meters. First question, what is the BTU rating?",
+        "ms": 591,
+        "dur_s": 5.76
+      },
+      "reply": "The BTU rating for the AC7892 is 12,000 BTU. For a bedroom of about 18 square meters—roughly 194 square feet—this unit would actually be more powerful than you need. A general guideline is about 20 BTU per square foot, which for your room size works out to around 4,000 to 6,000 BTU. So the AC7892 at 12,000 BTU would cool that space very quickly, but it may be oversized for a bedroom of that size, which can mean more energy use than necessary and less efficient humidity control. If you'd like, I can suggest a smaller model that would be a better fit for an 18-square-meter bedroom. Would that be helpful?",
+      "llm": {
+        "ttft_ms": 292,
+        "total_ms": 1157,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "The BTU rating for the AC7892 is 12,000 BTU.",
+          "file": "audio/tts_live/case_03/v1_r2_0.mp3",
+          "dur_ms": 5076,
+          "tts_first_ms": 226,
+          "tts_total_ms": 718
+        },
+        {
+          "text": "For a bedroom of about 18 square meters—roughly 194 square feet—this unit would actually be more powerful than you need.",
+          "file": "audio/tts_live/case_03/v1_r2_1.mp3",
+          "dur_ms": 7452,
+          "tts_first_ms": 479,
+          "tts_total_ms": 992
+        },
+        {
+          "text": "A general guideline is about 20 BTU per square foot, which for your room size works out to around 4,000 to 6,000 BTU.",
+          "file": "audio/tts_live/case_03/v1_r2_2.mp3",
+          "dur_ms": 9648,
+          "tts_first_ms": 345,
+          "tts_total_ms": 1126
+        },
+        {
+          "text": "So the AC7892 at 12,000 BTU would cool that space very quickly, but it may be oversized for a bedroom of that size, which can mean more energy use than necessary and less efficient humidity control.",
+          "file": "audio/tts_live/case_03/v1_r2_3.mp3",
+          "dur_ms": 13824,
+          "tts_first_ms": 316,
+          "tts_total_ms": 1366
+        },
+        {
+          "text": "If you'd like, I can suggest a smaller model that would be a better fit for an 18-square-meter bedroom.",
+          "file": "audio/tts_live/case_03/v1_r2_4.mp3",
+          "dur_ms": 5904,
+          "tts_first_ms": 327,
+          "tts_total_ms": 938
+        },
+        {
+          "text": "Would that be helpful?",
+          "file": "audio/tts_live/case_03/v1_r2_5.mp3",
+          "dur_ms": 1152,
+          "tts_first_ms": 310,
+          "tts_total_ms": 497
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 1109,
+          "effective_ms": 1109
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 1109,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 20850
+    },
+    {
+      "n": 3,
+      "echo": {
+        "text": "Understood. Second question, does it come with a remote control or is that sold separately? I'll take a look.",
+        "file": "audio/tts_live/case_03/echo_r3.mp3",
+        "dur_ms": 6372,
+        "tts_first_ms": 354
+      },
+      "user_text_script": "Second question: does it come with a remote control, or is that sold separately?",
+      "user_audio": {
+        "file": "audio/tts/case_03/user_r3.mp3"
+      },
+      "asr": {
+        "text": "Second question, does it come with a remote control or is that sold separately?",
+        "ms": 613,
+        "dur_s": 4.752
+      },
+      "reply": "The remote control comes included with the AC7892 at no extra cost—it's not sold separately. To recap: the AC7892 is 12,000 BTU and includes a remote control. Just to note again, for an 18-square-meter bedroom this unit is likely oversized, so you may want to consider a smaller model for better efficiency. Is there anything else I can help you with, Sarah?",
+      "llm": {
+        "ttft_ms": 358,
+        "total_ms": 884,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "The remote control comes included with the AC7892 at no extra cost—it's not sold separately.",
+          "file": "audio/tts_live/case_03/v1_r3_0.mp3",
+          "dur_ms": 5580,
+          "tts_first_ms": 334,
+          "tts_total_ms": 883
+        },
+        {
+          "text": "To recap: the AC7892 is 12,000 BTU and includes a remote control.",
+          "file": "audio/tts_live/case_03/v1_r3_1.mp3",
+          "dur_ms": 6804,
+          "tts_first_ms": 294,
+          "tts_total_ms": 953
+        },
+        {
+          "text": "Just to note again, for an 18-square-meter bedroom this unit is likely oversized, so you may want to consider a smaller model for better efficiency.",
+          "file": "audio/tts_live/case_03/v1_r3_2.mp3",
+          "dur_ms": 8244,
+          "tts_first_ms": 300,
+          "tts_total_ms": 1026
+        },
+        {
+          "text": "Is there anything else I can help you with, Sarah?",
+          "file": "audio/tts_live/case_03/v1_r3_3.mp3",
+          "dur_ms": 2268,
+          "tts_first_ms": 242,
+          "tts_total_ms": 542
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 1305,
+          "effective_ms": 1305
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 1305,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 14989
+    },
+    {
+      "n": 4,
+      "echo": {
+        "text": "So — good? Let me check.",
+        "file": "audio/tts_live/case_03/echo_r4.mp3",
+        "dur_ms": 1476,
+        "tts_first_ms": 289
+      },
+      "user_text_script": "Good. What about installation, and how long does delivery take?",
+      "user_audio": {
+        "file": "audio/tts/case_03/user_r4.mp3"
+      },
+      "asr": {
+        "text": "Good. What about installation and how long does delivery take?",
+        "ms": 572,
+        "dur_s": 3.708
+      },
+      "reply": "Great questions, Sarah. Here's how it works: **Installation:** The AC7892 is a split-system unit, so professional installation is required. We offer installation through our authorized service partners, and the cost typically ranges from $150 to $300 depending on your location and any additional work needed, such as mounting or extra piping. You can arrange installation at checkout or by contacting our service team after purchase. **Delivery:** Standard delivery takes about 3 to 5 business days for in-stock items. Once your order ships, you'll receive a tracking number by email so you can follow its progress. If you need it sooner, expedited shipping options are available at checkout for an additional fee. Would you like me to help you find a smaller model that better fits your 18-square-meter bedroom, or is there anything else you'd like to know?",
+      "llm": {
+        "ttft_ms": 261,
+        "total_ms": 1440,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "Great questions, Sarah.",
+          "file": "audio/tts_live/case_03/v1_r4_0.mp3",
+          "dur_ms": 1116,
+          "tts_first_ms": 336,
+          "tts_total_ms": 540
+        },
+        {
+          "text": "Here's how it works: **Installation:** The AC7892 is a split-system unit, so professional installation is required.",
+          "file": "audio/tts_live/case_03/v1_r4_1.mp3",
+          "dur_ms": 8208,
+          "tts_first_ms": 321,
+          "tts_total_ms": 1060
+        },
+        {
+          "text": "We offer installation through our authorized service partners, and the cost typically ranges from $150 to $300 depending on your location and any additional work needed, such as mounting or extra piping.",
+          "file": "audio/tts_live/case_03/v1_r4_2.mp3",
+          "dur_ms": 12924,
+          "tts_first_ms": 779,
+          "tts_total_ms": 1796
+        },
+        {
+          "text": "You can arrange installation at checkout or by contacting our service team after purchase.",
+          "file": "audio/tts_live/case_03/v1_r4_3.mp3",
+          "dur_ms": 5076,
+          "tts_first_ms": 233,
+          "tts_total_ms": 735
+        },
+        {
+          "text": "**Delivery:** Standard delivery takes about 3 to 5 business days for in-stock items.",
+          "file": "audio/tts_live/case_03/v1_r4_4.mp3",
+          "dur_ms": 5328,
+          "tts_first_ms": 279,
+          "tts_total_ms": 912
+        },
+        {
+          "text": "Once your order ships, you'll receive a tracking number by email so you can follow its progress.",
+          "file": "audio/tts_live/case_03/v1_r4_5.mp3",
+          "dur_ms": 5328,
+          "tts_first_ms": 339,
+          "tts_total_ms": 802
+        },
+        {
+          "text": "If you need it sooner, expedited shipping options are available at checkout for an additional fee.",
+          "file": "audio/tts_live/case_03/v1_r4_6.mp3",
+          "dur_ms": 5184,
+          "tts_first_ms": 525,
+          "tts_total_ms": 1044
+        },
+        {
+          "text": "Would you like me to help you find a smaller model that better fits your 18-square-meter bedroom, or is there anything else you'd like to know?",
+          "file": "audio/tts_live/case_03/v1_r4_7.mp3",
+          "dur_ms": 6228,
+          "tts_first_ms": 273,
+          "tts_total_ms": 815
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 1169,
+          "effective_ms": 1169
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 1169,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 29219
+    },
+    {
+      "n": 5,
+      "echo": {
+        "text": "And what is the warranty — right? Pulling that up now.",
+        "file": "audio/tts_live/case_03/echo_r5.mp3",
+        "dur_ms": 2808,
+        "tts_first_ms": 243
+      },
+      "user_text_script": "And what is the warranty?",
+      "user_audio": {
+        "file": "audio/tts/case_03/user_r5.mp3"
+      },
+      "asr": {
+        "text": "And what is the warranty?",
+        "ms": 529,
+        "dur_s": 1.152
+      },
+      "reply": "The AC7892 comes with a standard manufacturer's warranty: **one year for parts and labor**, plus a **five-year warranty on the compressor**. This covers defects in materials and workmanship under normal use. Keep in mind that the warranty doesn't cover damage from improper installation, so having it installed by an authorized professional—as we discussed—is important to keep your coverage valid. To summarize everything for the AC7892: it's 12,000 BTU, includes a remote control, requires professional installation ($150–$300), delivers in 3–5 business days, and carries a 1-year parts-and-labor plus 5-year compressor warranty. Is there anything else I can help you with today, Sarah?",
+      "llm": {
+        "ttft_ms": 491,
+        "total_ms": 1438,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "The AC7892 comes with a standard manufacturer's warranty: **one year for parts and labor**, plus a **five-year warranty on the compressor**.",
+          "file": "audio/tts_live/case_03/v1_r5_0.mp3",
+          "dur_ms": 7956,
+          "tts_first_ms": 264,
+          "tts_total_ms": 935
+        },
+        {
+          "text": "This covers defects in materials and workmanship under normal use.",
+          "file": "audio/tts_live/case_03/v1_r5_1.mp3",
+          "dur_ms": 4104,
+          "tts_first_ms": 285,
+          "tts_total_ms": 659
+        },
+        {
+          "text": "Keep in mind that the warranty doesn't cover damage from improper installation, so having it installed by an authorized professional—as we discussed—is important to keep your coverage valid.",
+          "file": "audio/tts_live/case_03/v1_r5_2.mp3",
+          "dur_ms": 9684,
+          "tts_first_ms": 321,
+          "tts_total_ms": 1085
+        },
+        {
+          "text": "To summarize everything for the AC7892: it's 12,000 BTU, includes a remote control, requires professional installation ($150–$300), delivers in 3–5 business days, and carries a 1-year parts-and-labor plus 5-year compressor warranty.",
+          "file": "audio/tts_live/case_03/v1_r5_3.mp3",
+          "dur_ms": 20916,
+          "tts_first_ms": 262,
+          "tts_total_ms": 1813
+        },
+        {
+          "text": "Is there anything else I can help you with today, Sarah?",
+          "file": "audio/tts_live/case_03/v1_r5_4.mp3",
+          "dur_ms": 2844,
+          "tts_first_ms": 255,
+          "tts_total_ms": 593
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 1284,
+          "effective_ms": 1284
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 1284,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 16928
+    },
+    {
+      "n": 6,
+      "echo": {
+        "text": "Right — that answers everything. Bear with me.",
+        "file": "audio/tts_live/case_03/echo_r6.mp3",
+        "dur_ms": 1944,
+        "tts_first_ms": 259
+      },
+      "user_text_script": "That answers everything, thank you.",
+      "user_audio": {
+        "file": "audio/tts/case_03/user_r6.mp3"
+      },
+      "asr": {
+        "text": "That answers everything. Thank you.",
+        "ms": 422,
+        "dur_s": 2.16
+      },
+      "reply": "You're very welcome, Sarah. I'm glad I could help answer all your questions about the AC7892. If anything else comes up, don't hesitate to give us a call. Have a great day!",
+      "llm": {
+        "ttft_ms": 519,
+        "total_ms": 794,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "You're very welcome, Sarah.",
+          "file": "audio/tts_live/case_03/v1_r6_0.mp3",
+          "dur_ms": 1728,
+          "tts_first_ms": 245,
+          "tts_total_ms": 472
+        },
+        {
+          "text": "I'm glad I could help answer all your questions about the AC7892.",
+          "file": "audio/tts_live/case_03/v1_r6_1.mp3",
+          "dur_ms": 4032,
+          "tts_first_ms": 273,
+          "tts_total_ms": 656
+        },
+        {
+          "text": "If anything else comes up, don't hesitate to give us a call.",
+          "file": "audio/tts_live/case_03/v1_r6_2.mp3",
+          "dur_ms": 3096,
+          "tts_first_ms": 251,
+          "tts_total_ms": 586
+        },
+        {
+          "text": "Have a great day!",
+          "file": "audio/tts_live/case_03/v1_r6_3.mp3",
+          "dur_ms": 900,
+          "tts_first_ms": 301,
+          "tts_total_ms": 517
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 1186,
+          "effective_ms": 1186
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 1186,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 14771
+    }
+  ],
+  "generated_at": "2026-12-10 08:06:26"
+}

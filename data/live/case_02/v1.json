@@ -1,0 +1,969 @@
+{
+  "case_id": "case_02",
+  "version": "v1",
+  "model": "deepseek-chat",
+  "asr_model": "asr-1.0",
+  "filler": {
+    "file": "audio/tts_live/filler_en.mp3",
+    "dur_ms": 2052,
+    "text": "that — right? Pulling that up now."
+  },
+  "rounds": [
+    {
+      "n": 1,
+      "echo": {
+        "text": "Let me make sure — this is Maria Rodriguez?",
+        "file": "audio/tts_live/case_02/echo_r1.mp3",
+        "dur_ms": 2376,
+        "tts_first_ms": 265
+      },
+      "user_text_script": "Hi, this is Maria Rodriguez. I am having trouble with my LAP-2110 laptop, order number 987654. The Wi-Fi keeps disconnecting and I cannot get a stable connection.",
+      "user_audio": {
+        "file": "audio/call_recording_03.wav"
+      },
+      "asr": {
+        "text": "Hi, this is Maria Rodriguez. I'm having trouble with my L A P two one one zero laptop, order number nine eight seven six five four. The Wi Fi keeps disconnecting and I can't get a stable internet connection. I've tried restarting it multiple times and I've checked my router, but everything else is working fine. This is incredibly frustrating. I need this for work. Can you please help me troubleshoot this?",
+        "ms": 1718,
+        "dur_s": 24.45
+      },
+      "reply": "Hello Maria, thank you for calling and I'm sorry to hear about the trouble with your LA-P2110 laptop. I understand how frustrating this must be, especially since you need it for work. Let me help you troubleshoot this. First, let me confirm I have your details correct: Maria Rodriguez, laptop model LA-P2110, order number 987654. Is that right? In the meantime, here are some steps we can try to resolve the Wi-Fi disconnection issue: 1. **Update the Wi-Fi driver** — An outdated driver is one of the most common causes of intermittent disconnections. Please go to Device Manager, find Network Adapters, right-click your Wi-Fi adapter, and select \"Update driver.\" 2. **Adjust power management settings** — Windows may be turning off your Wi-Fi adapter to save power. In Device Manager, right-click your Wi-Fi adapter, go to Properties > Power Management, and uncheck \"Allow the computer to turn off this device to save power.\" 3. **Forget and reconnect the network** — Go to Settings > Network & Internet > Wi-Fi, select your network, and choose \"Forget.\" Then reconnect and re-enter your password. 4. **Run the network troubleshooter** — Go to Settings > System > Troubleshoot > Other troubleshooters, and run the \"Network and Internet\" troubleshooter. 5. **Check for Windows updates** — Sometimes a pending update resolves connectivity issues. Go to Settings > Windows Update and check for updates. If none of these steps resolve the issue, this may indicate a hardware problem with the Wi-Fi card, and we can arrange a repair or replacement under warranty. Could you please try these steps and let me know how it goes? If the problem persists, I'll be happy to escalate this to our technical support team or set up a service request for you.",
+      "llm": {
+        "ttft_ms": 644,
+        "total_ms": 2357,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "Hello Maria, thank you for calling and I'm sorry to hear about the trouble with your LA-P2110 laptop.",
+          "file": "audio/tts_live/case_02/v1_r1_0.mp3",
+          "dur_ms": 6732,
+          "tts_first_ms": 251,
+          "tts_total_ms": 777
+        },
+        {
+          "text": "I understand how frustrating this must be, especially since you need it for work.",
+          "file": "audio/tts_live/case_02/v1_r1_1.mp3",
+          "dur_ms": 5076,
+          "tts_first_ms": 264,
+          "tts_total_ms": 1185
+        },
+        {
+          "text": "Let me help you troubleshoot this.",
+          "file": "audio/tts_live/case_02/v1_r1_2.mp3",
+          "dur_ms": 1908,
+          "tts_first_ms": 250,
+          "tts_total_ms": 506
+        },
+        {
+          "text": "First, let me confirm I have your details correct: Maria Rodriguez, laptop model LA-P2110, order number 987654.",
+          "file": "audio/tts_live/case_02/v1_r1_3.mp3",
+          "dur_ms": 10764,
+          "tts_first_ms": 315,
+          "tts_total_ms": 1181
+        },
+        {
+          "text": "Is that right?",
+          "file": "audio/tts_live/case_02/v1_r1_4.mp3",
+          "dur_ms": 1224,
+          "tts_first_ms": 269,
+          "tts_total_ms": 470
+        },
+        {
+          "text": "In the meantime, here are some steps we can try to resolve the Wi-Fi disconnection issue: 1.",
+          "file": "audio/tts_live/case_02/v1_r1_5.mp3",
+          "dur_ms": 5076,
+          "tts_first_ms": 347,
+          "tts_total_ms": 808
+        },
+        {
+          "text": "**Update the Wi-Fi driver** — An outdated driver is one of the most common causes of intermittent disconnections.",
+          "file": "audio/tts_live/case_02/v1_r1_6.mp3",
+          "dur_ms": 6408,
+          "tts_first_ms": 283,
+          "tts_total_ms": 829
+        },
+        {
+          "text": "Please go to Device Manager, find Network Adapters, right-click your Wi-Fi adapter, and select \"Update driver.",
+          "file": "audio/tts_live/case_02/v1_r1_7.mp3",
+          "dur_ms": 7200,
+          "tts_first_ms": 376,
+          "tts_total_ms": 986
+        },
+        {
+          "text": "\" 2.",
+          "file": "audio/tts_live/case_02/v1_r1_8.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 269,
+          "tts_total_ms": 466
+        },
+        {
+          "text": "**Adjust power management settings** — Windows may be turning off your Wi-Fi adapter to save power.",
+          "file": "audio/tts_live/case_02/v1_r1_9.mp3",
+          "dur_ms": 4752,
+          "tts_first_ms": 301,
+          "tts_total_ms": 808
+        },
+        {
+          "text": "In Device Manager, right-click your Wi-Fi adapter, go to Properties > Power Management, and uncheck \"Allow the computer to turn off this device to save power.",
+          "file": "audio/tts_live/case_02/v1_r1_10.mp3",
+          "dur_ms": 10512,
+          "tts_first_ms": 230,
+          "tts_total_ms": 1010
+        },
+        {
+          "text": "\" 3.",
+          "file": "audio/tts_live/case_02/v1_r1_11.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 277,
+          "tts_total_ms": 467
+        },
+        {
+          "text": "**Forget and reconnect the network** — Go to Settings > Network & Internet > Wi-Fi, select your network, and choose \"Forget.",
+          "file": "audio/tts_live/case_02/v1_r1_12.mp3",
+          "dur_ms": 7884,
+          "tts_first_ms": 373,
+          "tts_total_ms": 1024
+        },
+        {
+          "text": "\" Then reconnect and re-enter your password.",
+          "file": "audio/tts_live/case_02/v1_r1_13.mp3",
+          "dur_ms": 2340,
+          "tts_first_ms": 245,
+          "tts_total_ms": 652
+        },
+        {
+          "text": "4.",
+          "file": "audio/tts_live/case_02/v1_r1_14.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 261,
+          "tts_total_ms": 464
+        },
+        {
+          "text": "**Run the network troubleshooter** — Go to Settings > System > Troubleshoot > Other troubleshooters, and run the \"Network and Internet\" troubleshooter.",
+          "file": "audio/tts_live/case_02/v1_r1_15.mp3",
+          "dur_ms": 9648,
+          "tts_first_ms": 246,
+          "tts_total_ms": 1023
+        },
+        {
+          "text": "5.",
+          "file": "audio/tts_live/case_02/v1_r1_16.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 240,
+          "tts_total_ms": 422
+        },
+        {
+          "text": "**Check for Windows updates** — Sometimes a pending update resolves connectivity issues.",
+          "file": "audio/tts_live/case_02/v1_r1_17.mp3",
+          "dur_ms": 5688,
+          "tts_first_ms": 260,
+          "tts_total_ms": 779
+        },
+        {
+          "text": "Go to Settings > Windows Update and check for updates.",
+          "file": "audio/tts_live/case_02/v1_r1_18.mp3",
+          "dur_ms": 3816,
+          "tts_first_ms": 294,
+          "tts_total_ms": 619
+        },
+        {
+          "text": "If none of these steps resolve the issue, this may indicate a hardware problem with the Wi-Fi card, and we can arrange a repair or replacement under warranty.",
+          "file": "audio/tts_live/case_02/v1_r1_19.mp3",
+          "dur_ms": 8964,
+          "tts_first_ms": 263,
+          "tts_total_ms": 1013
+        },
+        {
+          "text": "Could you please try these steps and let me know how it goes?",
+          "file": "audio/tts_live/case_02/v1_r1_20.mp3",
+          "dur_ms": 2700,
+          "tts_first_ms": 264,
+          "tts_total_ms": 541
+        },
+        {
+          "text": "If the problem persists, I'll be happy to escalate this to our technical support team or set up a service request for you.",
+          "file": "audio/tts_live/case_02/v1_r1_21.mp3",
+          "dur_ms": 6120,
+          "tts_first_ms": 248,
+          "tts_total_ms": 796
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 2613,
+          "effective_ms": 2613
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 2613,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 66320
+    },
+    {
+      "n": 2,
+      "echo": {
+        "text": "So, you bought it about two months ago? Let me see what I can do.",
+        "file": "audio/tts_live/case_02/echo_r2.mp3",
+        "dur_ms": 4464,
+        "tts_first_ms": 261
+      },
+      "user_text_script": "I bought it about two months ago. I have restarted it many times and checked my router, but everything else on the network works fine.",
+      "user_audio": {
+        "file": "audio/tts/case_02/user_r2.mp3"
+      },
+      "asr": {
+        "text": "I bought it about two months ago. I have restarted it many times and checked my router, but everything else on the network works fine.",
+        "ms": 993,
+        "dur_s": 7.524
+      },
+      "reply": "Thank you for confirming that, Maria. Since you purchased the laptop about two months ago, it's still well within the warranty period, so you're covered if this turns out to be a hardware issue. Since you've already restarted multiple times and confirmed your router and other devices are working fine, that helps rule out the network itself — so the issue is very likely on the laptop side. Before we consider a repair, I'd like you to try a few targeted steps that address the most common causes of intermittent Wi-Fi drops: 1. **Update the Wi-Fi driver** — Go to Device Manager, expand Network Adapters, right-click your Wi-Fi adapter, and select \"Update driver.\" This is the most frequent fix for disconnections. 2. **Turn off power-saving on the adapter** — In Device Manager, right-click the Wi-Fi adapter, open Properties > Power Management, and uncheck \"Allow the computer to turn off this device to save power.\" 3. **Forget and reconnect the network** — Go to Settings > Network & Internet > Wi-Fi, select your network, choose \"Forget,\" then reconnect with your password. 4. **Run the network troubleshooter** — Settings > System > Troubleshoot > Other troubleshooters > Network and Internet. If these steps don't resolve it, given that the laptop is only two months old, I can set up a warranty service request for you — either a repair or a replacement of the Wi-Fi card, depending on what our technical team determines. Could you try those steps and let me know the result? If it's still dropping, just say the word and I'll get that service request started for you right away.",
+      "llm": {
+        "ttft_ms": 381,
+        "total_ms": 1875,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "Thank you for confirming that, Maria.",
+          "file": "audio/tts_live/case_02/v1_r2_0.mp3",
+          "dur_ms": 2268,
+          "tts_first_ms": 238,
+          "tts_total_ms": 551
+        },
+        {
+          "text": "Since you purchased the laptop about two months ago, it's still well within the warranty period, so you're covered if this turns out to be a hardware issue.",
+          "file": "audio/tts_live/case_02/v1_r2_1.mp3",
+          "dur_ms": 8460,
+          "tts_first_ms": 312,
+          "tts_total_ms": 1090
+        },
+        {
+          "text": "Since you've already restarted multiple times and confirmed your router and other devices are working fine, that helps rule out the network itself — so the issue is very likely on the laptop side.",
+          "file": "audio/tts_live/case_02/v1_r2_2.mp3",
+          "dur_ms": 9828,
+          "tts_first_ms": 243,
+          "tts_total_ms": 1055
+        },
+        {
+          "text": "Before we consider a repair, I'd like you to try a few targeted steps that address the most common causes of intermittent Wi-Fi drops: 1.",
+          "file": "audio/tts_live/case_02/v1_r2_3.mp3",
+          "dur_ms": 7776,
+          "tts_first_ms": 298,
+          "tts_total_ms": 952
+        },
+        {
+          "text": "**Update the Wi-Fi driver** — Go to Device Manager, expand Network Adapters, right-click your Wi-Fi adapter, and select \"Update driver.",
+          "file": "audio/tts_live/case_02/v1_r2_4.mp3",
+          "dur_ms": 9720,
+          "tts_first_ms": 273,
+          "tts_total_ms": 1006
+        },
+        {
+          "text": "\" This is the most frequent fix for disconnections.",
+          "file": "audio/tts_live/case_02/v1_r2_5.mp3",
+          "dur_ms": 2592,
+          "tts_first_ms": 254,
+          "tts_total_ms": 555
+        },
+        {
+          "text": "2.",
+          "file": "audio/tts_live/case_02/v1_r2_6.mp3",
+          "dur_ms": 936,
+          "tts_first_ms": 270,
+          "tts_total_ms": 468
+        },
+        {
+          "text": "**Turn off power-saving on the adapter** — In Device Manager, right-click the Wi-Fi adapter, open Properties > Power Management, and uncheck \"Allow the computer to turn off this device to save power.",
+          "file": "audio/tts_live/case_02/v1_r2_7.mp3",
+          "dur_ms": 12024,
+          "tts_first_ms": 301,
+          "tts_total_ms": 1307
+        },
+        {
+          "text": "\" 3.",
+          "file": "audio/tts_live/case_02/v1_r2_8.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 253,
+          "tts_total_ms": 420
+        },
+        {
+          "text": "**Forget and reconnect the network** — Go to Settings > Network & Internet > Wi-Fi, select your network, choose \"Forget,\" then reconnect with your password.",
+          "file": "audio/tts_live/case_02/v1_r2_9.mp3",
+          "dur_ms": 9396,
+          "tts_first_ms": 283,
+          "tts_total_ms": 1029
+        },
+        {
+          "text": "4.",
+          "file": "audio/tts_live/case_02/v1_r2_10.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 271,
+          "tts_total_ms": 439
+        },
+        {
+          "text": "**Run the network troubleshooter** — Settings > System > Troubleshoot > Other troubleshooters > Network and Internet.",
+          "file": "audio/tts_live/case_02/v1_r2_11.mp3",
+          "dur_ms": 6912,
+          "tts_first_ms": 262,
+          "tts_total_ms": 870
+        },
+        {
+          "text": "If these steps don't resolve it, given that the laptop is only two months old, I can set up a warranty service request for you — either a repair or a replacement of the Wi-Fi card, depending on what our technical team determines.",
+          "file": "audio/tts_live/case_02/v1_r2_12.mp3",
+          "dur_ms": 12384,
+          "tts_first_ms": 251,
+          "tts_total_ms": 1186
+        },
+        {
+          "text": "Could you try those steps and let me know the result?",
+          "file": "audio/tts_live/case_02/v1_r2_13.mp3",
+          "dur_ms": 2772,
+          "tts_first_ms": 381,
+          "tts_total_ms": 688
+        },
+        {
+          "text": "If it's still dropping, just say the word and I'll get that service request started for you right away.",
+          "file": "audio/tts_live/case_02/v1_r2_14.mp3",
+          "dur_ms": 5076,
+          "tts_first_ms": 285,
+          "tts_total_ms": 950
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 1612,
+          "effective_ms": 1612
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 1612,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 48283
+    },
+    {
+      "n": 3,
+      "echo": {
+        "text": "Okay, so it happens in the living room, but when you sit next to the router? I'll look into it.",
+        "file": "audio/tts_live/case_02/echo_r3.mp3",
+        "dur_ms": 5148,
+        "tts_first_ms": 246
+      },
+      "user_text_script": "It happens in the living room, but when I sit next to the router it seems to stay connected longer.",
+      "user_audio": {
+        "file": "audio/tts/case_02/user_r3.mp3"
+      },
+      "asr": {
+        "text": "It happens in the living room, but when I sit next to the router, it seems to stay connected longer.",
+        "ms": 742,
+        "dur_s": 5.4
+      },
+      "reply": "That's a really helpful detail, Maria — thank you for sharing that. The fact that it stays connected longer when you're right next to the router strongly suggests a signal strength or interference issue rather than a faulty Wi-Fi card. The closer you are, the stronger the signal, so the connection holds. In the living room, the signal is weaker and the connection drops. That's actually good news, because it means we can likely improve things without a repair. Here are some steps to try: 1. **Check signal strength in the living room** — Click the Wi-Fi icon in the taskbar and see how many bars you have there. If it's low (one or two bars), that confirms a weak-signal issue. 2. **Reduce interference** — Keep the laptop away from devices that interfere with Wi-Fi, such as microwaves, cordless phones, baby monitors, and large metal objects or walls. Also try to keep the router elevated and out in the open rather than enclosed in a cabinet. 3. **Switch to the 5 GHz band if available** — If your router broadcasts both 2.4 GHz and 5 GHz networks, the 5 GHz band is faster but has shorter range; the 2.4 GHz band has longer range but is more prone to interference. Try connecting to the other band in the living room to see which holds up better. 4. **Update the Wi-Fi driver** — Still worth doing, as driver updates often improve how the adapter handles weak signals. 5. **Consider a Wi-Fi extender or mesh system** — If the living room is simply far from the router, a range extender or mesh node can extend coverage and give you a stable connection there. Could you check the signal strength in the living room and let me know how many bars you see? That will help me pinpoint whether this is purely a range issue or something we should look at further. If it turns out the laptop's Wi-Fi card is underperforming even at close range, we can still set up a warranty service request — but let's rule out the simpler fixes first.",
+      "llm": {
+        "ttft_ms": 233,
+        "total_ms": 2598,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "That's a really helpful detail, Maria — thank you for sharing that.",
+          "file": "audio/tts_live/case_02/v1_r3_0.mp3",
+          "dur_ms": 3096,
+          "tts_first_ms": 395,
+          "tts_total_ms": 724
+        },
+        {
+          "text": "The fact that it stays connected longer when you're right next to the router strongly suggests a signal strength or interference issue rather than a faulty Wi-Fi card.",
+          "file": "audio/tts_live/case_02/v1_r3_1.mp3",
+          "dur_ms": 8244,
+          "tts_first_ms": 280,
+          "tts_total_ms": 1037
+        },
+        {
+          "text": "The closer you are, the stronger the signal, so the connection holds.",
+          "file": "audio/tts_live/case_02/v1_r3_2.mp3",
+          "dur_ms": 3816,
+          "tts_first_ms": 259,
+          "tts_total_ms": 629
+        },
+        {
+          "text": "In the living room, the signal is weaker and the connection drops.",
+          "file": "audio/tts_live/case_02/v1_r3_3.mp3",
+          "dur_ms": 3780,
+          "tts_first_ms": 315,
+          "tts_total_ms": 653
+        },
+        {
+          "text": "That's actually good news, because it means we can likely improve things without a repair.",
+          "file": "audio/tts_live/case_02/v1_r3_4.mp3",
+          "dur_ms": 4536,
+          "tts_first_ms": 280,
+          "tts_total_ms": 699
+        },
+        {
+          "text": "Here are some steps to try: 1.",
+          "file": "audio/tts_live/case_02/v1_r3_5.mp3",
+          "dur_ms": 2124,
+          "tts_first_ms": 235,
+          "tts_total_ms": 497
+        },
+        {
+          "text": "**Check signal strength in the living room** — Click the Wi-Fi icon in the taskbar and see how many bars you have there.",
+          "file": "audio/tts_live/case_02/v1_r3_6.mp3",
+          "dur_ms": 5724,
+          "tts_first_ms": 277,
+          "tts_total_ms": 822
+        },
+        {
+          "text": "If it's low (one or two bars), that confirms a weak-signal issue.",
+          "file": "audio/tts_live/case_02/v1_r3_7.mp3",
+          "dur_ms": 4068,
+          "tts_first_ms": 539,
+          "tts_total_ms": 980
+        },
+        {
+          "text": "2.",
+          "file": "audio/tts_live/case_02/v1_r3_8.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 268,
+          "tts_total_ms": 453
+        },
+        {
+          "text": "**Reduce interference** — Keep the laptop away from devices that interfere with Wi-Fi, such as microwaves, cordless phones, baby monitors, and large metal objects or walls.",
+          "file": "audio/tts_live/case_02/v1_r3_9.mp3",
+          "dur_ms": 10872,
+          "tts_first_ms": 276,
+          "tts_total_ms": 1125
+        },
+        {
+          "text": "Also try to keep the router elevated and out in the open rather than enclosed in a cabinet.",
+          "file": "audio/tts_live/case_02/v1_r3_10.mp3",
+          "dur_ms": 4464,
+          "tts_first_ms": 322,
+          "tts_total_ms": 780
+        },
+        {
+          "text": "3.",
+          "file": "audio/tts_live/case_02/v1_r3_11.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 269,
+          "tts_total_ms": 465
+        },
+        {
+          "text": "**Switch to the 5 GHz band if available** — If your router broadcasts both 2.",
+          "file": "audio/tts_live/case_02/v1_r3_12.mp3",
+          "dur_ms": 5076,
+          "tts_first_ms": 291,
+          "tts_total_ms": 918
+        },
+        {
+          "text": "4 GHz and 5 GHz networks, the 5 GHz band is faster but has shorter range; the 2.",
+          "file": "audio/tts_live/case_02/v1_r3_13.mp3",
+          "dur_ms": 7200,
+          "tts_first_ms": 286,
+          "tts_total_ms": 1005
+        },
+        {
+          "text": "4 GHz band has longer range but is more prone to interference.",
+          "file": "audio/tts_live/case_02/v1_r3_14.mp3",
+          "dur_ms": 3852,
+          "tts_first_ms": 294,
+          "tts_total_ms": 695
+        },
+        {
+          "text": "Try connecting to the other band in the living room to see which holds up better.",
+          "file": "audio/tts_live/case_02/v1_r3_15.mp3",
+          "dur_ms": 3672,
+          "tts_first_ms": 567,
+          "tts_total_ms": 990
+        },
+        {
+          "text": "4.",
+          "file": "audio/tts_live/case_02/v1_r3_16.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 391,
+          "tts_total_ms": 562
+        },
+        {
+          "text": "**Update the Wi-Fi driver** — Still worth doing, as driver updates often improve how the adapter handles weak signals.",
+          "file": "audio/tts_live/case_02/v1_r3_17.mp3",
+          "dur_ms": 7128,
+          "tts_first_ms": 402,
+          "tts_total_ms": 1107
+        },
+        {
+          "text": "5.",
+          "file": "audio/tts_live/case_02/v1_r3_18.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 383,
+          "tts_total_ms": 564
+        },
+        {
+          "text": "**Consider a Wi-Fi extender or mesh system** — If the living room is simply far from the router, a range extender or mesh node can extend coverage and give you a stable connection there.",
+          "file": "audio/tts_live/case_02/v1_r3_19.mp3",
+          "dur_ms": 11088,
+          "tts_first_ms": 711,
+          "tts_total_ms": 1679
+        },
+        {
+          "text": "Could you check the signal strength in the living room and let me know how many bars you see?",
+          "file": "audio/tts_live/case_02/v1_r3_20.mp3",
+          "dur_ms": 4248,
+          "tts_first_ms": 435,
+          "tts_total_ms": 936
+        },
+        {
+          "text": "That will help me pinpoint whether this is purely a range issue or something we should look at further.",
+          "file": "audio/tts_live/case_02/v1_r3_21.mp3",
+          "dur_ms": 4896,
+          "tts_first_ms": 685,
+          "tts_total_ms": 1171
+        },
+        {
+          "text": "If it turns out the laptop's Wi-Fi card is underperforming even at close range, we can still set up a warranty service request — but let's rule out the simpler fixes first.",
+          "file": "audio/tts_live/case_02/v1_r3_22.mp3",
+          "dur_ms": 9612,
+          "tts_first_ms": 587,
+          "tts_total_ms": 1557
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 1370,
+          "effective_ms": 1370
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 1370,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 72681
+    },
+    {
+      "n": 4,
+      "echo": {
+        "text": "Understood. It is a dual band router from your building, so what do we want you to do now? I'll take a look.",
+        "file": "audio/tts_live/case_02/echo_r4.mp3",
+        "dur_ms": 6048,
+        "tts_first_ms": 212
+      },
+      "user_text_script": "It is a dual-band router from my building. So what do you want me to do now?",
+      "user_audio": {
+        "file": "audio/tts/case_02/user_r4.mp3"
+      },
+      "asr": {
+        "text": "It is a dual band router from my building, so what do you want me to do now?",
+        "ms": 960,
+        "dur_s": 4.752
+      },
+      "reply": "Thanks for clarifying that, Maria. Since it's a dual-band router provided by your building, you likely can't change its settings yourself — but you can still choose which band your laptop connects to, and that's the key thing to try now. Here's what I'd like you to do: 1. **Connect to the 5 GHz band** — Open the Wi-Fi list (click the Wi-Fi icon in the taskbar) and look for a network name that ends in \"5G\" or \"5GHz\" (it's usually the same name as your main network with \"5G\" added). Connect to that one and test it in the living room. The 5 GHz band is less crowded and often more stable, though its range is shorter — so test whether it holds up in the living room specifically. 2. **If 5 GHz doesn't reach the living room well, switch back to 2.4 GHz** — The 2.4 GHz band has longer range. Compare which one gives you a more stable connection in the living room. 3. **Check the signal bars in the living room** — While connected, note how many bars you see. This tells us whether it's purely a distance/range issue. 4. **Update the Wi-Fi driver** — Regardless of band, please update the driver via Device Manager (Network Adapters > right-click your Wi-Fi adapter > Update driver). This helps the adapter handle weaker signals more gracefully. 5. **Reduce interference** — Keep the laptop away from microwaves, cordless phones, and thick walls, and make sure the router isn't enclosed in a cabinet. One important note: since the router belongs to your building, if the signal is simply weak in the living room, the best long-term fix may be to ask your building management about repositioning the router or adding a coverage extender — that's outside what we can adjust on the laptop itself. Please try connecting to the 5 GHz band in the living room and let me know whether it stays connected and how many signal bars you see. Based on that, I can tell you whether we've solved it or whether we should set up a warranty service request to check the Wi-Fi card.",
+      "llm": {
+        "ttft_ms": 497,
+        "total_ms": 2696,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "Thanks for clarifying that, Maria.",
+          "file": "audio/tts_live/case_02/v1_r4_0.mp3",
+          "dur_ms": 1944,
+          "tts_first_ms": 750,
+          "tts_total_ms": 858
+        },
+        {
+          "text": "Since it's a dual-band router provided by your building, you likely can't change its settings yourself — but you can still choose which band your laptop connects to, and that's the key thing to try now.",
+          "file": "audio/tts_live/case_02/v1_r4_1.mp3",
+          "dur_ms": 11052,
+          "tts_first_ms": 244,
+          "tts_total_ms": 1247
+        },
+        {
+          "text": "Here's what I'd like you to do: 1.",
+          "file": "audio/tts_live/case_02/v1_r4_2.mp3",
+          "dur_ms": 1980,
+          "tts_first_ms": 257,
+          "tts_total_ms": 524
+        },
+        {
+          "text": "**Connect to the 5 GHz band** — Open the Wi-Fi list (click the Wi-Fi icon in the taskbar) and look for a network name that ends in \"5G\" or \"5GHz\" (it's usually the same name as your main network with \"5G\" added).",
+          "file": "audio/tts_live/case_02/v1_r4_3.mp3",
+          "dur_ms": 14472,
+          "tts_first_ms": 312,
+          "tts_total_ms": 1410
+        },
+        {
+          "text": "Connect to that one and test it in the living room.",
+          "file": "audio/tts_live/case_02/v1_r4_4.mp3",
+          "dur_ms": 2160,
+          "tts_first_ms": 267,
+          "tts_total_ms": 598
+        },
+        {
+          "text": "The 5 GHz band is less crowded and often more stable, though its range is shorter — so test whether it holds up in the living room specifically.",
+          "file": "audio/tts_live/case_02/v1_r4_5.mp3",
+          "dur_ms": 7272,
+          "tts_first_ms": 294,
+          "tts_total_ms": 872
+        },
+        {
+          "text": "2.",
+          "file": "audio/tts_live/case_02/v1_r4_6.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 277,
+          "tts_total_ms": 463
+        },
+        {
+          "text": "**If 5 GHz doesn't reach the living room well, switch back to 2.",
+          "file": "audio/tts_live/case_02/v1_r4_7.mp3",
+          "dur_ms": 4176,
+          "tts_first_ms": 265,
+          "tts_total_ms": 604
+        },
+        {
+          "text": "4 GHz** — The 2.",
+          "file": "audio/tts_live/case_02/v1_r4_8.mp3",
+          "dur_ms": 2196,
+          "tts_first_ms": 241,
+          "tts_total_ms": 519
+        },
+        {
+          "text": "4 GHz band has longer range.",
+          "file": "audio/tts_live/case_02/v1_r4_9.mp3",
+          "dur_ms": 2052,
+          "tts_first_ms": 249,
+          "tts_total_ms": 531
+        },
+        {
+          "text": "Compare which one gives you a more stable connection in the living room.",
+          "file": "audio/tts_live/case_02/v1_r4_10.mp3",
+          "dur_ms": 3312,
+          "tts_first_ms": 265,
+          "tts_total_ms": 653
+        },
+        {
+          "text": "3.",
+          "file": "audio/tts_live/case_02/v1_r4_11.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 239,
+          "tts_total_ms": 425
+        },
+        {
+          "text": "**Check the signal bars in the living room** — While connected, note how many bars you see.",
+          "file": "audio/tts_live/case_02/v1_r4_12.mp3",
+          "dur_ms": 4752,
+          "tts_first_ms": 347,
+          "tts_total_ms": 770
+        },
+        {
+          "text": "This tells us whether it's purely a distance/range issue.",
+          "file": "audio/tts_live/case_02/v1_r4_13.mp3",
+          "dur_ms": 3852,
+          "tts_first_ms": 239,
+          "tts_total_ms": 590
+        },
+        {
+          "text": "4.",
+          "file": "audio/tts_live/case_02/v1_r4_14.mp3",
+          "dur_ms": 900,
+          "tts_first_ms": 234,
+          "tts_total_ms": 429
+        },
+        {
+          "text": "**Update the Wi-Fi driver** — Regardless of band, please update the driver via Device Manager (Network Adapters > right-click your Wi-Fi adapter > Update driver).",
+          "file": "audio/tts_live/case_02/v1_r4_15.mp3",
+          "dur_ms": 10692,
+          "tts_first_ms": 693,
+          "tts_total_ms": 2054
+        },
+        {
+          "text": "This helps the adapter handle weaker signals more gracefully.",
+          "file": "audio/tts_live/case_02/v1_r4_16.mp3",
+          "dur_ms": 3096,
+          "tts_first_ms": 405,
+          "tts_total_ms": 740
+        },
+        {
+          "text": "5.",
+          "file": "audio/tts_live/case_02/v1_r4_17.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 213,
+          "tts_total_ms": 401
+        },
+        {
+          "text": "**Reduce interference** — Keep the laptop away from microwaves, cordless phones, and thick walls, and make sure the router isn't enclosed in a cabinet.",
+          "file": "audio/tts_live/case_02/v1_r4_18.mp3",
+          "dur_ms": 8208,
+          "tts_first_ms": 291,
+          "tts_total_ms": 1052
+        },
+        {
+          "text": "One important note: since the router belongs to your building, if the signal is simply weak in the living room, the best long-term fix may be to ask your building management about repositioning the router or adding a coverage extender — that's outside what we can adjust on the laptop itself.",
+          "file": "audio/tts_live/case_02/v1_r4_19.mp3",
+          "dur_ms": 15696,
+          "tts_first_ms": 269,
+          "tts_total_ms": 1573
+        },
+        {
+          "text": "Please try connecting to the 5 GHz band in the living room and let me know whether it stays connected and how many signal bars you see.",
+          "file": "audio/tts_live/case_02/v1_r4_20.mp3",
+          "dur_ms": 6768,
+          "tts_first_ms": 274,
+          "tts_total_ms": 941
+        },
+        {
+          "text": "Based on that, I can tell you whether we've solved it or whether we should set up a warranty service request to check the Wi-Fi card.",
+          "file": "audio/tts_live/case_02/v1_r4_21.mp3",
+          "dur_ms": 6804,
+          "tts_first_ms": 273,
+          "tts_total_ms": 955
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 2207,
+          "effective_ms": 2207
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 2207,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 68662
+    },
+    {
+      "n": 5,
+      "echo": {
+        "text": "So — and if the driver update does not fix it, what happens then? Let me check.",
+        "file": "audio/tts_live/case_02/echo_r5.mp3",
+        "dur_ms": 4968,
+        "tts_first_ms": 291
+      },
+      "user_text_script": "And if the driver update does not fix it, what happens then?",
+      "user_audio": {
+        "file": "audio/tts/case_02/user_r5.mp3"
+      },
+      "asr": {
+        "text": "And if the driver update does not fix it, what happens then?",
+        "ms": 673,
+        "dur_s": 3.744
+      },
+      "reply": "Good question, Maria. Here's what happens if the driver update doesn't fix it: **Next steps in order:** 1. **We confirm whether it's a range issue or a hardware issue.** If the laptop holds a stable connection right next to the router but drops in the living room, that points to signal range — not a faulty card. In that case, the fix is on the network side (asking your building management about repositioning the router or adding an extender), and there's nothing wrong with the laptop itself. 2. **If the laptop drops even at close range** — that would suggest the Wi-Fi card may be underperforming, and that's when we'd move to warranty service. **If we do set up a warranty service request:**\n- Since you bought the laptop about two months ago, it's fully covered under warranty, so there would be no charge for the repair or replacement.\n- Our technical team would inspect the Wi-Fi card and either repair or replace it, depending on what they find.\n- I'd create the service request for you, give you a reference number, and explain the shipping or drop-off process so you know exactly what to expect and how long it should take. So to be clear: the driver update is the first thing to rule out. If it doesn't help, we look at whether the problem is range-related (network fix) or hardware-related (warranty repair). Either way, you're covered and I'll walk you through it. Would you like to go ahead and try the driver update now, and then let me know the result?",
+      "llm": {
+        "ttft_ms": 553,
+        "total_ms": 2345,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "Good question, Maria.",
+          "file": "audio/tts_live/case_02/v1_r5_0.mp3",
+          "dur_ms": 1512,
+          "tts_first_ms": 249,
+          "tts_total_ms": 460
+        },
+        {
+          "text": "Here's what happens if the driver update doesn't fix it: **Next steps in order:** 1.",
+          "file": "audio/tts_live/case_02/v1_r5_1.mp3",
+          "dur_ms": 5508,
+          "tts_first_ms": 286,
+          "tts_total_ms": 775
+        },
+        {
+          "text": "**We confirm whether it's a range issue or a hardware issue.",
+          "file": "audio/tts_live/case_02/v1_r5_2.mp3",
+          "dur_ms": 3168,
+          "tts_first_ms": 240,
+          "tts_total_ms": 543
+        },
+        {
+          "text": "** If the laptop holds a stable connection right next to the router but drops in the living room, that points to signal range — not a faulty card.",
+          "file": "audio/tts_live/case_02/v1_r5_3.mp3",
+          "dur_ms": 7740,
+          "tts_first_ms": 685,
+          "tts_total_ms": 1302
+        },
+        {
+          "text": "In that case, the fix is on the network side (asking your building management about repositioning the router or adding an extender), and there's nothing wrong with the laptop itself.",
+          "file": "audio/tts_live/case_02/v1_r5_4.mp3",
+          "dur_ms": 10080,
+          "tts_first_ms": 266,
+          "tts_total_ms": 1105
+        },
+        {
+          "text": "2.",
+          "file": "audio/tts_live/case_02/v1_r5_5.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 242,
+          "tts_total_ms": 435
+        },
+        {
+          "text": "**If the laptop drops even at close range** — that would suggest the Wi-Fi card may be underperforming, and that's when we'd move to warranty service.",
+          "file": "audio/tts_live/case_02/v1_r5_6.mp3",
+          "dur_ms": 7488,
+          "tts_first_ms": 257,
+          "tts_total_ms": 951
+        },
+        {
+          "text": "**If we do set up a warranty service request:**\n- Since you bought the laptop about two months ago, it's fully covered under warranty, so there would be no charge for the repair or replacement.",
+          "file": "audio/tts_live/case_02/v1_r5_7.mp3",
+          "dur_ms": 9792,
+          "tts_first_ms": 278,
+          "tts_total_ms": 986
+        },
+        {
+          "text": "- Our technical team would inspect the Wi-Fi card and either repair or replace it, depending on what they find.",
+          "file": "audio/tts_live/case_02/v1_r5_8.mp3",
+          "dur_ms": 5724,
+          "tts_first_ms": 261,
+          "tts_total_ms": 805
+        },
+        {
+          "text": "- I'd create the service request for you, give you a reference number, and explain the shipping or drop-off process so you know exactly what to expect and how long it should take.",
+          "file": "audio/tts_live/case_02/v1_r5_9.mp3",
+          "dur_ms": 8532,
+          "tts_first_ms": 277,
+          "tts_total_ms": 1044
+        },
+        {
+          "text": "So to be clear: the driver update is the first thing to rule out.",
+          "file": "audio/tts_live/case_02/v1_r5_10.mp3",
+          "dur_ms": 3996,
+          "tts_first_ms": 218,
+          "tts_total_ms": 571
+        },
+        {
+          "text": "If it doesn't help, we look at whether the problem is range-related (network fix) or hardware-related (warranty repair).",
+          "file": "audio/tts_live/case_02/v1_r5_11.mp3",
+          "dur_ms": 7236,
+          "tts_first_ms": 249,
+          "tts_total_ms": 826
+        },
+        {
+          "text": "Either way, you're covered and I'll walk you through it.",
+          "file": "audio/tts_live/case_02/v1_r5_12.mp3",
+          "dur_ms": 3060,
+          "tts_first_ms": 215,
+          "tts_total_ms": 548
+        },
+        {
+          "text": "Would you like to go ahead and try the driver update now, and then let me know the result?",
+          "file": "audio/tts_live/case_02/v1_r5_13.mp3",
+          "dur_ms": 4680,
+          "tts_first_ms": 273,
+          "tts_total_ms": 695
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 1475,
+          "effective_ms": 1475
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 1475,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 46113
+    },
+    {
+      "n": 6,
+      "echo": {
+        "text": "Okay, that is clear — right? Pulling that up now.",
+        "file": "audio/tts_live/case_02/echo_r6.mp3",
+        "dur_ms": 2916,
+        "tts_first_ms": 271
+      },
+      "user_text_script": "Okay, that is clear. I will try the driver first.",
+      "user_audio": {
+        "file": "audio/tts/case_02/user_r6.mp3"
+      },
+      "asr": {
+        "text": "Okay, that is clear. I will try the driver first.",
+        "ms": 541,
+        "dur_s": 3.744
+      },
+      "reply": "That sounds good, Maria. Please go ahead and update the Wi-Fi driver through Device Manager, then test the connection in the living room and note how many signal bars you see. Once you've done that, just let me know the result — whether it stays connected and how the signal looks. From there I can tell you whether we've solved it or whether we should move to the next step, including a warranty service request if needed. To recap what to try: update the driver, connect to the 5 GHz band in the living room, and check the signal bars. You're fully covered under warranty, so you don't need to worry about cost either way. Is there anything else I can help you with before you try that?",
+      "llm": {
+        "ttft_ms": 407,
+        "total_ms": 1274,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "That sounds good, Maria.",
+          "file": "audio/tts_live/case_02/v1_r6_0.mp3",
+          "dur_ms": 1260,
+          "tts_first_ms": 262,
+          "tts_total_ms": 461
+        },
+        {
+          "text": "Please go ahead and update the Wi-Fi driver through Device Manager, then test the connection in the living room and note how many signal bars you see.",
+          "file": "audio/tts_live/case_02/v1_r6_1.mp3",
+          "dur_ms": 7524,
+          "tts_first_ms": 294,
+          "tts_total_ms": 975
+        },
+        {
+          "text": "Once you've done that, just let me know the result — whether it stays connected and how the signal looks.",
+          "file": "audio/tts_live/case_02/v1_r6_2.mp3",
+          "dur_ms": 4680,
+          "tts_first_ms": 248,
+          "tts_total_ms": 710
+        },
+        {
+          "text": "From there I can tell you whether we've solved it or whether we should move to the next step, including a warranty service request if needed.",
+          "file": "audio/tts_live/case_02/v1_r6_3.mp3",
+          "dur_ms": 6228,
+          "tts_first_ms": 287,
+          "tts_total_ms": 834
+        },
+        {
+          "text": "To recap what to try: update the driver, connect to the 5 GHz band in the living room, and check the signal bars.",
+          "file": "audio/tts_live/case_02/v1_r6_4.mp3",
+          "dur_ms": 7344,
+          "tts_first_ms": 237,
+          "tts_total_ms": 823
+        },
+        {
+          "text": "You're fully covered under warranty, so you don't need to worry about cost either way.",
+          "file": "audio/tts_live/case_02/v1_r6_5.mp3",
+          "dur_ms": 4536,
+          "tts_first_ms": 264,
+          "tts_total_ms": 676
+        },
+        {
+          "text": "Is there anything else I can help you with before you try that?",
+          "file": "audio/tts_live/case_02/v1_r6_6.mp3",
+          "dur_ms": 2556,
+          "tts_first_ms": 255,
+          "tts_total_ms": 551
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 1210,
+          "effective_ms": 1210
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 1210,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 22151
+    }
+  ],
+  "generated_at": "2026-12-10 08:22:29"
+}

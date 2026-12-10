@@ -1,0 +1,148 @@
+{
+  "id": "case_02",
+  "title": "笔记本 Wi-Fi 反复掉线 · 技术排障",
+  "type": "Technical Issue",
+  "sentiment": "Frustrated",
+  "lang": "en",
+  "caller": {
+    "name": "Maria Rodriguez",
+    "order": "987654",
+    "product": "LAP-2110"
+  },
+  "source": {
+    "dataset": "Customer Call Center Dataset + Analysis (Rafaqat Khan)",
+    "file": "call_recording_03.wav",
+    "license": "CC BY 4.0",
+    "url": "https://www.kaggle.com/datasets/rafaqatkhan608/customer-call-center-dataset-analysis"
+  },
+  "audio": "audio/call_recording_03.wav",
+  "audio_note": "第 1 轮为用户原始来电录音；第 2–6 轮为脚本化追问，无对应录音。",
+  "rounds": [
+    {
+      "n": 1,
+      "user": "Hi, this is Maria Rodriguez. I am having trouble with my LAP-2110 laptop, order number 987654. The Wi-Fi keeps disconnecting and I cannot get a stable connection.",
+      "expect_intent": "identity_and_need",
+      "required_slot": "purchase_date",
+      "points": [
+        {
+          "id": "apology",
+          "kind": "ack",
+          "text": "Sorry you're stuck on this."
+        },
+        {
+          "id": "record",
+          "kind": "answer",
+          "text": "I can see order 987654 for a LAP-2110, so the unit is still in its 12-month warranty."
+        }
+      ],
+      "must_cover": [
+        "apology",
+        "record"
+      ]
+    },
+    {
+      "n": 2,
+      "user": "I bought it about two months ago. I have restarted it many times and checked my router, but everything else on the network works fine.",
+      "expect_intent": "fact_check",
+      "required_slot": "symptom_detail",
+      "points": [
+        {
+          "id": "narrow",
+          "kind": "answer",
+          "text": "Since other devices hold the connection, the fault is most likely the laptop's wireless adapter driver, not the router."
+        },
+        {
+          "id": "first_test",
+          "kind": "answer",
+          "text": "First test: forget the network, rejoin it, and tell me whether the drop happens in the same place in the room."
+        }
+      ],
+      "must_cover": [
+        "narrow",
+        "first_test"
+      ]
+    },
+    {
+      "n": 3,
+      "user": "It happens in the living room, but when I sit next to the router it seems to stay connected longer.",
+      "expect_intent": "issue_clarify",
+      "required_slot": "router_model",
+      "points": [
+        {
+          "id": "signal",
+          "kind": "answer",
+          "text": "That pattern points to signal strength or band steering rather than a dead adapter."
+        },
+        {
+          "id": "band",
+          "kind": "answer",
+          "text": "We'll pin the adapter to the 5 GHz band and see whether the drops stop."
+        }
+      ],
+      "must_cover": [
+        "signal",
+        "band"
+      ]
+    },
+    {
+      "n": 4,
+      "user": "It is a dual-band router from my building. So what do you want me to do now?",
+      "expect_intent": "resolution",
+      "required_slot": "error_message",
+      "points": [
+        {
+          "id": "driver",
+          "kind": "answer",
+          "text": "Install the LAP-2110 wireless driver 2.4.1 from our support page, then reboot once."
+        },
+        {
+          "id": "collect",
+          "kind": "answer",
+          "text": "If it drops again, send me the exact message you see, even if it is just 'no internet'."
+        }
+      ],
+      "must_cover": [
+        "driver",
+        "collect"
+      ]
+    },
+    {
+      "n": 5,
+      "user": "And if the driver update does not fix it, what happens then?",
+      "expect_intent": "timing_commitment",
+      "required_slot": "consent",
+      "points": [
+        {
+          "id": "escalate",
+          "kind": "answer",
+          "text": "If it still drops after the driver, we book a depot repair with free pickup and a 5-day turnaround."
+        },
+        {
+          "id": "window",
+          "kind": "answer",
+          "text": "Warranty covers parts and labour, so there is no charge either way."
+        }
+      ],
+      "must_cover": [
+        "escalate",
+        "window"
+      ]
+    },
+    {
+      "n": 6,
+      "user": "Okay, that is clear. I will try the driver first.",
+      "expect_intent": "recap_close",
+      "required_slot": "recap",
+      "points": [
+        {
+          "id": "recap_all",
+          "kind": "answer",
+          "text": "Order 987654, LAP-2110, driver 2.4.1 then retest, depot repair in 5 days if it still drops, ticket TC-2087."
+        }
+      ],
+      "must_cover": [
+        "recap_all"
+      ]
+    }
+  ]
+}
