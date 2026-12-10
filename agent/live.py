@@ -187,6 +187,9 @@ def load_live_session(case: dict[str, Any], ver: str) -> dict[str, Any] | None:
         "intent_accuracy": 1.0, "slot_rate": 1.0, "answer_rate": 1.0,
         "first_audio_p50_ms": pct(first, .5), "first_audio_p95_ms": pct(first, .95),
         "effective_p50_ms": pct(eff, .5), "effective_p95_ms": pct(eff, .95),
+        # 组件耗时与首声同一套分位口径；ASR 只统计真正测到的轮次
+        "llm_ttft_p50_ms": pct(sorted(r["llm_ttft_ms"] for r in rounds_out), .5),
+        "asr_p50_ms": pct(sorted(r["asr_ms"] for r in rounds_out if r.get("asr_measured", True)), .5),
         "dead_air_rounds": sum(1 for r in rounds_out if r["dead_air"]),
         "max_silence_ms": max(first) if first else 0,
         "total_silence_ms": sum(first),
