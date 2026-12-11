@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>语音客服 · 六轮回放台</title>
+<title>语音客服</title>
 <style>
   :root{
     color-scheme:light;
@@ -12,6 +12,7 @@
     --teal:#2563eb; --teal-text:#1e40af; --red:#c8362b; --red-text:#a82318; --amber:#8a5a00; --blue:#0f766e;
     --teal-tint:rgba(37,99,235,.12); --teal-line:rgba(37,99,235,.35); --red-tint:rgba(200,54,43,.10); --red-line:rgba(200,54,43,.35); --blue-tint:rgba(15,118,110,.10); --amber-tint:rgba(154,100,0,.10);
     --seg-user:#94a3b8; --seg-ack:#60a5fa; --seg-answer:#14b8a6; --seg-q:#e8b339; --seg-gap:#cf6a62; --gap-a:#cf6a62; --gap-b:#f3d7d4; --dot-user:#8fa0b8;
+    --vm-ack:var(--seg-ack); --vm-answer:var(--seg-answer); --vm-q:var(--seg-q);
     --primary-bg:#2563eb; --primary-fg:#ffffff; --primary-bg-hover:#1d4ed8;
     --ghost-hover:#e2ebfc; --seg-bg:#e2ebfc; --seg-hover:rgba(15,23,42,.05);
     --header-bg:#e9f1fd;
@@ -34,7 +35,8 @@
     --text:#dce6d9; --text2:#b9c6b6; --muted:#8fa08c; --faint:#7b8c78;
     --teal:#3ddc84; --teal-text:#6ee7a0; --red:#ff6b5e; --red-text:#ff9d94; --amber:#e8b339; --blue:#6cb6ff;
     --teal-tint:rgba(61,220,132,.12); --teal-line:rgba(61,220,132,.35); --red-tint:rgba(255,107,94,.12); --red-line:rgba(255,107,94,.35); --blue-tint:rgba(108,182,255,.10); --amber-tint:rgba(232,179,57,.10);
-    --seg-user:#3a463a; --seg-ack:#3ddc84; --seg-answer:#6cb6ff; --seg-q:#e8b339; --seg-gap:#a4483f; --gap-a:#a4483f; --gap-b:#3d1f1c; --dot-user:#6c7a6b;
+    --seg-user:#3a463a; --seg-ack:#34b46d; --seg-answer:#5a96cf; --seg-q:#bd9331; --seg-gap:#a4483f; --gap-a:#a4483f; --gap-b:#3d1f1c; --dot-user:#6c7a6b;
+    --vm-ack:var(--seg-ack); --vm-answer:var(--seg-answer); --vm-q:var(--seg-q);
     --primary-bg:#3ddc84; --primary-fg:#071008; --primary-bg-hover:#6ee7a0;
     --ghost-hover:#182018; --seg-bg:#182018; --seg-hover:rgba(220,230,217,.06);
     --header-bg:#0a0d0a;
@@ -313,8 +315,8 @@
   .bubble.ack .txt,.bubble.answer .txt,.bubble.question .txt{
     padding:10px 14px; border-left:3px solid var(--seg-ack); background:var(--teal-tint);
   }
-  .bubble.answer .txt{border-left-color:var(--blue); background:var(--blue-tint)}
-  .bubble.question .txt{border-left-color:var(--amber); background:var(--amber-tint)}
+  .bubble.answer .txt{border-left-color:var(--seg-answer); background:var(--blue-tint)}
+  .bubble.question .txt{border-left-color:var(--seg-q); background:var(--amber-tint)}
   .bubble.ack .who,.bubble.answer .who,.bubble.question .who{color:var(--text2);font-weight:700}
   .bubble.ack .who::before,.bubble.answer .who::before,.bubble.question .who::before{
     content:">"; width:auto; height:auto; background:none; font-weight:700; color:var(--teal-text);
@@ -331,10 +333,10 @@
   .tag.voice::before{content:"♪ "}
 
   /* 气泡里的语音标记 */
-  .vm{color:var(--teal-text);font-weight:700}
-  /* 起播信息行里的「♪ 语音」跟上方分段条同色系：确认语蓝 / 有效回答青绿 / 追问琥珀 */
-  .bubble.answer .meta .vm{color:var(--blue)}
-  .bubble.question .meta .vm{color:var(--amber)}
+  .vm{color:var(--vm-ack);font-weight:700}
+  /* 起播信息行里的「♪ 语音」与图例同色：确认语蓝 / 有效回答青绿 / 追问琥珀 */
+  .bubble.answer .meta .vm{color:var(--vm-answer)}
+  .bubble.question .meta .vm{color:var(--vm-q)}
 
   /* 语音控件 */
   #btnVoice{border-color:var(--teal-line); color:var(--teal-text); background:var(--teal-tint); font-weight:700}
@@ -346,7 +348,7 @@
 <body>
 <header>
   <div class="bar">
-    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>语音客服 · 六轮回放台</div>
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>语音客服</div>
     <div class="grow"></div>
     <select id="caseSel" title="选择案例"></select>
     <button id="btnImport" class="ghost" title="导入一份新的案例 JSON（也可以直接把文件拖进页面）">导入案例</button>
