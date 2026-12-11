@@ -13,6 +13,9 @@
     GET /api/compare?id=case_01    同时跑 v1/v2，返回对比 + 归因 + 规则
     GET /api/prompts               两版提示词原文 + diff
     GET /audio/<file>              原始录音（支持 Range，可拖动进度条）
+    GET /models                   模型切换界面（ASR / LLM / TTS）
+    GET /api/models               当前生效的模型配置 + 可选供应商
+    POST /api/models              保存模型配置（写本地文件，不进仓库）
 """
 
 from __future__ import annotations
@@ -29,7 +32,7 @@ from urllib.parse import parse_qs, urlparse
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from agent import live, live_run, pipeline, schema  # noqa: E402
+from agent import ai_switch, live, live_run, pipeline, schema  # noqa: E402
 from eval import diagnose as diagmod   # noqa: E402
 from eval import optimizer as optmod   # noqa: E402
 
@@ -84,6 +87,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self._serve_static("index.html")
             if path.startswith("/static/"):
                 return self._serve_static(path[len("/static/"):])
+            if path in ("/models", "/models.html"):
+                return self._serve_static("models.html")
+            if path == "/api/models":
+                return self._json(ai_switch.snapshot())
             if path == "/api/cases":
                 items = pipeline.list_cases()
                 lv = {x["case_id"]: x["versions"] for x in live.list_live()}
@@ -128,6 +135,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:  # noqa: N802
         """导入一份新案例（换数据用）：POST /api/case，body 为案例 JSON。"""
         parsed = urlparse(self.path)
+        if parsed.path == "/api/models":
+            return self._post_models()
         if parsed.path != "/api/case":
             return self._err(404, "not found")
         try:
@@ -157,6 +166,27 @@ class Handler(BaseHTTPRequestHandler):
 
         return self._json({"ok": True, "id": cid, "warnings": warnings,
                            "rounds": len(case["rounds"]), "lang": case["lang"]})
+
+    def _post_models(self) -> None:
+        """保存模型切换：{"asr": {...}, "llm": {...}, "tts": {...}}；{"reset": true} 恢复默认。"""
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+            if length <= 0 or length > 64 * 1024:
+                return self._err(400, "请求体为空或超过 64KB")
+            payload = json.loads(self.rfile.read(length).decode("utf-8"))
+        except Exception as e:
+            return self._err(400, f"不是合法的 JSON：{e}")
+        if not isinstance(payload, dict):
+            return self._err(400, "请求体要是 JSON 对象")
+        try:
+            snap = ai_switch.reset() if payload.get("reset") else ai_switch.save(payload)
+        except ValueError as e:
+            return self._err(400, str(e))
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
+            return self._err(500, f"{type(e).__name__}: {e}")
+        return self._json(snap)
 
     def _compare(self, qs: dict) -> None:
         cid = qs.get("id", ["case_01"])[0]

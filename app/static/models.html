@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>模型切换 · 语音客服六轮回放台</title>
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#e9f1fd; --surface:#f6f9ff; --surface2:#eef4fe; --line:#cfddf5; --line2:#b5c9ee; --line3:#94b0e3; --hover:#e2ebfc;
+    --text:#0f172a; --text2:#1e293b; --muted:#475569; --faint:#556173;
+    --teal:#2563eb; --teal-text:#1e40af; --red:#c8362b; --red-text:#a82318; --amber:#8a5a00;
+    --teal-tint:rgba(37,99,235,.12); --teal-line:rgba(37,99,235,.35);
+    --red-tint:rgba(200,54,43,.10); --red-line:rgba(200,54,43,.35);
+    --primary-bg:#2563eb; --primary-fg:#ffffff; --primary-bg-hover:#1d4ed8;
+    --ghost-hover:#e2ebfc;
+    --warn-bg:#edf3fe; --warn-line:#9dbbe8; --warn-text:#1e40af;
+    --bad-bg:#fbe9e9; --bad-line:#e3a39d; --bad-text:#991b1b;
+    --ok-bg:#e3f5f0; --ok-line:#9fd3c8; --ok-text:#0f5f58;
+    --grid:rgba(30,58,138,.055);
+    --mono:ui-monospace,"Cascadia Mono","JetBrains Mono","SF Mono",Consolas,"Sarasa Mono SC","Microsoft YaHei UI","Microsoft YaHei",monospace;
+  }
+  [data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0a0d0a; --surface:#101410; --surface2:#141a14; --line:#222b22; --line2:#2d382d; --line3:#3d4a3d; --hover:#182018;
+    --text:#dce6d9; --text2:#b9c6b6; --muted:#8fa08c; --faint:#7b8c78;
+    --teal:#3ddc84; --teal-text:#6ee7a0; --red:#ff6b5e; --red-text:#ff9d94; --amber:#e8b339;
+    --teal-tint:rgba(61,220,132,.12); --teal-line:rgba(61,220,132,.35);
+    --red-tint:rgba(255,107,94,.12); --red-line:rgba(255,107,94,.35);
+    --primary-bg:#3ddc84; --primary-fg:#071008; --primary-bg-hover:#6ee7a0;
+    --ghost-hover:#182018;
+    --warn-bg:rgba(232,179,57,.10); --warn-line:rgba(232,179,57,.35); --warn-text:#f0c869;
+    --bad-bg:rgba(255,107,94,.10); --bad-line:rgba(255,107,94,.35); --bad-text:#ff9d94;
+    --ok-bg:rgba(61,220,132,.10); --ok-line:rgba(61,220,132,.35); --ok-text:#6ee7a0;
+    --grid:rgba(220,230,217,.035);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{
+    background:
+      linear-gradient(var(--grid) 1px,transparent 1px) 0 0/100% 24px,
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 100%,
+      var(--bg);
+    color:var(--text); font-family:var(--mono); font-size:14px; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  :focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 60px}
+
+  header{
+    position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:12px 20px;margin:0 -20px 20px;background:var(--bg);border-bottom:1px solid var(--line);
+  }
+  header h1{margin:0;font-size:15px;font-weight:700;letter-spacing:.02em}
+  header .sp{flex:1}
+  a.link,button{
+    font:inherit;font-size:13px;color:var(--teal-text);background:var(--teal-tint);
+    border:1px solid var(--teal-line);border-radius:0;padding:4px 12px;cursor:pointer;text-decoration:none;
+  }
+  a.link:hover,button:hover{background:var(--ghost-hover)}
+  button.primary{background:var(--primary-bg);color:var(--primary-fg);border-color:var(--primary-bg);font-weight:700}
+  button.primary:hover{background:var(--primary-bg-hover);border-color:var(--primary-bg-hover)}
+  button.ghost{background:transparent;color:var(--text2);border-color:var(--line2)}
+  button.ghost:hover{background:var(--ghost-hover)}
+  button[disabled]{opacity:.5;cursor:default}
+
+  .note{
+    background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-text);
+    padding:10px 14px;margin-bottom:18px;font-size:13px;
+  }
+  .note code{font-family:var(--mono);font-weight:700}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .card{background:var(--surface);border:1px solid var(--line);padding:16px 18px 18px}
+  .card h2{margin:0 0 2px;font-size:14px;font-weight:700}
+  .card h2 .tag{
+    font-size:11.5px;font-weight:700;color:var(--teal-text);background:var(--teal-tint);
+    border:1px solid var(--teal-line);padding:1px 8px;margin-left:8px;
+  }
+  .card .hint{color:var(--muted);font-size:12px;margin-bottom:14px}
+
+  .row{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+  .row label{font-size:12px;color:var(--muted)}
+  .row input,.row select{
+    font:inherit;font-size:13px;color:var(--text);background:var(--surface2);
+    border:1px solid var(--line2);border-radius:0;padding:6px 10px;width:100%;
+  }
+  .row input::placeholder{color:var(--faint)}
+  .row .sub{font-size:11.5px;color:var(--faint)}
+
+  .status{
+    background:var(--surface2);border:1px solid var(--line);padding:10px 12px;margin:4px 0 14px;font-size:12.5px;
+  }
+  .status div{display:flex;gap:8px;flex-wrap:wrap}
+  .status .k{color:var(--muted);flex:0 0 62px}
+  .status .v{color:var(--text2);word-break:break-all}
+  .status .ok{color:var(--ok-text);background:var(--ok-bg);border:1px solid var(--ok-line);padding:0 6px}
+  .status .bad{color:var(--bad-text);background:var(--bad-bg);border:1px solid var(--bad-line);padding:0 6px}
+
+  .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .msg{font-size:12.5px;min-height:20px;margin-top:10px}
+  .msg.ok{color:var(--ok-text)}
+  .msg.bad{color:var(--bad-text)}
+
+  footer{margin-top:22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>模型切换</h1>
+    <a class="link" href="/">← 回放台</a>
+    <span class="sp"></span>
+    <button class="ghost" id="btnTheme" type="button">深色</button>
+  </header>
+
+  <div class="note">
+    配置存本地文件 <code>config/models.local.json</code>（已进 .gitignore，密钥不进仓库）。
+    保存后「实时生成」立刻按新配置走；密钥只写不读，页面永远不会回显密钥内容。
+    界面存的值优先于环境变量。
+  </div>
+
+  <div class="cards" id="cards"></div>
+
+  <footer>
+    <button class="ghost" id="btnReset" type="button">全部恢复默认</button>
+    <span id="resetMsg"></span>
+  </footer>
+</div>
+
+<script>
+const ORDER = ["asr", "llm", "tts"];
+let snap = null;
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => (
+  {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function prov(kind, name) {
+  return (snap.kinds[kind].providers || []).find((p) => p.provider === name) || {};
+}
+
+function keyText(cur) {
+  if (cur.error) return '<span class="bad">配置有误</span>';
+  if (cur.key_source === "not_needed") return '<span class="ok">不需要密钥</span>';
+  if (cur.key_source === "env") return '<span class="ok">已配置</span> 环境变量或界面';
+  if (cur.key_source === "file") return '<span class="ok">已配置</span> ~/.dsh/.credentials.yaml';
+  return '<span class="bad">未配置</span> 需要 ' + esc((cur.key_names || []).join(" / "));
+}
+
+function card(kind) {
+  const meta = snap.kinds[kind];
+  const cur = meta.current || {};
+  const opts = meta.providers.map((p) =>
+    `<option value="${esc(p.provider)}"${p.provider === cur.provider ? " selected" : ""}>${esc(p.provider)}</option>`).join("");
+  const voice = kind === "tts" ? `
+    <div class="row">
+      <label for="f-${kind}-voice">音色（可选）</label>
+      <input id="f-${kind}-voice" data-k="voice" placeholder="留空用供应商默认音色" value="${esc(cur.voice || "")}" />
+      <span class="sub">换供应商时音色名不一样，填错会合成失败</span>
+    </div>` : "";
+
+  return `
+  <form class="card" data-kind="${kind}" onsubmit="return false">
+    <h2>${esc(meta.label)}<span class="tag">${esc(kind.toUpperCase())}</span></h2>
+    <div class="hint">${esc(meta.hint)}</div>
+
+    <div class="row">
+      <label for="f-${kind}-provider">供应商</label>
+      <select id="f-${kind}-provider" data-k="provider">${opts}</select>
+    </div>
+    <div class="row">
+      <label for="f-${kind}-model">模型（留空用默认）</label>
+      <input id="f-${kind}-model" data-k="model" list="dl-${kind}" placeholder="${cur.model ? "默认 " + esc(cur.model) : "留空用默认"}" value="" />
+      <datalist id="dl-${kind}">${meta.providers.map((p) => `<option value="${esc(p.model)}"></option>`).join("")}</datalist>
+    </div>
+    <div class="row">
+      <label for="f-${kind}-base">接口地址（留空用默认）</label>
+      <input id="f-${kind}-base" data-k="base_url" placeholder="${cur.base_url ? esc(cur.base_url) : (prov(kind, cur.provider).base_url ? "默认 " + esc(prov(kind, cur.provider).base_url) : "必填：这一家没有默认地址")}" value="" />
+    </div>
+    ${voice}
+    <div class="row">
+      <label for="f-${kind}-key">密钥（留空不改）</label>
+      <input id="f-${kind}-key" data-k="api_key" type="password" autocomplete="off" placeholder="只写不读，提交后不回显" value="" />
+      <span class="sub">会写进 ${esc(snap.config_file)}，不进仓库</span>
+    </div>
+
+    <div class="status">
+      <div><span class="k">当前生效</span><span class="v">${esc(cur.provider || "-")} · ${esc(cur.model || "-")}</span></div>
+      <div><span class="k">接口地址</span><span class="v">${esc(cur.base_url || prov(kind, cur.provider).base_url || "未设置（必填）")}</span></div>
+      <div><span class="k">密钥</span><span class="v">${keyText(cur)}</span></div>
+      ${cur.error ? `<div><span class="k">报错</span><span class="v">${esc(cur.error)}</span></div>` : ""}
+    </div>
+
+    <div class="actions">
+      <button class="primary" type="button" data-act="save">保存并生效</button>
+      <button class="ghost" type="button" data-act="clear">清除这一类的密钥</button>
+    </div>
+    <div class="msg" data-msg></div>
+  </form>`;
+}
+
+function render() {
+  $("#cards").innerHTML = ORDER.map(card).join("");
+  ORDER.forEach(bind);
+}
+
+function bind(kind) {
+  const root = $(`.card[data-kind="${kind}"]`);
+  const sel = $('[data-k="provider"]', root);
+  sel.addEventListener("change", () => {
+    const p = prov(kind, sel.value);
+    $('[data-k="model"]', root).placeholder = p.model ? "默认 " + p.model : "留空用默认";
+    $('[data-k="base_url"]', root).placeholder = p.base_url ? "默认 " + p.base_url : "必填：这一家没有默认地址";
+  });
+  $('[data-act="save"]', root).addEventListener("click", () => submit(kind, root, false));
+  $('[data-act="clear"]', root).addEventListener("click", () => submit(kind, root, true));
+}
+
+async function submit(kind, root, clearKey) {
+  const msg = $('[data-msg]', root);
+  const body = { [kind]: {} };
+  root.querySelectorAll("[data-k]").forEach((el) => {
+    const k = el.dataset.k;
+    const v = el.value.trim();
+    if (k === "api_key") return;               // 密钥单独处理
+    body[kind][k] = v;
+  });
+  if (clearKey) body[kind].api_key = "";
+  else {
+    const key = $('[data-k="api_key"]', root).value.trim();
+    if (key) body[kind].api_key = key;
+  }
+  msg.className = "msg";
+  msg.textContent = "保存中…";
+  try {
+    const r = await fetch("/api/models", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(body),
+    });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+    snap = j;
+    render();
+    const fresh = $(`.card[data-kind="${kind}"] [data-msg]`);
+    fresh.className = "msg ok";
+    fresh.textContent = clearKey ? "已清除这一类的密钥" : "已保存并生效";
+  } catch (e) {
+    msg.className = "msg bad";
+    msg.textContent = "保存失败：" + e.message;
+  }
+}
+
+async function load() {
+  const r = await fetch("/api/models", { cache: "no-store" });
+  snap = await r.json();
+  render();
+}
+
+$("#btnReset").addEventListener("click", async () => {
+  const box = $("#resetMsg");
+  box.textContent = "恢复中…";
+  try {
+    const r = await fetch("/api/models", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ reset: true }),
+    });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+    snap = j;
+    render();
+    box.textContent = "已恢复默认（本地配置文件已删除）";
+  } catch (e) {
+    box.textContent = "恢复失败：" + e.message;
+  }
+});
+
+// 主题：与回放台一致，?theme= 优先，其次记住上次的选择
+const qs = new URLSearchParams(location.search);
+const saved = (() => { try { return localStorage.getItem("replay-theme"); } catch (e) { return null; } })();
+const theme = qs.get("theme") || saved || "light";
+document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+const btnTheme = $("#btnTheme");
+const syncTheme = () => { btnTheme.textContent = document.documentElement.dataset.theme === "dark" ? "浅色" : "深色"; };
+btnTheme.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("replay-theme", next); } catch (e) {}
+  syncTheme();
+});
+syncTheme();
+
+load().catch((e) => { $("#cards").innerHTML = '<div class="note">加载失败：' + esc(e.message) + "</div>"; });
+</script>
+</body>
+</html>

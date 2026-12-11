@@ -27,6 +27,47 @@ from typing import Any, Callable, Iterable, Iterator
 
 CRED_PATHS = [os.path.expanduser("~/.dsh/.credentials.yaml")]
 
+# /models 界面存下来的选择：config/models.local.json（已进 .gitignore，密钥不进仓库）
+LOCAL_CONFIG_PATH = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "config", "models.local.json")
+
+_FIELD_ENV = {"provider": "PROVIDER", "model": "MODEL", "base_url": "BASE_URL",
+              "api_key": "API_KEY", "voice": "VOICE"}
+
+
+def apply_local_config(path: str = LOCAL_CONFIG_PATH) -> dict:
+    """把界面存的选择写进环境变量；界面存的值优先于环境变量。
+
+    只认 ASR / LLM / TTS 三类和五个字段。空值表示"用回默认"，会把对应变量删掉。
+    三个模块每次调用都实时读环境变量，所以这里一写完就立刻生效。
+    """
+    try:
+        with open(path, encoding="utf-8") as f:
+            cfg = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(cfg, dict):
+        return {}
+    for kind, vals in cfg.items():
+        k = str(kind).upper()
+        if k not in ("ASR", "LLM", "TTS") or not isinstance(vals, dict):
+            continue
+        for field, suffix in _FIELD_ENV.items():
+            if field not in vals:
+                continue
+            name = f"{k}_{suffix}"
+            v = vals.get(field)
+            v = v.strip() if isinstance(v, str) else ""
+            if v:
+                os.environ[name] = v
+            else:
+                os.environ.pop(name, None)
+    return cfg
+
+
+apply_local_config()
+
 
 # ------------------------------------------------------------------ 配置与密钥
 
