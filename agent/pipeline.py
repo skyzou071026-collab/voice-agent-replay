@@ -362,9 +362,9 @@ def evaluate_live(session: dict[str, Any]) -> dict[str, Any]:
     """真实链路的门禁。
 
     仿真链路量的是"我们写的模型"；真实链路能验的是这六件事：
-      1. 首声够快：用户说完到一个能听清的人声 ≤ 1.5s
-      2. 没有无反馈等待：六轮首声都不超过 1.5s
-      3. 实质答案不拖：确认说完后 ≤ 6s 进入实质内容
+      1. 首声够快：用户说完到一个能听清的人声 ≤ 1500ms
+      2. 没有无反馈等待：六轮首声都不超过 1500ms
+      3. 实质答案不拖：确认说完后 ≤ 6000ms 进入实质内容
       4. ASR 认得准：转写与脚本话术的相似度 ≥ 0.55（真实识别质量的底线）
       5. 答得不啰嗦：每轮 ≤ 35 词
       6. 不说过渡语：one moment / let me check 之类命中 0
@@ -400,11 +400,11 @@ def evaluate_live(session: dict[str, Any]) -> dict[str, Any]:
             filler_hits += sum(1 for t in filler_terms if t in low)
 
     checks = [
-        {"name": "首声 ≤ 3.5s（含 ASR）", "pass": m.get("first_audio_p50_ms", 99999) <= 3500,
+        {"name": "首声 ≤ 3500ms（含 ASR）", "pass": m.get("first_audio_p50_ms", 99999) <= 3500,
          "value": m.get("first_audio_p50_ms"), "unit": "ms", "na": False},
         {"name": "无反馈等待 = 0", "pass": m.get("dead_air_rounds", 99) == 0,
          "value": m.get("dead_air_rounds"), "unit": "count", "na": False},
-        {"name": "有效回答 ≤ 9s", "pass": m.get("effective_p50_ms", 99999) <= 9000,
+        {"name": "有效回答 ≤ 9000ms", "pass": m.get("effective_p50_ms", 99999) <= 9000,
          "value": m.get("effective_p50_ms"), "unit": "ms", "na": False},
         {"name": "ASR 保真度 ≥ 0.55", "pass": asr_avg >= 0.55,
          "value": asr_avg, "unit": "ratio", "na": False},
