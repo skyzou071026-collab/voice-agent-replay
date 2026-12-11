@@ -4,6 +4,19 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>语音客服</title>
+<script>
+/* 主题：?theme= > 本地手动选择 > 跟随系统（先定好再绘制，避免闪烁） */
+(function(){
+  var root = document.documentElement;
+  var q = new URLSearchParams(location.search).get("theme");
+  var manual = null;
+  try { localStorage.removeItem("replay-theme"); manual = localStorage.getItem("replay-theme-manual"); } catch (e) {}
+  var dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  root.dataset.theme = (q === "dark" || q === "light") ? q
+    : (manual === "dark" || manual === "light") ? manual
+    : (dark ? "dark" : "light");
+})();
+</script>
 <style>
   :root{
     color-scheme:light;
@@ -259,7 +272,6 @@
   .diff span{display:block;padding:1px 20px;border-left:2px solid transparent}
   .diff .add{color:var(--add-text);background:var(--add-bg);border-left-color:var(--teal)}
   .diff .del{color:var(--del-text);background:var(--del-bg);border-left-color:var(--red);text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:var(--del-strike)}
-  .diff .ctx{color:var(--faint)}
   .diff .hunk{color:var(--blue);background:var(--hunk-bg)}
   audio{display:block;width:calc(100% - 40px);height:36px;margin:16px 20px 8px;border-radius:0;border:1px solid var(--teal-line);background:var(--voice-bg);padding:4px}
   .note{padding:0 20px 18px;font-size:12px;line-height:1.6;color:var(--faint)}
@@ -365,7 +377,7 @@
     <button id="btnVoice" class="ghost" title="按真实节奏播放六轮对话（需要客服语音，即真实 Agent 链路）">语音回放</button>
     <button id="btnRetest" class="ghost" title="同一案例、同一输入再跑一次，核对结果是否一致">复测</button>
     <a id="btnApi" class="ghost" href="/models" title="配置语音识别 / 对话模型 / 语音合成的供应商、模型与密钥">API 接入</a>
-    <button id="btnTheme" class="ghost" title="切换深色 / 浅色">深色</button>
+    <button id="btnTheme" class="ghost" title="切换深色 / 浅色（选过之后固定，不再跟随系统）">深色</button>
   </div>
 </header>
 
@@ -430,19 +442,31 @@
 <div class="toast" id="toast"></div>
 
 <script>
-/* ---------------- 深色 / 浅色主题 ---------------- */
+/* ---------------- 深色 / 浅色主题 ----------------
+   优先级：?theme= > 本地手动选择（点过按钮就固定）> 跟随系统。
+   没手动选过时，系统深浅色一变就跟着切。 */
 (function(){
   const root = document.documentElement;
   const btn = document.getElementById('btnTheme');
   const apply = (t) => { root.dataset.theme = t; if(btn) btn.textContent = t === 'dark' ? '浅色' : '深色'; };
-  let saved = null;
-  try{ saved = localStorage.getItem('replay-theme'); }catch(e){}
   const q = new URLSearchParams(location.search).get('theme');
-  apply(q === 'dark' || q === 'light' ? q : (saved === 'dark' ? 'dark' : 'light'));
+  const forced = q === 'dark' || q === 'light';
+  const pick = (v) => (v === 'dark' || v === 'light') ? v : null;
+  let manual = null;
+  try{ manual = pick(localStorage.getItem('replay-theme-manual')); }catch(e){}
+  const mql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  const system = () => (mql && mql.matches) ? 'dark' : 'light';
+  apply(forced ? q : (manual || system()));
+  if(!forced && !manual && mql){
+    const onChange = () => apply(system());
+    if(mql.addEventListener) mql.addEventListener('change', onChange);
+    else if(mql.addListener) mql.addListener(onChange);
+  }
   if(btn) btn.onclick = () => {
     const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    manual = t;
     apply(t);
-    try{ localStorage.setItem('replay-theme', t); }catch(e){}
+    try{ localStorage.setItem('replay-theme-manual', t); }catch(e){}
   };
 })();
 

@@ -4,14 +4,26 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>模型切换 · 语音客服</title>
+<script>
+/* 主题：?theme= > 本地手动选择 > 跟随系统（先定好再绘制，避免闪烁） */
+(function(){
+  var root = document.documentElement;
+  var q = new URLSearchParams(location.search).get("theme");
+  var manual = null;
+  try { localStorage.removeItem("replay-theme"); manual = localStorage.getItem("replay-theme-manual"); } catch (e) {}
+  var dark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  root.dataset.theme = (q === "dark" || q === "light") ? q
+    : (manual === "dark" || manual === "light") ? manual
+    : (dark ? "dark" : "light");
+})();
+</script>
 <style>
   :root{
     color-scheme:light;
-    --bg:#e9f1fd; --surface:#f6f9ff; --surface2:#eef4fe; --line:#cfddf5; --line2:#b5c9ee; --line3:#94b0e3; --hover:#e2ebfc;
+    --bg:#e9f1fd; --surface:#f6f9ff; --surface2:#eef4fe; --line:#cfddf5; --line2:#b5c9ee;
     --text:#0f172a; --text2:#1e293b; --muted:#475569; --faint:#556173;
-    --teal:#2563eb; --teal-text:#1e40af; --red:#c8362b; --red-text:#a82318; --amber:#8a5a00;
+    --teal:#2563eb; --teal-text:#1e40af;
     --teal-tint:rgba(37,99,235,.12); --teal-line:rgba(37,99,235,.35);
-    --red-tint:rgba(200,54,43,.10); --red-line:rgba(200,54,43,.35);
     --primary-bg:#2563eb; --primary-fg:#ffffff; --primary-bg-hover:#1d4ed8;
     --ghost-hover:#e2ebfc;
     --warn-bg:#edf3fe; --warn-line:#9dbbe8; --warn-text:#1e40af;
@@ -22,11 +34,10 @@
   }
   [data-theme="dark"]{
     color-scheme:dark;
-    --bg:#0a0d0a; --surface:#101410; --surface2:#141a14; --line:#222b22; --line2:#2d382d; --line3:#3d4a3d; --hover:#182018;
+    --bg:#0a0d0a; --surface:#101410; --surface2:#141a14; --line:#222b22; --line2:#2d382d;
     --text:#dce6d9; --text2:#b9c6b6; --muted:#8fa08c; --faint:#7b8c78;
-    --teal:#3ddc84; --teal-text:#6ee7a0; --red:#ff6b5e; --red-text:#ff9d94; --amber:#e8b339;
+    --teal:#3ddc84; --teal-text:#6ee7a0;
     --teal-tint:rgba(61,220,132,.12); --teal-line:rgba(61,220,132,.35);
-    --red-tint:rgba(255,107,94,.12); --red-line:rgba(255,107,94,.35);
     --primary-bg:#3ddc84; --primary-fg:#071008; --primary-bg-hover:#6ee7a0;
     --ghost-hover:#182018;
     --warn-bg:rgba(232,179,57,.10); --warn-line:rgba(232,179,57,.35); --warn-text:#f0c869;
@@ -111,7 +122,7 @@
     <h1>模型切换</h1>
     <a class="link" href="/">← 回放台</a>
     <span class="sp"></span>
-    <button class="ghost" id="btnTheme" type="button">深色</button>
+    <button class="ghost" id="btnTheme" type="button" title="切换深色 / 浅色（选过之后固定，不再跟随系统）">深色</button>
   </header>
 
   <div class="note">
@@ -272,19 +283,28 @@ $("#btnReset").addEventListener("click", async () => {
   }
 });
 
-// 主题：与回放台一致，?theme= 优先，其次记住上次的选择
+// 主题：与回放台一致，?theme= > 本地手动选择（点过按钮就固定）> 跟随系统
 const qs = new URLSearchParams(location.search);
-const saved = (() => { try { return localStorage.getItem("replay-theme"); } catch (e) { return null; } })();
-const theme = qs.get("theme") || saved || "light";
-document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
+const pickTheme = (v) => (v === "dark" || v === "light") ? v : null;
+const forcedTheme = pickTheme(qs.get("theme"));
+let manualTheme = (() => { try { return pickTheme(localStorage.getItem("replay-theme-manual")); } catch (e) { return null; } })();
+const mql = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+const systemTheme = () => (mql && mql.matches) ? "dark" : "light";
+const resolveTheme = () => forcedTheme || manualTheme || systemTheme();
+document.documentElement.dataset.theme = resolveTheme();
 const btnTheme = $("#btnTheme");
 const syncTheme = () => { btnTheme.textContent = document.documentElement.dataset.theme === "dark" ? "浅色" : "深色"; };
 btnTheme.addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = next;
-  try { localStorage.setItem("replay-theme", next); } catch (e) {}
+  manualTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = manualTheme;
+  try { localStorage.setItem("replay-theme-manual", manualTheme); } catch (e) {}
   syncTheme();
 });
+if (!forcedTheme && !manualTheme && mql) {
+  const onChange = () => { document.documentElement.dataset.theme = systemTheme(); syncTheme(); };
+  if (mql.addEventListener) mql.addEventListener("change", onChange);
+  else if (mql.addListener) mql.addListener(onChange);
+}
 syncTheme();
 
 load().catch((e) => { $("#cards").innerHTML = '<div class="note">加载失败：' + esc(e.message) + "</div>"; });

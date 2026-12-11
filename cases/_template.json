@@ -2,7 +2,7 @@
   "_怎么用": [
     "1. 复制这个文件成 my_case.json，改 id / title / caller / rounds。",
     "2. rounds 必须是 6 轮，字段含义见下。",
-    "3. 跑：python eval/run_eval.py --case-file cases/my_case.json",
+    "3. 回放读的是真实链路实测数据，先跑：python tools/build_live.py --cases my_case（需要密钥与每轮用户语音）",
     "4. 或起服务后在页面加 ?case=my_case 复测（把新文件放回 cases/ 目录即可自动出现在下拉框）。"
   ],
   "id": "my_case",

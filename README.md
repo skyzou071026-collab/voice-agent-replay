@@ -26,18 +26,14 @@ python app/server.py --port 8848
 # 浏览器打开 http://127.0.0.1:8848
 ```
 
+Windows 直接双击 `start.bat` 即可（可带端口，如 `start.bat 8849`）。部署细节见 [`docs/部署说明.md`](docs/部署说明.md)，页面用法见 [`docs/使用手册.md`](docs/使用手册.md)。
+
 页面上：
 
 - 「▶ 回放」按真实节奏走一遍六轮；
 - 右上角切 **v1 基线 / v2 调优后 / 并排对比**；
 - 「⟳ 复测」用同一输入再跑一次，核对结果是否一致；
 - 「＋ 导入案例」或直接把 `.json` 拖进页面，换一组数据照跑。
-
-命令行跑完整评测（基线 → 失败归因 → 自动改写提示词 → 复测 → 报告）：
-
-```bash
-python eval/run_eval.py --all      # 结果写到 results/
-```
 
 ## 三个 AI 模块，随时换供应商
 
@@ -77,7 +73,7 @@ python app/server.py --port 8848
 ```
 app/         回放台：纯标准库 HTTP 服务 + 单页前端
 agent/       回放引擎、三个 AI 模块（ai_asr / ai_llm / ai_tts）、意图与槽位、提示词（system_v1 / system_v2）
-eval/        评测：跑六轮、失败归因、自动改写提示词、复测对比
+eval/        提示词 diff（optimizer），页面「提示词 diff」用
 cases/       6 个案例（5 英文 + 1 中文）+ 填空模板
 data/live/   真实链路实测数据（转写、回复、逐句耗时）
 audio/       原始来电录音 + 合成语音
