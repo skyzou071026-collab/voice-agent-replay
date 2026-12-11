@@ -24,7 +24,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Callable
 
-from agent import llm, minimax, opener, pipeline, policy, textfix
+from agent import ai_asr, ai_llm, ai_tts, opener, pipeline, policy, textfix
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUDIO_LIVE = os.path.join(ROOT, "audio", "tts_live")
@@ -69,7 +69,7 @@ def run_once(case: dict | str, ver: str = "v2",
         wav = _user_audio(case, rnd)
 
         t0 = time.perf_counter()
-        asr = minimax.asr(wav)
+        asr = ai_asr.asr(wav)
         asr_ms = asr["ms"]
         history.append({"role": "user", "content": asr["text"]})
 
@@ -79,30 +79,30 @@ def run_once(case: dict | str, ver: str = "v2",
         if progress:
             progress(idx, f"R{n} 开场白 + 模型并行生成")
         with ThreadPoolExecutor(max_workers=2) as ex:
-            f_echo = ex.submit(minimax.tts, echo_text, voice, speed)
-            f_llm = ex.submit(llm.chat, system, history, 700, 0.3)
+            f_echo = ex.submit(ai_tts.tts, echo_text, voice, speed)
+            f_llm = ex.submit(ai_llm.chat, system, history, 700, 0.3)
             echo_res = f_echo.result()
             reply = f_llm.result()
         history.append({"role": "assistant", "content": reply["text"]})
 
         echo_file = _save(f"{case_id}/live_{stamp}_echo_r{n}.mp3", echo_res["mp3"])
-        echo_dur = minimax.mp3_ms(echo_res["mp3"])
+        echo_dur = ai_tts.mp3_ms(echo_res["mp3"])
 
         # ---- 答案：首句单独合成，其余整段 ----
         if progress:
             progress(idx, f"R{n} 合成回答")
         cleaned = textfix.sanitize(reply["text"])
         reply["text"] = cleaned
-        sents = minimax.split_sentences(cleaned)
+        sents = ai_llm.split_sentences(cleaned)
         groups = [x for x in sents if x.strip()]
         clips = []
         first_answer_ms = None
         for i, g in enumerate(groups):
-            t = minimax.tts(g, voice, speed)
+            t = ai_tts.tts(g, voice, speed)
             f = _save(f"{case_id}/live_{stamp}_{ver}_r{n}_{i}.mp3", t["mp3"])
             if first_answer_ms is None:
                 first_answer_ms = t["first_ms"]
-            clips.append({"text": g, "file": f, "dur_ms": minimax.mp3_ms(t["mp3"]),
+            clips.append({"text": g, "file": f, "dur_ms": ai_tts.mp3_ms(t["mp3"]),
                           "tts_first_ms": t["first_ms"]})
 
         # ---- 排布时间轴（严格串行，不叠音）----
@@ -127,10 +127,10 @@ def run_once(case: dict | str, ver: str = "v2",
             "n": n,
             "user": asr["text"],
             "user_script": rnd["user"],
-            "user_dur_ms": int((asr.get("dur_s") or 0) * 1000),
+            "user_dur_ms": int(asr.get("dur_ms") or 0),
             "user_dur_source": "audio",
             "user_audio": {"src": "/" + os.path.relpath(wav, ROOT).replace("\\", "/"),
-                           "dur_ms": int((asr.get("dur_s") or 0) * 1000), "source": "recording"},
+                           "dur_ms": int(asr.get("dur_ms") or 0), "source": "recording"},
             "intent": "—", "intent_confidence": "live", "intent_detail": {},
             "expect_intent": "—", "intent_declared": False, "intent_ok": True,
             "chunks": chunks,
@@ -176,8 +176,7 @@ def run_once(case: dict | str, ver: str = "v2",
         "prompt_version": ver, "rules": policy.parse_rules(system),
         "streaming": True, "profile": {},
         "rounds": rounds, "metrics": metrics,
-        "live": {"model": llm.provider(), "asr_model": minimax.ASR_MODEL,
-                 "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"), "realtime": True},
+        "live": {"generated_at": time.strftime("%Y-%m-%d %H:%M:%S"), "realtime": True},
         "source": "live",
     }
     return session

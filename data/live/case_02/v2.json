@@ -24,7 +24,7 @@
       "asr": {
         "text": "Hi, this is Maria Rodriguez. I'm having trouble with my L A P two one one zero laptop, order number nine eight seven six five four. The Wi Fi keeps disconnecting and I can't get a stable internet connection. I've tried restarting it multiple times and I've checked my router, but everything else is working fine. This is incredibly frustrating. I need this for work. Can you please help me troubleshoot this?",
         "ms": 1700,
-        "dur_s": 24.45
+        "dur_ms": 24450
       },
       "reply": "I'm sorry about that. We can fix this Wi-Fi issue. First, let's try a full network reset on your laptop. Can you tell me if the disconnects happen on battery power too?",
       "llm": {
@@ -91,7 +91,7 @@
       "asr": {
         "text": "I bought it about two months ago. I have restarted it many times and checked my router, but everything else on the network works fine.",
         "ms": 796,
-        "dur_s": 7.524
+        "dur_ms": 7524
       },
       "reply": "Understood. Since other devices work fine, the issue is likely the laptop's Wi-Fi adapter. We'll have you run a network reset first. Is the laptop still under warranty from that purchase?",
       "llm": {
@@ -158,7 +158,7 @@
       "asr": {
         "text": "It happens in the living room, but when I sit next to the router, it seems to stay connected longer.",
         "ms": 640,
-        "dur_s": 5.4
+        "dur_ms": 5400
       },
       "reply": "Thanks, that helps. That points to a weak Wi-Fi signal or antenna issue. We'll arrange a diagnostic and repair under warranty. Can you confirm the laptop is still within the two-month warranty period?",
       "llm": {
@@ -225,7 +225,7 @@
       "asr": {
         "text": "It is a dual band router from my building, so what do you want me to do now?",
         "ms": 726,
-        "dur_s": 4.752
+        "dur_ms": 4752
       },
       "reply": "Understood. We'll book a warranty repair for the Wi-Fi adapter. Please keep the laptop and charger ready for pickup. What's the best pickup address for you?",
       "llm": {
@@ -292,7 +292,7 @@
       "asr": {
         "text": "And if the driver update does not fix it, what happens then?",
         "ms": 575,
-        "dur_s": 3.744
+        "dur_ms": 3744
       },
       "reply": "Good question. If the driver update doesn't fix it, the repair covers the Wi-Fi adapter under warranty. There's no cost to you. What's the best pickup address for the service?",
       "llm": {
@@ -359,7 +359,7 @@
       "asr": {
         "text": "Okay, that is clear. I will try the driver first.",
         "ms": 563,
-        "dur_s": 3.744
+        "dur_ms": 3744
       },
       "reply": "Sounds good. We'll note the driver update as step one. If it fails, the warranty repair is ready. What's the best pickup address in case you need it?",
       "llm": {

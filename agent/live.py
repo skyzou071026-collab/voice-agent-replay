@@ -2,7 +2,7 @@
 
 这样页面、报告、复测全都能直接吃同一份结构，只是 `source` 字段不同：
     source = "sim"   仿真链路（确定性，可离线）
-    source = "live"  真实链路（MiniMax ASR + M4 + TTS，耗时是实测）
+    source = "live"  真实链路（ASR + 大模型 + TTS，耗时是实测）
 
 真实链路的时间轴口径
 --------------------
@@ -139,7 +139,7 @@ def load_live_session(case: dict[str, Any], ver: str) -> dict[str, Any] | None:
         first_actual = chunks[0]["start_ms"] if chunks else 0
         eff_actual = next((c["start_ms"] for c in chunks if c["kind"] in ("answer", "question")), first_actual)
 
-        dur_ms = int((item["asr"].get("dur_s") or 0) * 1000)
+        dur_ms = int(item["asr"].get("dur_ms") or 0)
         rounds_out.append({
             "n": item["n"],
             "user": item["asr"]["text"],
@@ -213,7 +213,6 @@ def load_live_session(case: dict[str, Any], ver: str) -> dict[str, Any] | None:
         "rounds": rounds_out,
         "metrics": metrics,
         "live": {
-            "model": raw.get("model"), "asr_model": raw.get("asr_model"),
             "filler": raw.get("filler"), "generated_at": raw.get("generated_at"),
         },
         "source": "live",

@@ -24,7 +24,7 @@
       "asr": {
         "text": "I am calling to complain about the washer dryer combo I purchased. This is Angela Ramirez, and my order number is seven six five four three two. It's making an incredibly loud noise and it's shaking violently during the spin cycle. I'm worried it's going to break down completely. I want a technician to come out and fix this as soon as possible. This is unacceptable for a brand new appliance.",
         "ms": 1687,
-        "dur_s": 24
+        "dur_ms": 24000
       },
       "reply": "I'm sorry to hear that. We'll get a technician out to you. First, can you confirm the model number of the unit?",
       "llm": {
@@ -84,7 +84,7 @@
       "asr": {
         "text": "It shakes violently during the spin cycle, and I am worried it is going to break down completely.",
         "ms": 691,
-        "dur_s": 5.184
+        "dur_ms": 5184
       },
       "reply": "Understood. We'll arrange a technician visit for the violent shaking. Can you confirm the model number of the unit?",
       "llm": {
@@ -144,7 +144,7 @@
       "asr": {
         "text": "The shipping bolts were removed at installation and the floor is tiled and level. So what now?",
         "ms": 604,
-        "dur_s": 5.58
+        "dur_ms": 5580
       },
       "reply": "We'll book a technician to inspect and repair it. What's the model number of your unit?",
       "llm": {
@@ -197,7 +197,7 @@
       "asr": {
         "text": "I want a technician to come out and fix it. When can someone come?",
         "ms": 627,
-        "dur_s": 3.6
+        "dur_ms": 3600
       },
       "reply": "We can schedule a technician visit within two business days. What's the model number of your unit?",
       "llm": {
@@ -250,7 +250,7 @@
       "asr": {
         "text": "And what if he does not have the part, and is the visit chargeable?",
         "ms": 558,
-        "dur_s": 3.888
+        "dur_ms": 3888
       },
       "reply": "The visit is free under warranty. If a part is needed, we'll order it at no cost. What's the model number of your unit?",
       "llm": {
@@ -310,7 +310,7 @@
       "asr": {
         "text": "All right, book it. Thank you.",
         "ms": 505,
-        "dur_s": 2.304
+        "dur_ms": 2304
       },
       "reply": "Thank you. To book it, we still need the model number. Can you read it off the unit?",
       "llm": {

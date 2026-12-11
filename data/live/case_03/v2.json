@@ -24,7 +24,7 @@
       "asr": {
         "text": "Hello, I'm Sarah Miller. I'm calling to inquire about the A C seven eight nine two air conditioner unit. I saw it on your website and I had a few questions. First, what's the BTU rating? And second, does it come with a remote control or is that sold separately?",
         "ms": 2409,
-        "dur_s": 14.75
+        "dur_ms": 14750
       },
       "reply": "Thanks for calling us. The AC7892 is rated at 12,000 BTU. It includes a remote control in the box, so no separate purchase is needed. Is there anything else you'd like to know about it?",
       "llm": {
@@ -91,7 +91,7 @@
       "asr": {
         "text": "It is for a bedroom of about eighteen square meters. First question, what is the BTU rating?",
         "ms": 1064,
-        "dur_s": 5.76
+        "dur_ms": 5760
       },
       "reply": "12,000 BTU suits a room that size well. Is there anything else you'd like to check?",
       "llm": {
@@ -144,7 +144,7 @@
       "asr": {
         "text": "Second question, does it come with a remote control or is that sold separately?",
         "ms": 945,
-        "dur_s": 4.752
+        "dur_ms": 4752
       },
       "reply": "The remote control is included with the unit. It is not sold separately. Anything else you'd like to know?",
       "llm": {
@@ -204,7 +204,7 @@
       "asr": {
         "text": "Good. What about installation and how long does delivery take?",
         "ms": 567,
-        "dur_s": 3.708
+        "dur_ms": 3708
       },
       "reply": "Installation is included at no extra cost. Delivery takes three to five business days. Would you like to place an order?",
       "llm": {
@@ -264,7 +264,7 @@
       "asr": {
         "text": "And what is the warranty?",
         "ms": 561,
-        "dur_s": 1.152
+        "dur_ms": 1152
       },
       "reply": "The warranty covers two years for parts and labor. Would you like to place an order?",
       "llm": {
@@ -317,7 +317,7 @@
       "asr": {
         "text": "That answers everything. Thank you.",
         "ms": 516,
-        "dur_s": 2.16
+        "dur_ms": 2160
       },
       "reply": "To recap: the AC7892 at 12,000 BTU, remote included, free installation, three to five business days delivery, two-year warranty. No order or ticket was created today. Anything else?",
       "llm": {

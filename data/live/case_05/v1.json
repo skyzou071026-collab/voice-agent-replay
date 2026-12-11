@@ -24,7 +24,7 @@
       "asr": {
         "text": "I am calling to complain about the washer dryer combo I purchased. This is Angela Ramirez, and my order number is seven six five four three two. It's making an incredibly loud noise and it's shaking violently during the spin cycle. I'm worried it's going to break down completely. I want a technician to come out and fix this as soon as possible. This is unacceptable for a brand new appliance.",
         "ms": 2774,
-        "dur_s": 24
+        "dur_ms": 24000
       },
       "reply": "Thank you for calling, Ramirez. I'm sorry to hear about the problems with your washer dryer combo — I completely understand your frustration, especially with a brand new appliance. Let me first confirm I have your details correct: your name is Angela Ramirez, and your order number is 7-6-5-4-3-2. Is that right? Based on what you've described — the loud noise and violent shaking during the spin cycle — this could be something like an unbalanced load, shipping bolts that weren't removed, or a fault with the drum or suspension. Regardless of the cause, I'll get a technician visit set up for you. Here's what I'll do:\n1. I'll pull up your order and verify your warranty and service coverage.\n2. I'll book the earliest available technician appointment at your address and confirm the date and time window with you.\n3. I'll note the symptoms on the service request so the technician comes prepared.\n4. I'll give you a case reference number so you can track the repair. Before I proceed, could you confirm a couple of things for me?\n- The best contact phone number and the service address where the appliance is located.\n- Your preferred days and times for the appointment — for example, mornings or afternoons on weekdays.\n- Whether the machine is currently empty, and whether you've noticed any error codes on the display. Once I have those, I'll get the appointment booked right away.",
       "llm": {
@@ -196,7 +196,7 @@
       "asr": {
         "text": "It shakes violently during the spin cycle, and I am worried it is going to break down completely.",
         "ms": 564,
-        "dur_s": 5.184
+        "dur_ms": 5184
       },
       "reply": "I understand, Ramirez — a machine shaking that violently during the spin cycle is definitely a concern, and it's reasonable to worry it could fail completely. Let's get this resolved quickly. To move forward with booking the technician, I just need a few details from you: 1. The best contact phone number and the service address where the appliance is located.\n2. Your preferred days and times for the appointment — for example, weekday mornings or afternoons.\n3. Whether the machine is currently empty, and whether you've seen any error codes on the display. In the meantime, as a safety precaution, I'd recommend not running the spin cycle until the technician has looked at it — and if you do need to use it, keep the load small and balanced to reduce the shaking. Once you give me those details, I'll book the earliest available appointment and give you a case reference number to track the repair.",
       "llm": {
@@ -305,7 +305,7 @@
       "asr": {
         "text": "The shipping bolts were removed at installation and the floor is tiled and level. So what now?",
         "ms": 658,
-        "dur_s": 5.58
+        "dur_ms": 5580
       },
       "reply": "Thank you for that information, Ramirez — that's helpful. Since the shipping bolts were properly removed and the floor is tiled and level, we can rule out the two most common causes of violent shaking. That points to a likely fault inside the machine — something like the drum suspension, shock absorbers, or an internal imbalance — which is exactly the kind of thing a technician needs to inspect and repair. So here's what happens now: 1. I'll book a technician visit for you. I just need your best contact phone number, the service address, and your preferred days and times — for example, weekday mornings or afternoons.\n2. I'll note on the service request that the shipping bolts were removed at installation and the floor is level, along with the loud noise and violent shaking during the spin cycle, so the technician arrives prepared.\n3. I'll give you a case reference number so you can track the repair. In the meantime, please don't run the spin cycle — with shaking this severe, it's safer to hold off until the technician has inspected it. Just give me those contact and scheduling details, and I'll get the appointment booked right away.",
       "llm": {
@@ -428,7 +428,7 @@
       "asr": {
         "text": "I want a technician to come out and fix it. When can someone come?",
         "ms": 524,
-        "dur_s": 3.6
+        "dur_ms": 3600
       },
       "reply": "I'd be glad to get that booked for you, Ramirez. To schedule the technician, I need three things: 1. Your best contact phone number.\n2. The service address where the appliance is located.\n3. Your preferred days and times — for example, weekday mornings or afternoons, or a weekend slot if that works better for you. Once I have those, I'll book the earliest available appointment and confirm the date and time window with you, along with a case reference number to track the repair. And as a reminder, please don't run the spin cycle until the technician has inspected it — with shaking this severe, it's safer to hold off.",
       "llm": {
@@ -530,7 +530,7 @@
       "asr": {
         "text": "And what if he does not have the part, and is the visit chargeable?",
         "ms": 560,
-        "dur_s": 3.888
+        "dur_ms": 3888
       },
       "reply": "Those are both good questions, Ramirez, and I'm glad you asked. **If the technician doesn't have the part:** The technician will diagnose the fault on the first visit. If a part is needed and isn't on the van, they'll order it and schedule a follow-up visit to complete the repair. You won't be charged for a separate diagnostic visit in that case — the repair is completed under the same service request. I'll make sure the symptoms are noted on the request so the technician comes as prepared as possible. **Whether the visit is chargeable:** Since this is a brand new appliance and the symptoms point to an internal fault rather than something like shipping bolts or an unlevel floor, the visit should be covered under your warranty — so there would typically be no charge to you. I'll verify your warranty and service coverage when I pull up your order, and I'll confirm the coverage with you before the appointment is finalized so there are no surprises. To get this moving, I just need your best contact phone number, the service address, and your preferred days and times. Once I have those, I'll book the earliest available appointment and give you a case reference number.",
       "llm": {
@@ -632,7 +632,7 @@
       "asr": {
         "text": "All right, book it. Thank you.",
         "ms": 567,
-        "dur_s": 2.304
+        "dur_ms": 2304
       },
       "reply": "I'm happy to book it, Ramirez — but I still need a few details before I can finalize the appointment: 1. Your best contact phone number.\n2. The service address where the appliance is located.\n3. Your preferred days and times — for example, weekday mornings or afternoons, or a weekend slot. Once you give me those, I'll book the earliest available appointment, confirm the date and time window, verify your warranty coverage, and give you a case reference number to track the repair. And just to reiterate — please don't run the spin cycle until the technician has inspected the machine.",
       "llm": {

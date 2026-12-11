@@ -12,8 +12,8 @@
 
 | | 仿真链路（默认，离线） | 真实 Agent 链路 |
 | --- | --- | --- |
-| 用户说什么 | 案例里写好的话术 | MiniMax `asr-1.0` 真实转写 |
-| 客服回什么 | 规则 + 提示词拼出来的 | DeepSeek 真实生成（带六轮历史） |
+| 用户说什么 | 案例里写好的话术 | 语音识别真实转写 |
+| 客服回什么 | 规则 + 提示词拼出来的 | 大模型真实生成（带六轮历史） |
 | 声音 | 构建期已合成 | 构建期已合成（同一批） |
 | 耗时 | 管线模型，确定性 | 每次调用实测 |
 
@@ -39,6 +39,33 @@ python app/server.py --port 8848
 python eval/run_eval.py --all      # 结果写到 results/
 ```
 
+## 三个 AI 模块，随时换供应商
+
+识别、对话、合成各是一个独立模块，每类内置多家供应商。换一家只改环境变量，密钥不进仓库：
+
+| 模块 | 文件 | 供应商（`<X>_PROVIDER`） | 默认 |
+| --- | --- | --- | --- |
+| 语音识别 ASR | `agent/ai_asr.py` | `minimax` / `openai` / `azure` | `minimax` |
+| 对话模型 LLM | `agent/ai_llm.py` | `deepseek` / `minimax` / `openai` | `deepseek` |
+| 语音合成 TTS | `agent/ai_tts.py` | `minimax` / `openai` / `sapi` | `minimax` |
+
+通用覆盖项（X = ASR / LLM / TTS）：
+
+- `<X>_MODEL`：换模型
+- `<X>_BASE_URL`：换地址（`openai` 这类兼容协议改它就能接别的服务商）
+- `<X>_API_KEY`：通用密钥；不设时按供应商回落 `MINIMAX_API_KEY` / `DEEPSEEK_API_KEY` / `OPENAI_API_KEY` / `AZURE_API_KEY`
+- TTS 另有 `TTS_VOICE` 换音色；`TTS_BACKEND=sapi` 是旧开关，等价于 `TTS_PROVIDER=sapi`
+
+```bash
+# 例：识别走 OpenAI 兼容服务，对话换 MiniMax，合成走本机 SAPI
+ASR_PROVIDER=openai ASR_BASE_URL=https://api.openai.com/v1 ASR_API_KEY=... \
+LLM_PROVIDER=minimax \
+TTS_PROVIDER=sapi \
+python app/server.py --port 8848
+```
+
+页面上不出现任何模型名或供应商名；所有耗时一律以毫秒计。
+
 ## 客服是怎么回话的
 
 第一句不是「稍等」，而是把用户刚说的事**复述一遍请他确认**。这句由识别文本套模板生成，不经过模型，所以能先出声；模型想完，答案接在后面，两条声音不重叠。
@@ -49,7 +76,7 @@ python eval/run_eval.py --all      # 结果写到 results/
 
 ```
 app/         回放台：纯标准库 HTTP 服务 + 单页前端
-agent/       回放引擎、意图与槽位、提示词（system_v1 / system_v2）
+agent/       回放引擎、三个 AI 模块（ai_asr / ai_llm / ai_tts）、意图与槽位、提示词（system_v1 / system_v2）
 eval/        评测：跑六轮、失败归因、自动改写提示词、复测对比
 cases/       6 个案例（5 英文 + 1 中文）+ 填空模板
 data/live/   真实链路实测数据（转写、回复、逐句耗时）

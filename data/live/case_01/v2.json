@@ -24,7 +24,7 @@
       "asr": {
         "text": "I am extremely dissatisfied with my recent order. I am John Davis and I am calling about order number one two three four five six. The FR forty four oh one refrigerator arrived yesterday and it's damaged. There is a huge dent on the side and it's not cooling properly. I want to know what you are going to do about this. I demand the replacement and I want it delivered as soon as possible. I've been without a working refrigerator for two days now.",
         "ms": 1532,
-        "dur_s": 25.45
+        "dur_ms": 25450
       },
       "reply": "I'm sorry about that. We'll replace the damaged FR-4401 refrigerator. We can arrange delivery within two business days at no cost. Would that timing work for you?",
       "llm": {
@@ -91,7 +91,7 @@
       "asr": {
         "text": "The order number is one two three four five six. It is the FR four four zero one, and there is a huge dent on the side. It is not cooling properly either.",
         "ms": 737,
-        "dur_s": 10.44
+        "dur_ms": 10440
       },
       "reply": "Understood. We'll ship a replacement FR-4401 within two business days, free of charge. We'll also collect the damaged unit at the same time. Does that work for you?",
       "llm": {
@@ -158,7 +158,7 @@
       "asr": {
         "text": "I found it right after the delivery team left. I have been without a working fridge for two days now, and the food is spoiling.",
         "ms": 767,
-        "dur_s": 6.804
+        "dur_ms": 6804
       },
       "reply": "We're sorry about the spoiled food. We'll cover up to one hundred dollars for food loss with a receipt. The replacement arrives within two business days, free of charge. Can you email us the receipt?",
       "llm": {
@@ -225,7 +225,7 @@
       "asr": {
         "text": "I demand a replacement and I want it delivered as soon as possible.",
         "ms": 933,
-        "dur_s": 3.672
+        "dur_ms": 3672
       },
       "reply": "We've scheduled the replacement FR-4401 for delivery within two business days, free of charge. We'll collect the damaged unit then. Is there anything else?",
       "llm": {
@@ -285,7 +285,7 @@
       "asr": {
         "text": "How fast can you actually get it here, and who pays for the return?",
         "ms": 587,
-        "dur_s": 4.284
+        "dur_ms": 4284
       },
       "reply": "We can deliver within two business days, and the return is free. We'll collect the damaged unit when we drop off the new one.",
       "llm": {
@@ -338,7 +338,7 @@
       "asr": {
         "text": "All right, that works for me. Nothing else.",
         "ms": 568,
-        "dur_s": 2.016
+        "dur_ms": 2016
       },
       "reply": "Thanks for confirming. To recap: order 123456, FR-4401 refrigerator, replacement with free delivery and free return pickup within two business days, plus up to $100 food loss with receipt. Your ticket number is 78901. Anything else?",
       "llm": {

@@ -475,7 +475,7 @@ function setSourceTag(){
   const tag = $('#srcTag');
   if(!tag) return;
   const isLive = true;
-  tag.textContent = isLive ? '真实 Agent 链路 · MiniMax 实测' : '仿真链路 · 确定性';
+  tag.textContent = isLive ? '真实 Agent 链路 · 实测' : '仿真链路 · 确定性';
   tag.className = 'srctag' + (isLive ? ' live' : '');
 }
 
@@ -514,7 +514,7 @@ async function loadMeta(){
     $('#audio').removeAttribute('src');
     $('#audio').style.display = 'none';
   }
-  const realDur = c.audio_duration_ms ? `原始录音 ${(c.audio_duration_ms/1000).toFixed(1)} 秒（第 1 轮时长直接取自它）` : '';
+  const realDur = c.audio_duration_ms ? `原始录音 ${c.audio_duration_ms}ms（第 1 轮时长直接取自它）` : '';
   $('#audioNote').textContent = [c.audio_note, realDur].filter(Boolean).join('　') || (audioFile ? '' : '这份案例没有附原始录音（不影响延迟测量与复测）');
   if(c.warnings && c.warnings.length){
     showBanner('案例已按默认规则补全：' + c.warnings.map(esc).join('；'));
@@ -534,21 +534,19 @@ async function loadCompare(){
   renderChecks(d.v2.eval.checks, d.v1.eval.checks);
   renderFails(d.diagnosis);
   renderRules(d.rules);
-  if(state.ver === 'compare'){ renderCompare(d); renderKpis(d.v2.session.metrics, d.v1.session.metrics, d.v2.session); }
+  if(state.ver === 'compare'){ renderCompare(d); renderKpis(d.v2.session.metrics, d.v1.session.metrics); }
 }
 
-function renderKpis(m, m1, session){
+function renderKpis(m, m1){
   if(m.source === 'live'){
-    const model = (session && session.live && session.live.model) ? session.live.model : '模型';
-    const asrModel = (session && session.live && session.live.asr_model) ? session.live.asr_model : 'ASR';
     const ms = (v) => (typeof v === 'number' ? v + 'ms' : '—');
-    // 达标线与门禁同口径：首声 P50 ≤ 3.5s（含 ASR）；后两项见 KPI_LIMIT
+    // 达标线与门禁同口径：首声 P50 ≤ 3500ms（含 ASR）；后两项见 KPI_LIMIT
     const judge = (v, limit) => (typeof v === 'number' && limit !== null ? v <= limit : null);
     $('#kpis').innerHTML = [
       {label:'起始应答 P50', value:ms(m.first_audio_p50_ms), hint:'实测：用户说完 → 客服开口（含 ASR）', ok:judge(m.first_audio_p50_ms, 3500)},
       {label:'无反馈等待', value:`${m.dead_air_rounds}/${m.rounds}`, hint:'静默超过 800ms 的轮数', ok:m.dead_air_rounds===0},
-      {label:'模型首字 P50', value:ms(m.llm_ttft_p50_ms), hint:model+' 实测首字延迟', ok:judge(m.llm_ttft_p50_ms, KPI_LIMIT.llm)},
-      {label:'语音识别 P50', value:ms(m.asr_p50_ms), hint:asrModel+' 实测转写耗时', ok:judge(m.asr_p50_ms, KPI_LIMIT.asr)},
+      {label:'模型首字 P50', value:ms(m.llm_ttft_p50_ms), hint:'实测首字延迟', ok:judge(m.llm_ttft_p50_ms, KPI_LIMIT.llm)},
+      {label:'语音识别 P50', value:ms(m.asr_p50_ms), hint:'实测转写耗时', ok:judge(m.asr_p50_ms, KPI_LIMIT.asr)},
     ].map(c=>`<div class="kpi ${c.ok===null?'':c.ok?'ok':'bad'}"><div class="label">${c.label}</div><div class="value">${c.value}</div><div class="hint">${c.hint}</div></div>`).join('');
     return;
   }
@@ -631,7 +629,7 @@ function renderRound(r, opts){
       <div class="who">${c.kind==='ack'?'客服·确认':c.kind==='question'?'客服·追问':'客服'}</div>
       <div>
         <div class="txt">${esc(c.text)}</div>
-        <div class="meta">▶ 用户说完后 ${c.start_ms}ms 起播${c.slot?' · slot: '+c.slot:''}${c.audio?' · <span class="vm">♪ 语音 '+(c.audio.dur_ms?(c.audio.dur_ms/1000).toFixed(1)+'s':'')+'</span>':''}</div>
+        <div class="meta">▶ 用户说完后 ${c.start_ms}ms 起播${c.slot?' · slot: '+c.slot:''}${c.audio?' · <span class="vm">♪ 语音 '+(c.audio.dur_ms?c.audio.dur_ms+'ms':'')+'</span>':''}</div>
       </div>
     </div>`).join('');
   const badge = r.dead_air ? '<span class="tag bad">⚠ 无反馈 '+r.silence_ms+'ms</span>' : '<span class="tag ok voice">首声 '+r.first_audio_ms+'ms</span>';
@@ -668,7 +666,7 @@ function renderSingle(session){
     clock += roundDur(r) + 200;
     return html;
   }).join('');
-  renderKpis(session.metrics, null, session);
+  renderKpis(session.metrics, null);
 }
 
 function renderCompare(d){
@@ -685,7 +683,7 @@ function renderCompare(d){
   }).join('');
 }
 
-const PLAY_SPEED = 2.0;   // 回放加速倍率：真实通话 1 分钟，这里 30 秒看完
+const PLAY_SPEED = 2.0;   // 回放加速倍率：整通电话按 2 倍速放完
 let playSeq = 0;   // 播放序号：重新渲染后旧循环自动作废，避免新内容永远不出现
 function play(){
   const seq = ++playSeq;
@@ -715,7 +713,7 @@ async function run(){
     if(state.ver === 'compare'){
       const d = await api('/api/compare?id='+state.caseId);
       state.lastSession = d.v2.session;
-      renderCompare(d); renderKpis(d.v2.session.metrics, d.v1.session.metrics, d.v2.session);
+      renderCompare(d); renderKpis(d.v2.session.metrics, d.v1.session.metrics);
       renderChecks(d.v2.eval.checks, d.v1.eval.checks); renderFails(d.diagnosis); renderRules(d.rules);
       state.lastPayload = d;
     } else {
@@ -844,11 +842,11 @@ $('#btnLiveOnce').onclick = async () => {
   btn.disabled = true;
   const old = btn.textContent;
   btn.textContent = '⏳ 生成中…';
-  showBanner('<b>正在现场跑一遍真实链路</b>：语音识别 → 开场白与模型并行生成 → 语音合成。六轮大约需要 40–90 秒，期间不要刷新页面。');
+  showBanner('<b>正在现场跑一遍真实链路</b>：语音识别 → 开场白与模型并行生成 → 语音合成。六轮大约需要 40000–90000ms，期间不要刷新页面。');
   const t0 = performance.now();
   const tick = setInterval(()=>{
-    const s = Math.round((performance.now()-t0)/1000);
-    showBanner(`<b>正在现场生成…</b> 已用 ${s} 秒（六轮 ASR + 模型 + 合成）`);
+    const s = Math.round(performance.now()-t0);
+    showBanner(`<b>正在现场生成…</b> 已用 ${s}ms（六轮 ASR + 模型 + 合成）`);
   }, 1000);
   try{
     const ver = state.ver === 'compare' ? 'v2' : state.ver;
@@ -857,10 +855,10 @@ $('#btnLiveOnce').onclick = async () => {
     renderSingle(p.session);
     state.lastSession = p.session;
     renderChecks(p.eval.checks, null);
-    renderKpis(p.session.metrics, null, p.session);
+    renderKpis(p.session.metrics, null);
     state.lastPayload = p;
-    const secs = ((performance.now()-t0)/1000).toFixed(1);
-    showBanner(`<b>实时生成完成</b>：六轮全部由 MiniMax 语音识别 + 大模型 + 语音合成现场产出，用时 ${secs} 秒。` +
+    const secs = Math.round(performance.now()-t0);
+    showBanner(`<b>实时生成完成</b>：六轮全部由语音识别 + 大模型 + 语音合成现场产出，用时 ${secs}ms。` +
                (p.eval.failures.length ? ` 门禁未过：${p.eval.failures.join('、')}` : ' 门禁全过。'));
     play();
   }catch(e){

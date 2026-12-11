@@ -1,11 +1,11 @@
-"""用真实 MiniMax 链路跑六轮：ASR（听懂）→ LLM（回什么）→ TTS（说出来）。
+"""用真实链路跑六轮：ASR（听懂）→ LLM（回什么）→ TTS（说出来）。
 
 和仿真链路的区别
 ----------------
 仿真里每句台词、每个耗时都是我们写的模型；这里每一步都是真的：
-    · 用户音频 -> asr-1.0 转写，记录真实识别耗时
-    · 转写 + system prompt(v1/v2) + 六轮历史 -> MiniMax-M4 流式生成，记录首字延迟
-    · 回复切句 -> speech-02-turbo 逐句合成，记录首包延迟
+    · 用户音频 -> 语音识别转写，记录真实识别耗时
+    · 转写 + system prompt(v1/v2) + 六轮历史 -> 大模型流式生成，记录首字延迟
+    · 回复切句 -> 语音合成逐句出音频，记录首包延迟
 
 两种"先开口"策略（这才是 v1/v2 的真差别）
 ------------------------------------------
@@ -34,7 +34,7 @@ from typing import Any
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from agent import llm, minimax, opener, pipeline, policy, textfix  # noqa: E402
+from agent import ai_asr, ai_llm, ai_tts, opener, pipeline, policy, textfix  # noqa: E402
 
 LIVE_DIR = os.path.join(ROOT, "data", "live")
 AUDIO_LIVE = os.path.join(ROOT, "audio", "tts_live")
@@ -71,10 +71,10 @@ def save_mp3(path: str, data: bytes) -> int:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "wb") as f:
         f.write(data)
-    return minimax_len(data)
+    return mp3_len(data)
 
 
-def minimax_len(data: bytes) -> int:
+def mp3_len(data: bytes) -> int:
     """按帧头算时长（复用生成器的解析器）。"""
     sys.path.insert(0, os.path.join(ROOT, "tools"))
     from make_voice import mp3_duration_ms  # noqa: E402
@@ -93,8 +93,8 @@ def ensure_filler(lang: str, voice: str) -> dict[str, Any]:
     path = os.path.join(AUDIO_LIVE, rel)
     text = pick_template(lang, f"filler-{lang}").format(echo="that")
     if os.path.exists(path):
-        return {"file": f"audio/tts_live/{rel}", "dur_ms": minimax_len_path(path), "text": text}
-    r = minimax.tts(text, voice, VOICES["agent_speed"][lang])
+        return {"file": f"audio/tts_live/{rel}", "dur_ms": mp3_len_path(path), "text": text}
+    r = ai_tts.tts(text, voice, VOICES["agent_speed"][lang])
     dur = save_mp3(path, r["mp3"])
     return {"file": f"audio/tts_live/{rel}", "dur_ms": dur, "tts_ms": r["first_ms"], "text": text}
 
@@ -120,7 +120,7 @@ def echo_of(asr_text: str, lang: str, max_words: int = 4, seed: str = "") -> str
     """统一走 agent/opener 里的实现（中文按字数截断、去掉句末标点）。"""
     return opener.echo_of(asr_text, lang, max_words, seed)
 
-def minimax_len_path(path: str) -> int:
+def mp3_len_path(path: str) -> int:
     sys.path.insert(0, os.path.join(ROOT, "tools"))
     from make_voice import mp3_duration_ms  # noqa: E402
     return mp3_duration_ms(path)
@@ -170,12 +170,12 @@ def build(case_id: str, ver: str, force: bool = False) -> dict[str, Any]:
 
         t_start = time.perf_counter()
         try:
-            a = minimax.asr(wav)                 # 真实识别
+            a = ai_asr.asr(wav)                 # 真实识别
         except Exception as e:
             # ASR 不可用（配额/网络）时退回脚本话术，数据里标明来源
             print(f"   R{n} ASR 不可用（{str(e)[:40]}），改用脚本话术")
             a = {"text": rnd["user"], "ms": 0,
-                 "dur_s": (rnd.get("audio_span_ms") or 0) / 1000, "source": "script"}
+                 "dur_ms": int(rnd.get("audio_span_ms") or 0), "source": "script"}
         history.append({"role": "user", "content": a["text"]})
 
         # 复述确认：用识别文本套模板，不经过模型，所以 300ms 就能开口
@@ -183,7 +183,7 @@ def build(case_id: str, ver: str, force: bool = False) -> dict[str, Any]:
         echo_rel = f"{case_id}/echo_r{n}.mp3"
         echo_path = os.path.join(AUDIO_LIVE, *echo_rel.split("/"))
         if os.path.exists(echo_path) and not force:
-            echo_dur = minimax_len_path(echo_path)
+            echo_dur = mp3_len_path(echo_path)
             echo = {"text": echo_text, "file": f"audio/tts_live/{echo_rel}", "dur_ms": echo_dur}
         else:
             et = tts_retry(echo_text, VOICES["agent"][lang], VOICES["agent_speed"][lang])
@@ -191,12 +191,12 @@ def build(case_id: str, ver: str, force: bool = False) -> dict[str, Any]:
             echo = {"text": echo_text, "file": f"audio/tts_live/{echo_rel}",
                     "dur_ms": echo_dur, "tts_first_ms": et["first_ms"]}
 
-        r = llm.chat(system, history, max_tokens=700, temperature=0.3)
+        r = ai_llm.chat(system, history, max_tokens=700, temperature=0.3)
         history.append({"role": "assistant", "content": r["text"]})
 
         cleaned = textfix.sanitize(r["text"])
         r["text"] = cleaned
-        sents = [x for x in minimax.split_sentences(cleaned) if _speakable(x)]
+        sents = [x for x in ai_llm.split_sentences(cleaned) if _speakable(x)]
         # 只把「首句」单独合成（它是决定 T1 的那一句），剩下的整段合成一次。
         # 真实系统也是这么做的：首句优先，后文边播边合成；这里 2 次调用即可，省一半时间。
         # 逐句合成：这样每一句在时间线上都是独立一段，
@@ -226,7 +226,7 @@ def build(case_id: str, ver: str, force: bool = False) -> dict[str, Any]:
             "echo": echo,
             "user_text_script": rnd["user"],
             "user_audio": {"file": os.path.relpath(wav, ROOT).replace("\\", "/")},
-            "asr": {"text": a["text"], "ms": a["ms"], "dur_s": a.get("dur_s")},
+            "asr": {"text": a["text"], "ms": a["ms"], "dur_ms": a.get("dur_ms")},
             "reply": r["text"],
             "llm": {"ttft_ms": r["ttft_ms"], "total_ms": r["total_ms"], "model": r.get("model", "?")},
             "sentences": clips,
@@ -242,14 +242,14 @@ def build(case_id: str, ver: str, force: bool = False) -> dict[str, Any]:
               f"v1 开口 {t1_v1}ms / v2 开口 {t1_v2}ms（有效 {t2_v2}ms）")
 
         payload = {"case_id": case_id, "version": ver, "model": r.get("model", "?"),
-                   "asr_model": minimax.ASR_MODEL, "filler": filler, "rounds": rounds,
+                   "asr_model": ai_asr.model(), "filler": filler, "rounds": rounds,
                    "generated_at": time.strftime("%Y-%m-%d %H:%M:%S")}
         with open(out_path, "w", encoding="utf-8") as f:
             json.dump(payload, f, ensure_ascii=False, indent=2)
 
     payload = {"case_id": case_id, "version": ver,
                "model": (rounds[0]["llm"]["model"] if rounds else "?"),
-               "asr_model": minimax.ASR_MODEL, "filler": filler, "rounds": rounds,
+               "asr_model": ai_asr.model(), "filler": filler, "rounds": rounds,
                "generated_at": time.strftime("%Y-%m-%d %H:%M:%S")}
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
@@ -285,7 +285,7 @@ def refresh_echoes(case_id: str, force: bool = True) -> int:
         t = None
         for attempt in range(3):
             try:
-                t = minimax.tts(texts[n], VOICES["agent"][lang], VOICES["agent_speed"][lang])
+                t = ai_tts.tts(texts[n], VOICES["agent"][lang], VOICES["agent_speed"][lang])
                 break
             except Exception as e:
                 print(f"   R{n} TTS 重试 {attempt+1}: {e}")
@@ -325,7 +325,7 @@ def tts_retry(text: str, voice: str, speed: float, tries: int = 4):
     last = None
     for attempt in range(tries):
         try:
-            return minimax.tts(text, voice, speed)
+            return ai_tts.tts(text, voice, speed)
         except Exception as e:
             last = e
             time.sleep(1.2 * (attempt + 1))
@@ -396,7 +396,7 @@ def resegment(case_id: str) -> int:
             n = rnd["n"]
             cleaned = textfix.sanitize(rnd["reply"])
             rnd["reply"] = cleaned
-            sents = [s for s in minimax.split_sentences(cleaned) if _speakable(s)]
+            sents = [s for s in ai_llm.split_sentences(cleaned) if _speakable(s)]
             # 清掉旧的分段音频，避免文件越堆越多
             for f_old in Path(AUDIO_LIVE, case_id).glob(f"{ver}_r{n}_*.mp3"):
                 f_old.unlink()
@@ -416,7 +416,7 @@ def resegment(case_id: str) -> int:
     return made
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="用真实 MiniMax 链路跑六轮")
+    ap = argparse.ArgumentParser(description="用真实链路跑六轮")
     ap.add_argument("--cases", nargs="+", default=["all"])
     ap.add_argument("--prompts", default="v1,v2")
     ap.add_argument("--force", action="store_true")

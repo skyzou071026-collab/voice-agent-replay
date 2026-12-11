@@ -24,7 +24,7 @@
       "asr": {
         "text": "I'm calling about the H D two seven seven one hard drive I ordered. This is Linda Garcia and the order number is six five four three two one. It was supposed to arrive three days ago and I haven't received any updates. The tracking information online is useless. I need this for my business and this delay is causing problems. Can you please look into this and tell me where my order is?",
         "ms": 3212,
-        "dur_s": 25.15
+        "dur_ms": 25150
       },
       "reply": "Thank you for calling, Linda. I'm sorry to hear about the delay with your HD2771 hard drive and the trouble it's causing your business. Let me look into order number 654321 for you. I've pulled up your order. I can see it was scheduled to arrive three days ago, and I understand the tracking information hasn't been helpful. I'm going to check the current status with our shipping partner and find out exactly where your package is. Here's what I'll do: I'll investigate the shipment status right now and get back to you with a clear answer on where your order is and when you can expect it. If the package appears to be lost or significantly delayed, I'll also go over your options with you, including a replacement or a refund, so we can resolve this for your business as quickly as possible. Could you confirm the best phone number or email to reach you, in case I need to follow up after I complete the check?",
       "llm": {
@@ -126,7 +126,7 @@
       "asr": {
         "text": "The order number is six five four three two one. The tracking page just says \"in transit\" and it has said that for five days.",
         "ms": 964,
-        "dur_s": 8.424
+        "dur_ms": 8424
       },
       "reply": "Thank you for confirming, Linda. I understand — the tracking page has shown \"in transit\" for five days with no movement, and that's exactly the kind of situation I want to dig into for you. Here's what I'm doing: I'm escalating this to our shipping partner to get a real status update on where the package actually is, since the tracking page clearly isn't giving us useful information. Given that it's been stuck \"in transit\" for five days past its expected delivery, I'm also treating this as a priority case. Here's what will happen next: I'll get you a definitive answer on the package's location and expected delivery. If it turns out the shipment is lost or can't be delivered within a reasonable timeframe, I'll set you up with a replacement hard drive sent out right away, or a full refund if you'd prefer — whichever works better for your business. You won't be left waiting on a tracking page that isn't updating. To make sure I can follow up with you directly once I have the answer, could you confirm the best phone number or email to reach you?",
       "llm": {
@@ -221,7 +221,7 @@
       "asr": {
         "text": "I need this for my business. The delay is already causing problems for my clients.",
         "ms": 565,
-        "dur_s": 4.788
+        "dur_ms": 4788
       },
       "reply": "I completely understand, Linda. When a delay affects your clients, that's a serious problem, and I want to get this resolved for you as quickly as possible. Given that your order is already three days past its expected delivery and has been stuck \"in transit\" for five days, I'm going to move forward with a replacement hard drive being sent to you right away, so you're not waiting any longer on a shipment that isn't moving. I'll also flag the original shipment for investigation so we can determine what happened to it. If you'd rather have a refund instead of a replacement, just let me know and I'll process that for you. To get the replacement moving and to follow up with you directly, I need to confirm two things: the best phone number or email to reach you, and the shipping address where you'd like the replacement sent. Can you provide those for me?",
       "llm": {
@@ -309,7 +309,7 @@
       "asr": {
         "text": "So what are you going to do about it?",
         "ms": 489,
-        "dur_s": 2.052
+        "dur_ms": 2052
       },
       "reply": "Here's exactly what I'm going to do, Linda: First, I'm sending out a replacement HD2771 hard drive to you right away, so you're not stuck waiting on a shipment that's been sitting \"in transit\" for five days. Second, I'm flagging the original shipment for investigation with our shipping partner to find out what happened to it. To get that replacement moving, I just need two things from you: the best phone number or email to reach you, and the shipping address where you'd like the replacement sent. Once I have those, I'll get it processed immediately. And if you'd prefer a refund instead of a replacement, just say the word and I'll handle that instead.",
       "llm": {
@@ -383,7 +383,7 @@
       "asr": {
         "text": "Send the second one, but I want to know when it will actually be here.",
         "ms": 602,
-        "dur_s": 3.564
+        "dur_ms": 3564
       },
       "reply": "Understood, Linda — I'll send the replacement. Now, on the timing: I want to be upfront with you. I can't give you a guaranteed delivery date until the replacement order is actually created and assigned a shipping method, so I don't want to promise you a date I can't stand behind. What I can tell you is that once I process the replacement, it will ship with our standard expedited handling given this is a priority case, and you'll receive a tracking number so you can follow it. I'll also confirm the expected delivery window to you directly once it's in the system. To get it processed right now, I still need two things from you: the best phone number or email to reach you, and the shipping address where you'd like the replacement sent. Can you give me those?",
       "llm": {
@@ -471,7 +471,7 @@
       "asr": {
         "text": "Fine, Thursday then.",
         "ms": 483,
-        "dur_s": 2.052
+        "dur_ms": 2052
       },
       "reply": "I want to make sure I'm clear with you, Linda — I can't confirm Thursday as a delivery date, because I don't want to promise you something I can't guarantee and leave you disappointed again. What I can do is process the replacement right now with priority handling, and once it's in the system with a tracking number, I'll confirm the actual expected delivery window to you directly. To get that started, I still need two things from you: the best phone number or email to reach you, and the shipping address where you'd like the replacement sent. Once I have those, I'll process it immediately.",
       "llm": {

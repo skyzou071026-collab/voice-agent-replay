@@ -24,7 +24,7 @@
       "asr": {
         "text": "I'm calling about the H D two seven seven one hard drive I ordered. This is Linda Garcia and the order number is six five four three two one. It was supposed to arrive three days ago and I haven't received any updates. The tracking information online is useless. I need this for my business and this delay is causing problems. Can you please look into this and tell me where my order is?",
         "ms": 1511,
-        "dur_s": 25.15
+        "dur_ms": 25150
       },
       "reply": "I'm sorry about that. We'll look into order six five four three two one right away. Can you confirm the model number of the drive?",
       "llm": {
@@ -84,7 +84,7 @@
       "asr": {
         "text": "The order number is six five four three two one, the tracking page just says in transit and it has said that for five days.",
         "ms": 707,
-        "dur_s": 8.424
+        "dur_ms": 8424
       },
       "reply": "I'm sorry about that. The tracking has been stuck for five days. We'll trace the shipment with the carrier now. Can you confirm the model number of the drive?",
       "llm": {
@@ -151,7 +151,7 @@
       "asr": {
         "text": "I need this for my business. The delay is already causing problems for my clients.",
         "ms": 556,
-        "dur_s": 4.788
+        "dur_ms": 4788
       },
       "reply": "I understand the urgency. We'll escalate this as a priority trace with the carrier. Can you confirm the model number of the drive?",
       "llm": {
@@ -211,7 +211,7 @@
       "asr": {
         "text": "So what are you going to do about it?",
         "ms": 541,
-        "dur_s": 2.052
+        "dur_ms": 2052
       },
       "reply": "We'll open a priority trace with the carrier today. If it isn't located within 48 hours, we'll ship a replacement at no cost. Can you confirm the model number of the drive?",
       "llm": {
@@ -271,7 +271,7 @@
       "asr": {
         "text": "Send the second one, but I want to know when it will actually be here.",
         "ms": 671,
-        "dur_s": 3.564
+        "dur_ms": 3564
       },
       "reply": "Understood. The replacement ships within 48 hours if the trace fails. It arrives in two to three business days after that. Can you confirm the model number of the drive?",
       "llm": {
@@ -338,7 +338,7 @@
       "asr": {
         "text": "Fine, Thursday then.",
         "ms": 469,
-        "dur_s": 2.052
+        "dur_ms": 2052
       },
       "reply": "Thank you. We'll note Thursday as the expected arrival. Can you confirm the model number of the drive?",
       "llm": {

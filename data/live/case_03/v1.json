@@ -24,7 +24,7 @@
       "asr": {
         "text": "Hello, I'm Sarah Miller. I'm calling to inquire about the A C seven eight nine two air conditioner unit. I saw it on your website and I had a few questions. First, what's the BTU rating? And second, does it come with a remote control or is that sold separately?",
         "ms": 1233,
-        "dur_s": 14.75
+        "dur_ms": 14750
       },
       "reply": "Hello Sarah, thank you for calling. I'd be happy to help you with the AC7892 air conditioner unit. Regarding your questions: the BTU rating for the AC7892 is 12,000 BTU, which is suitable for cooling a room of roughly 400 to 550 square feet. As for the remote control, it does come included with the unit at no extra cost—you don't need to purchase it separately. Is there anything else you'd like to know about this model, such as pricing, energy efficiency, or installation requirements?",
       "llm": {
@@ -98,7 +98,7 @@
       "asr": {
         "text": "It is for a bedroom of about eighteen square meters. First question, what is the BTU rating?",
         "ms": 591,
-        "dur_s": 5.76
+        "dur_ms": 5760
       },
       "reply": "The BTU rating for the AC7892 is 12,000 BTU. For a bedroom of about 18 square meters—roughly 194 square feet—this unit would actually be more powerful than you need. A general guideline is about 20 BTU per square foot, which for your room size works out to around 4,000 to 6,000 BTU. So the AC7892 at 12,000 BTU would cool that space very quickly, but it may be oversized for a bedroom of that size, which can mean more energy use than necessary and less efficient humidity control. If you'd like, I can suggest a smaller model that would be a better fit for an 18-square-meter bedroom. Would that be helpful?",
       "llm": {
@@ -179,7 +179,7 @@
       "asr": {
         "text": "Second question, does it come with a remote control or is that sold separately?",
         "ms": 613,
-        "dur_s": 4.752
+        "dur_ms": 4752
       },
       "reply": "The remote control comes included with the AC7892 at no extra cost—it's not sold separately. To recap: the AC7892 is 12,000 BTU and includes a remote control. Just to note again, for an 18-square-meter bedroom this unit is likely oversized, so you may want to consider a smaller model for better efficiency. Is there anything else I can help you with, Sarah?",
       "llm": {
@@ -246,7 +246,7 @@
       "asr": {
         "text": "Good. What about installation and how long does delivery take?",
         "ms": 572,
-        "dur_s": 3.708
+        "dur_ms": 3708
       },
       "reply": "Great questions, Sarah. Here's how it works: **Installation:** The AC7892 is a split-system unit, so professional installation is required. We offer installation through our authorized service partners, and the cost typically ranges from $150 to $300 depending on your location and any additional work needed, such as mounting or extra piping. You can arrange installation at checkout or by contacting our service team after purchase. **Delivery:** Standard delivery takes about 3 to 5 business days for in-stock items. Once your order ships, you'll receive a tracking number by email so you can follow its progress. If you need it sooner, expedited shipping options are available at checkout for an additional fee. Would you like me to help you find a smaller model that better fits your 18-square-meter bedroom, or is there anything else you'd like to know?",
       "llm": {
@@ -341,7 +341,7 @@
       "asr": {
         "text": "And what is the warranty?",
         "ms": 529,
-        "dur_s": 1.152
+        "dur_ms": 1152
       },
       "reply": "The AC7892 comes with a standard manufacturer's warranty: **one year for parts and labor**, plus a **five-year warranty on the compressor**. This covers defects in materials and workmanship under normal use. Keep in mind that the warranty doesn't cover damage from improper installation, so having it installed by an authorized professional—as we discussed—is important to keep your coverage valid. To summarize everything for the AC7892: it's 12,000 BTU, includes a remote control, requires professional installation ($150–$300), delivers in 3–5 business days, and carries a 1-year parts-and-labor plus 5-year compressor warranty. Is there anything else I can help you with today, Sarah?",
       "llm": {
@@ -415,7 +415,7 @@
       "asr": {
         "text": "That answers everything. Thank you.",
         "ms": 422,
-        "dur_s": 2.16
+        "dur_ms": 2160
       },
       "reply": "You're very welcome, Sarah. I'm glad I could help answer all your questions about the AC7892. If anything else comes up, don't hesitate to give us a call. Have a great day!",
       "llm": {
