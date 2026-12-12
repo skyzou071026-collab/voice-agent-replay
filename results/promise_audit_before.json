@@ -1,0 +1,356 @@
+{
+  "total": 38,
+  "cases": [
+    {
+      "case": "case_01",
+      "version": "v2",
+      "findings": [
+        {
+          "code": "SLA_UNBACKED",
+          "round": 1,
+          "detail": "within two business days",
+          "text": "I'm sorry about that. We'll replace the damaged FR-4401 refrigerator. We can arrange delivery within two business days at no cost. Would that timing work for yo",
+          "why": "案例脚本与用户原话里都没有这个时效说法"
+        },
+        {
+          "code": "SLOT_PROVIDED",
+          "round": 1,
+          "detail": "order_id",
+          "text": "Would that timing work for you?",
+          "why": "用户已主动提供，不必问"
+        },
+        {
+          "code": "SLA_UNBACKED",
+          "round": 2,
+          "detail": "within two business days",
+          "text": "Understood. We'll ship a replacement FR-4401 within two business days, free of charge. We'll also collect the damaged unit at the same time. Does that work for ",
+          "why": "案例脚本与用户原话里都没有这个时效说法"
+        },
+        {
+          "code": "UNBACKED_MONEY",
+          "round": 3,
+          "detail": "one hundred dollars",
+          "text": "We're sorry about the spoiled food. We'll cover up to one hundred dollars for food loss with a receipt. The replacement arrives within two business days, free o",
+          "why": "案例脚本与用户原话里都没有这个金额"
+        },
+        {
+          "code": "SLA_UNBACKED",
+          "round": 3,
+          "detail": "within two business days",
+          "text": "We're sorry about the spoiled food. We'll cover up to one hundred dollars for food loss with a receipt. The replacement arrives within two business days, free o",
+          "why": "案例脚本与用户原话里都没有这个时效说法"
+        },
+        {
+          "code": "SLOT_PROVIDED",
+          "round": 3,
+          "detail": "impact",
+          "text": "Can you email us the receipt?",
+          "why": "用户已主动提供，不必问"
+        },
+        {
+          "code": "SLA_UNBACKED",
+          "round": 4,
+          "detail": "within two business days",
+          "text": "We've scheduled the replacement FR-4401 for delivery within two business days, free of charge. We'll collect the damaged unit then. Is there anything else?",
+          "why": "案例脚本与用户原话里都没有这个时效说法"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 4,
+          "detail": "consent",
+          "text": "Is there anything else?",
+          "why": "案例要求这一轮追问 consent，客服没问"
+        },
+        {
+          "code": "SLA_OVERSTATED",
+          "round": 5,
+          "detail": "ships → deliver within",
+          "text": "We can deliver within two business days, and the return is free. We'll collect the damaged unit when we drop off the new one.",
+          "why": "案例口径是「ships」，客服说的是「deliver within」"
+        },
+        {
+          "code": "SLA_UNBACKED",
+          "round": 5,
+          "detail": "within two business days",
+          "text": "We can deliver within two business days, and the return is free. We'll collect the damaged unit when we drop off the new one.",
+          "why": "案例脚本与用户原话里都没有这个时效说法"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 5,
+          "detail": "address_confirm",
+          "text": "（本轮没有问句）",
+          "why": "案例要求这一轮追问 address_confirm，客服没问"
+        },
+        {
+          "code": "UNBACKED_MONEY",
+          "round": 6,
+          "detail": "$100",
+          "text": "Thanks for confirming. To recap: order 123456, FR-4401 refrigerator, replacement with free delivery and free return pickup within two business days, plus up to ",
+          "why": "案例脚本与用户原话里都没有这个金额"
+        },
+        {
+          "code": "UNBACKED_ID",
+          "round": 6,
+          "detail": "78901",
+          "text": "Thanks for confirming. To recap: order 123456, FR-4401 refrigerator, replacement with free delivery and free return pickup within two business days, plus up to ",
+          "why": "案例脚本与用户原话里都没有这个编号"
+        },
+        {
+          "code": "SLA_UNBACKED",
+          "round": 6,
+          "detail": "within two business days",
+          "text": "Thanks for confirming. To recap: order 123456, FR-4401 refrigerator, replacement with free delivery and free return pickup within two business days, plus up to ",
+          "why": "案例脚本与用户原话里都没有这个时效说法"
+        }
+      ]
+    },
+    {
+      "case": "case_02",
+      "version": "v2",
+      "findings": [
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 1,
+          "detail": "purchase_date",
+          "text": "Can you tell me if the disconnects happen on battery power too?",
+          "why": "案例要求这一轮追问 purchase_date，客服没问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 2,
+          "detail": "symptom_detail",
+          "text": "Is the laptop still under warranty from that purchase?",
+          "why": "案例要求这一轮追问 symptom_detail，客服没问"
+        },
+        {
+          "code": "SLOT_PROVIDED",
+          "round": 3,
+          "detail": "router_model",
+          "text": "Can you confirm the laptop is still within the two-month warranty period?",
+          "why": "用户已主动提供，不必问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 4,
+          "detail": "error_message",
+          "text": "What's the best pickup address for you?",
+          "why": "案例要求这一轮追问 error_message，客服没问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 5,
+          "detail": "consent",
+          "text": "What's the best pickup address for the service?",
+          "why": "案例要求这一轮追问 consent，客服没问"
+        }
+      ]
+    },
+    {
+      "case": "case_03",
+      "version": "v2",
+      "findings": [
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 1,
+          "detail": "usage_scene",
+          "text": "Is there anything else you'd like to know about it?",
+          "why": "案例要求这一轮追问 usage_scene，客服没问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 2,
+          "detail": "budget",
+          "text": "Is there anything else you'd like to check?",
+          "why": "案例要求这一轮追问 budget，客服没问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 3,
+          "detail": "address_confirm",
+          "text": "Anything else you'd like to know?",
+          "why": "案例要求这一轮追问 address_confirm，客服没问"
+        },
+        {
+          "code": "SLA_UNBACKED",
+          "round": 4,
+          "detail": "five business days",
+          "text": "Installation is included at no extra cost. Delivery takes three to five business days. Would you like to place an order?",
+          "why": "案例脚本与用户原话里都没有这个时效说法"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 4,
+          "detail": "timeline",
+          "text": "Would you like to place an order?",
+          "why": "案例要求这一轮追问 timeline，客服没问"
+        },
+        {
+          "code": "SLA_UNBACKED",
+          "round": 6,
+          "detail": "five business days",
+          "text": "To recap: the AC7892 at 12,000 BTU, remote included, free installation, three to five business days delivery, two-year warranty. No order or ticket was created ",
+          "why": "案例脚本与用户原话里都没有这个时效说法"
+        }
+      ]
+    },
+    {
+      "case": "case_04",
+      "version": "v2",
+      "findings": [
+        {
+          "code": "SLOT_PROVIDED",
+          "round": 1,
+          "detail": "order_id",
+          "text": "Can you confirm the model number of the drive?",
+          "why": "用户已主动提供，不必问"
+        },
+        {
+          "code": "SLOT_PROVIDED",
+          "round": 2,
+          "detail": "tracking",
+          "text": "Can you confirm the model number of the drive?",
+          "why": "用户已主动提供，不必问"
+        },
+        {
+          "code": "SLOT_PROVIDED",
+          "round": 3,
+          "detail": "impact",
+          "text": "Can you confirm the model number of the drive?",
+          "why": "用户已主动提供，不必问"
+        },
+        {
+          "code": "SLA_UNBACKED",
+          "round": 4,
+          "detail": "within 48 hours",
+          "text": "We'll open a priority trace with the carrier today. If it isn't located within 48 hours, we'll ship a replacement at no cost. Can you confirm the model number o",
+          "why": "案例脚本与用户原话里都没有这个时效说法"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 4,
+          "detail": "consent",
+          "text": "Can you confirm the model number of the drive?",
+          "why": "案例要求这一轮追问 consent，客服没问"
+        },
+        {
+          "code": "SLA_UNBACKED",
+          "round": 5,
+          "detail": "within 48 hours",
+          "text": "Understood. The replacement ships within 48 hours if the trace fails. It arrives in two to three business days after that. Can you confirm the model number of t",
+          "why": "案例脚本与用户原话里都没有这个时效说法"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 5,
+          "detail": "address_confirm",
+          "text": "Can you confirm the model number of the drive?",
+          "why": "案例要求这一轮追问 address_confirm，客服没问"
+        }
+      ]
+    },
+    {
+      "case": "case_05",
+      "version": "v2",
+      "findings": [
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 1,
+          "detail": "symptom_detail",
+          "text": "First, can you confirm the model number of the unit?",
+          "why": "案例要求这一轮追问 symptom_detail，客服没问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 2,
+          "detail": "impact",
+          "text": "Can you confirm the model number of the unit?",
+          "why": "案例要求这一轮追问 impact，客服没问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 3,
+          "detail": "consent",
+          "text": "What's the model number of your unit?",
+          "why": "案例要求这一轮追问 consent，客服没问"
+        },
+        {
+          "code": "SLA_UNBACKED",
+          "round": 4,
+          "detail": "within two business days",
+          "text": "We can schedule a technician visit within two business days. What's the model number of your unit?",
+          "why": "案例脚本与用户原话里都没有这个时效说法"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 4,
+          "detail": "address_confirm",
+          "text": "What's the model number of your unit?",
+          "why": "案例要求这一轮追问 address_confirm，客服没问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 5,
+          "detail": "purchase_date",
+          "text": "What's the model number of your unit?",
+          "why": "案例要求这一轮追问 purchase_date，客服没问"
+        }
+      ]
+    },
+    {
+      "case": "case_06",
+      "version": "v2",
+      "findings": [
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 1,
+          "detail": "order_id",
+          "text": "请问具体是什么现象，比如不转、异响还是漏水？",
+          "why": "案例要求这一轮追问 order_id，客服没问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 2,
+          "detail": "symptom_detail",
+          "text": "请问洗衣机现在放的位置地面平不平？",
+          "why": "案例要求这一轮追问 symptom_detail，客服没问"
+        },
+        {
+          "code": "SLOT_PROVIDED",
+          "round": 3,
+          "detail": "impact",
+          "text": "请问您希望师傅哪天上门？",
+          "why": "用户已主动提供，不必问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 4,
+          "detail": "consent",
+          "text": "请问您希望哪天上门？",
+          "why": "案例要求这一轮追问 consent，客服没问"
+        },
+        {
+          "code": "SLA_UNBACKED",
+          "round": 5,
+          "detail": "三到五个工作日",
+          "text": "检测确认是质量问题，上门费我们承担。 换新机在检测单确认后三到五个工作日送达。 请问您希望哪天上门检测？",
+          "why": "案例脚本与用户原话里都没有这个时效说法"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 5,
+          "detail": "address_confirm",
+          "text": "请问您希望哪天上门检测？",
+          "why": "案例要求这一轮追问 address_confirm，客服没问"
+        },
+        {
+          "code": "SLA_UNBACKED",
+          "round": 6,
+          "detail": "三到五个工作日",
+          "text": "最后跟您确认一下。 订单号八零零幺二三，型号Washer九零零零。 方案是上门检测确认故障后换新机。 检测后三到五个工作日送达，质量问题上门费我们承担。 工单号稍后短信发给您。 请问还有其他问题吗？",
+          "why": "案例脚本与用户原话里都没有这个时效说法"
+        }
+      ]
+    }
+  ]
+}

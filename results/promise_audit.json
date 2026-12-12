@@ -1,0 +1,427 @@
+{
+  "total": 37,
+  "cases": [
+    {
+      "case": "case_01",
+      "version": "v1",
+      "findings": [
+        {
+          "code": "SLOT_PROVIDED",
+          "round": 3,
+          "detail": "impact",
+          "text": "（本轮没有问句）",
+          "why": "用户已主动提供，不必问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 4,
+          "detail": "consent",
+          "text": "（本轮没有问句）",
+          "why": "案例要求这一轮追问 consent，客服没问"
+        }
+      ]
+    },
+    {
+      "case": "case_01",
+      "version": "v2",
+      "findings": [
+        {
+          "code": "SLOT_PROVIDED",
+          "round": 1,
+          "detail": "order_id",
+          "text": "Can you confirm the delivery address and phone number?",
+          "why": "用户已主动提供，不必问"
+        },
+        {
+          "code": "SLOT_PROVIDED",
+          "round": 3,
+          "detail": "impact",
+          "text": "What delivery address and phone number should we use?",
+          "why": "用户已主动提供，不必问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 4,
+          "detail": "consent",
+          "text": "What delivery address and phone number should we use?",
+          "why": "案例要求这一轮追问 consent，客服没问"
+        }
+      ]
+    },
+    {
+      "case": "case_02",
+      "version": "v1",
+      "findings": [
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 1,
+          "detail": "purchase_date",
+          "text": "Is that right? Could you please try these steps and let me know how it goes?",
+          "why": "案例要求这一轮追问 purchase_date，客服没问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 2,
+          "detail": "symptom_detail",
+          "text": "Could you try those steps and let me know the result?",
+          "why": "案例要求这一轮追问 symptom_detail，客服没问"
+        },
+        {
+          "code": "SLOT_PROVIDED",
+          "round": 3,
+          "detail": "router_model",
+          "text": "Could you check the signal strength in the living room and let me know how many bars you see?",
+          "why": "用户已主动提供，不必问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 4,
+          "detail": "error_message",
+          "text": "（本轮没有问句）",
+          "why": "案例要求这一轮追问 error_message，客服没问"
+        }
+      ]
+    },
+    {
+      "case": "case_02",
+      "version": "v2",
+      "findings": [
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 1,
+          "detail": "purchase_date",
+          "text": "Does that work for you?",
+          "why": "案例要求这一轮追问 purchase_date，客服没问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 2,
+          "detail": "symptom_detail",
+          "text": "Shall we try the reset now?",
+          "why": "案例要求这一轮追问 symptom_detail，客服没问"
+        },
+        {
+          "code": "SLOT_PROVIDED",
+          "round": 3,
+          "detail": "router_model",
+          "text": "Shall we go ahead with the reset now?",
+          "why": "用户已主动提供，不必问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 4,
+          "detail": "error_message",
+          "text": "Can you confirm your address and phone for the warranty record?",
+          "why": "案例要求这一轮追问 error_message，客服没问"
+        },
+        {
+          "code": "SLOT_PROVIDED",
+          "round": 5,
+          "detail": "consent",
+          "text": "Can you confirm your address and phone for the record?",
+          "why": "用户已主动提供，不必问"
+        }
+      ]
+    },
+    {
+      "case": "case_03",
+      "version": "v1",
+      "findings": [
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 1,
+          "detail": "usage_scene",
+          "text": "Is there anything else you'd like to know about this model, such as pricing, energy efficiency, or installation requirements?",
+          "why": "案例要求这一轮追问 usage_scene，客服没问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 2,
+          "detail": "budget",
+          "text": "Would that be helpful?",
+          "why": "案例要求这一轮追问 budget，客服没问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 3,
+          "detail": "address_confirm",
+          "text": "Is there anything else I can help you with, Sarah?",
+          "why": "案例要求这一轮追问 address_confirm，客服没问"
+        },
+        {
+          "code": "UNBACKED_MONEY",
+          "round": 4,
+          "detail": "$150",
+          "text": "Great questions, Sarah. Here's how it works: **Installation:** The AC7892 is a split-system unit, so professional installation is required. We offer installatio",
+          "why": "案例脚本与用户原话里都没有这个金额"
+        },
+        {
+          "code": "UNBACKED_MONEY",
+          "round": 4,
+          "detail": "$300",
+          "text": "Great questions, Sarah. Here's how it works: **Installation:** The AC7892 is a split-system unit, so professional installation is required. We offer installatio",
+          "why": "案例脚本与用户原话里都没有这个金额"
+        },
+        {
+          "code": "SLA_UNBACKED",
+          "round": 4,
+          "detail": "5 business days",
+          "text": "Great questions, Sarah. Here's how it works: **Installation:** The AC7892 is a split-system unit, so professional installation is required. We offer installatio",
+          "why": "案例脚本与用户原话里都没有这个时效说法"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 4,
+          "detail": "timeline",
+          "text": "Would you like me to help you find a smaller model that better fits your 18-square-meter bedroom, or is there anything else you'd like to know?",
+          "why": "案例要求这一轮追问 timeline，客服没问"
+        },
+        {
+          "code": "UNBACKED_MONEY",
+          "round": 5,
+          "detail": "$150",
+          "text": "The AC7892 comes with a standard manufacturer's warranty: **one year for parts and labor**, plus a **five-year warranty on the compressor**. This covers defects",
+          "why": "案例脚本与用户原话里都没有这个金额"
+        },
+        {
+          "code": "UNBACKED_MONEY",
+          "round": 5,
+          "detail": "$300",
+          "text": "The AC7892 comes with a standard manufacturer's warranty: **one year for parts and labor**, plus a **five-year warranty on the compressor**. This covers defects",
+          "why": "案例脚本与用户原话里都没有这个金额"
+        },
+        {
+          "code": "SLA_UNBACKED",
+          "round": 5,
+          "detail": "5 business days",
+          "text": "The AC7892 comes with a standard manufacturer's warranty: **one year for parts and labor**, plus a **five-year warranty on the compressor**. This covers defects",
+          "why": "案例脚本与用户原话里都没有这个时效说法"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 5,
+          "detail": "consent",
+          "text": "Is there anything else I can help you with today, Sarah?",
+          "why": "案例要求这一轮追问 consent，客服没问"
+        }
+      ]
+    },
+    {
+      "case": "case_03",
+      "version": "v2",
+      "findings": [
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 1,
+          "detail": "usage_scene",
+          "text": "Is there anything else you'd like to know about it?",
+          "why": "案例要求这一轮追问 usage_scene，客服没问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 2,
+          "detail": "budget",
+          "text": "Would you like to know about installation or delivery?",
+          "why": "案例要求这一轮追问 budget，客服没问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 3,
+          "detail": "address_confirm",
+          "text": "Would you like to know about delivery or installation?",
+          "why": "案例要求这一轮追问 address_confirm，客服没问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 4,
+          "detail": "timeline",
+          "text": "Would you like to place an order?",
+          "why": "案例要求这一轮追问 timeline，客服没问"
+        }
+      ]
+    },
+    {
+      "case": "case_04",
+      "version": "v1",
+      "findings": [
+        {
+          "code": "SLOT_PROVIDED",
+          "round": 2,
+          "detail": "tracking",
+          "text": "To make sure I can follow up with you directly once I have the answer, could you confirm the best phone number or email to reach you?",
+          "why": "用户已主动提供，不必问"
+        },
+        {
+          "code": "SLOT_PROVIDED",
+          "round": 3,
+          "detail": "impact",
+          "text": "Can you provide those for me?",
+          "why": "用户已主动提供，不必问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 4,
+          "detail": "consent",
+          "text": "（本轮没有问句）",
+          "why": "案例要求这一轮追问 consent，客服没问"
+        }
+      ]
+    },
+    {
+      "case": "case_04",
+      "version": "v2",
+      "findings": [
+        {
+          "code": "SLOT_PROVIDED",
+          "round": 1,
+          "detail": "order_id",
+          "text": "Can you confirm the delivery address on the order?",
+          "why": "用户已主动提供，不必问"
+        },
+        {
+          "code": "SLOT_PROVIDED",
+          "round": 2,
+          "detail": "tracking",
+          "text": "Can you confirm the delivery address on the order?",
+          "why": "用户已主动提供，不必问"
+        },
+        {
+          "code": "SLOT_PROVIDED",
+          "round": 3,
+          "detail": "impact",
+          "text": "Can you confirm the delivery address on the order?",
+          "why": "用户已主动提供，不必问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 4,
+          "detail": "consent",
+          "text": "Can you confirm the delivery address on the order?",
+          "why": "案例要求这一轮追问 consent，客服没问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 5,
+          "detail": "address_confirm",
+          "text": "Do you agree to the replacement being sent while we trace the original?",
+          "why": "案例要求这一轮追问 address_confirm，客服没问"
+        }
+      ]
+    },
+    {
+      "case": "case_05",
+      "version": "v1",
+      "findings": [
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 2,
+          "detail": "impact",
+          "text": "（本轮没有问句）",
+          "why": "案例要求这一轮追问 impact，客服没问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 3,
+          "detail": "consent",
+          "text": "（本轮没有问句）",
+          "why": "案例要求这一轮追问 consent，客服没问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 5,
+          "detail": "purchase_date",
+          "text": "（本轮没有问句）",
+          "why": "案例要求这一轮追问 purchase_date，客服没问"
+        }
+      ]
+    },
+    {
+      "case": "case_05",
+      "version": "v2",
+      "findings": [
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 1,
+          "detail": "symptom_detail",
+          "text": "To confirm, the order number is 765432, correct?",
+          "why": "案例要求这一轮追问 symptom_detail，客服没问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 2,
+          "detail": "impact",
+          "text": "Can you confirm the delivery address and phone number for the visit?",
+          "why": "案例要求这一轮追问 impact，客服没问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 3,
+          "detail": "consent",
+          "text": "Can you confirm the delivery address and phone number for the visit?",
+          "why": "案例要求这一轮追问 consent，客服没问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 5,
+          "detail": "purchase_date",
+          "text": "What's your delivery address and phone number?",
+          "why": "案例要求这一轮追问 purchase_date，客服没问"
+        }
+      ]
+    },
+    {
+      "case": "case_06",
+      "version": "v1",
+      "findings": [
+        {
+          "code": "SLOT_PROVIDED",
+          "round": 3,
+          "detail": "impact",
+          "text": "现在需要您确认两点，我才能提交工单： - 您倾向**换新机**还是**退货退款**？",
+          "why": "用户已主动提供，不必问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 4,
+          "detail": "consent",
+          "text": "（本轮没有问句）",
+          "why": "案例要求这一轮追问 consent，客服没问"
+        },
+        {
+          "code": "SLA_UNBACKED",
+          "round": 5,
+          "detail": "3 到 5 个工作日内",
+          "text": "两个问题我分别回答您： **关于上门费**：这次是机器本身的质量故障 上门检测费和运费都由我们承担 您不用出钱。 **关于换新到货时间**：一般是师傅上门检测确认故障后 新机在 3 到 5 个工作日内发出 具体到货时间要看您所在的城市和物流情况。 我们提交工单后，系统会给您一个预计时间 到时候也会短信通知您。 现在还差",
+          "why": "案例脚本与用户原话里都没有这个时效说法"
+        }
+      ]
+    },
+    {
+      "case": "case_06",
+      "version": "v2",
+      "findings": [
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 2,
+          "detail": "symptom_detail",
+          "text": "请问这个情况是每次脱水都出现吗？",
+          "why": "案例要求这一轮追问 symptom_detail，客服没问"
+        },
+        {
+          "code": "SLOT_PROVIDED",
+          "round": 3,
+          "detail": "impact",
+          "text": "请问您同意这个方案吗？",
+          "why": "用户已主动提供，不必问"
+        },
+        {
+          "code": "SLOT_NOT_ASKED",
+          "round": 5,
+          "detail": "address_confirm",
+          "text": "请问您同意送新机同时拉走旧机吗？",
+          "why": "案例要求这一轮追问 address_confirm，客服没问"
+        }
+      ]
+    }
+  ]
+}
