@@ -28,9 +28,11 @@ from agent import schema
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIVE_DIR = os.path.join(ROOT, "data", "live")
 
-#: 预录应答的起播延迟。它是本地预录音频，不经过识别与合成，
-#: 只剩播放调度——这里按 100ms 计（设计假设，不是供应商实测值）。
+#: 预录应答的起播延迟（本地预录音频，按 100ms 计）。
 FILLER_START_MS = 100
+#: 每轮开口只留一段确认语：首轮是通用应答，其余轮是复述确认。
+#: 打开这个开关会先播一句「Right.」再播确认语，也就是两段——默认关闭。
+ENABLE_PRE_ROLL = False
 
 
 def live_path(case_id: str, ver: str) -> str:
@@ -104,7 +106,7 @@ def load_live_session(case: dict[str, Any], ver: str,
         # v2 的第一声是预录应答：用户一停就播，不等识别返回。
         # 它只有几百毫秒（构建时按最窄空档裁过），一定在复述确认之前播完，
         # 所以「识别慢」只推后复述确认，不再推后首声。
-        if ver == "v2" and filler.get("file"):
+        if ENABLE_PRE_ROLL and ver == "v2" and filler.get("file"):
             chunks.append({
                 "kind": "ack",
                 "text": filler.get("text") or "（预录应答）",
