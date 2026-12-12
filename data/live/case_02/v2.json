@@ -5,352 +5,398 @@
   "asr_model": "asr-1.0",
   "filler": {
     "file": "audio/tts_live/filler_en.mp3",
-    "dur_ms": 2052,
-    "text": "that — right? Pulling that up now."
+    "dur_ms": 360,
+    "text": "Right."
   },
   "rounds": [
     {
       "n": 1,
       "echo": {
-        "text": "Let me make sure — this is Maria Rodriguez?",
-        "file": "audio/tts_live/case_02/echo_r1.mp3",
-        "dur_ms": 2592,
-        "tts_first_ms": 240
+        "text": "Number nine eight seven six five four?",
+        "file": "audio/tts_live/echo_r1_v2.mp3",
+        "dur_ms": 2412,
+        "tts_first_ms": 238
       },
       "user_text_script": "Hi, this is Maria Rodriguez. I am having trouble with my LAP-2110 laptop, order number 987654. The Wi-Fi keeps disconnecting and I cannot get a stable connection.",
       "user_audio": {
         "file": "audio/call_recording_03.wav"
       },
       "asr": {
-        "text": "Hi, this is Maria Rodriguez. I'm having trouble with my L A P two one one zero laptop, order number nine eight seven six five four. The Wi Fi keeps disconnecting and I can't get a stable internet connection. I've tried restarting it multiple times and I've checked my router, but everything else is working fine. This is incredibly frustrating. I need this for work. Can you please help me troubleshoot this?",
-        "ms": 1700,
-        "dur_ms": 24450
+        "text": "Hi, this is Maria Rodriguez. I'm having trouble with my LAP. Two one one zero laptop order. Number nine eight seven six five four. The Wi-Fi keeps disconnecting. And I can't get a stable internet. Connection. I've tried restarting. It multiple times and I've checked. My router, but everything else is working. Fine. This is incredibly. Frustrating, I need this for work. Can you please help me troubleshoot this? Yes.",
+        "ms": 202,
+        "dur_ms": 24450,
+        "source": "stream",
+        "mode": "stream",
+        "batch_ms": 1822,
+        "chunks": 13,
+        "chunk_ms": 2000,
+        "chunk_ms_list": [
+          693,
+          914,
+          593,
+          929,
+          528,
+          921,
+          589,
+          745,
+          1059,
+          709,
+          601,
+          621,
+          452
+        ]
       },
-      "reply": "I'm sorry about that. We can fix this Wi-Fi issue. First, let's try a full network reset on your laptop. Can you tell me if the disconnects happen on battery power too?",
+      "reply": "I'm sorry about that. We'll get this sorted. Since restarting and your router both check out, this points to the laptop's Wi-Fi adapter. We can run a quick reset of the network driver now. Does that work for you?",
       "llm": {
-        "ttft_ms": 1352,
-        "total_ms": 1758,
+        "ttft_ms": 250,
+        "total_ms": 639,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
           "text": "I'm sorry about that.",
           "file": "audio/tts_live/case_02/v2_r1_0.mp3",
-          "dur_ms": 1404,
-          "tts_first_ms": 214,
-          "tts_total_ms": 438
+          "dur_ms": 1260,
+          "tts_first_ms": 253,
+          "tts_total_ms": 483
         },
         {
-          "text": "We can fix this Wi-Fi issue.",
+          "text": "We'll get this sorted.",
           "file": "audio/tts_live/case_02/v2_r1_1.mp3",
-          "dur_ms": 1548,
-          "tts_first_ms": 232,
-          "tts_total_ms": 496
+          "dur_ms": 1008,
+          "tts_first_ms": 245,
+          "tts_total_ms": 462
         },
         {
-          "text": "First, let's try a full network reset on your laptop.",
+          "text": "Since restarting and your router both check out, this points to the laptop's Wi-Fi adapter.",
           "file": "audio/tts_live/case_02/v2_r1_2.mp3",
-          "dur_ms": 3492,
-          "tts_first_ms": 327,
-          "tts_total_ms": 740
+          "dur_ms": 5580,
+          "tts_first_ms": 228,
+          "tts_total_ms": 746
         },
         {
-          "text": "Can you tell me if the disconnects happen on battery power too?",
+          "text": "We can run a quick reset of the network driver now.",
           "file": "audio/tts_live/case_02/v2_r1_3.mp3",
-          "dur_ms": 3060,
-          "tts_first_ms": 347,
-          "tts_total_ms": 634
+          "dur_ms": 2520,
+          "tts_first_ms": 224,
+          "tts_total_ms": 505
+        },
+        {
+          "text": "Does that work for you?",
+          "file": "audio/tts_live/case_02/v2_r1_4.mp3",
+          "dur_ms": 1008,
+          "tts_first_ms": 248,
+          "tts_total_ms": 462
         }
       ],
       "timing": {
         "v1": {
-          "first_audio_ms": 3266,
-          "effective_ms": 3266
+          "first_audio_ms": 0,
+          "effective_ms": 0
         },
         "v2": {
-          "first_audio_ms": 300,
-          "effective_ms": 3266,
-          "filler_ms": 300,
+          "first_audio_ms": 100,
+          "effective_ms": 705,
+          "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_en.mp3"
         }
       },
-      "wall_ms": 6338
+      "wall_ms": 30117
     },
     {
       "n": 2,
       "echo": {
-        "text": "So, you bought it about two months ago? Let me see what I can do.",
-        "file": "audio/tts_live/case_02/echo_r2.mp3",
-        "dur_ms": 3852,
-        "tts_first_ms": 299
+        "text": "You bought it about two months ago — right?",
+        "file": "audio/tts_live/echo_r2_v2.mp3",
+        "dur_ms": 1908,
+        "tts_first_ms": 272
       },
       "user_text_script": "I bought it about two months ago. I have restarted it many times and checked my router, but everything else on the network works fine.",
       "user_audio": {
         "file": "audio/tts/case_02/user_r2.mp3"
       },
       "asr": {
-        "text": "I bought it about two months ago. I have restarted it many times and checked my router, but everything else on the network works fine.",
-        "ms": 796,
-        "dur_ms": 7524
+        "text": "I bought it about two months ago. I have restarted it many times and checked. My router, but everything else. Network works fine.",
+        "ms": 248,
+        "dur_ms": 7560,
+        "source": "stream",
+        "mode": "stream",
+        "batch_ms": 934,
+        "chunks": 4,
+        "chunk_ms": 2000,
+        "chunk_ms_list": [
+          489,
+          620,
+          531,
+          497
+        ]
       },
-      "reply": "Understood. Since other devices work fine, the issue is likely the laptop's Wi-Fi adapter. We'll have you run a network reset first. Is the laptop still under warranty from that purchase?",
+      "reply": "Understood, that rules out your network. We'll reset the Wi-Fi adapter driver on the laptop. If that doesn't hold, we'll arrange a repair under warranty. Shall we try the reset now?",
       "llm": {
-        "ttft_ms": 1075,
-        "total_ms": 1497,
+        "ttft_ms": 538,
+        "total_ms": 1017,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "Understood.",
+          "text": "Understood, that rules out your network.",
           "file": "audio/tts_live/case_02/v2_r2_0.mp3",
-          "dur_ms": 936,
-          "tts_first_ms": 268,
-          "tts_total_ms": 461
+          "dur_ms": 2556,
+          "tts_first_ms": 255,
+          "tts_total_ms": 567
         },
         {
-          "text": "Since other devices work fine, the issue is likely the laptop's Wi-Fi adapter.",
+          "text": "We'll reset the Wi-Fi adapter driver on the laptop.",
           "file": "audio/tts_live/case_02/v2_r2_1.mp3",
-          "dur_ms": 4788,
-          "tts_first_ms": 313,
-          "tts_total_ms": 774
-        },
-        {
-          "text": "We'll have you run a network reset first.",
-          "file": "audio/tts_live/case_02/v2_r2_2.mp3",
-          "dur_ms": 2268,
-          "tts_first_ms": 258,
-          "tts_total_ms": 548
-        },
-        {
-          "text": "Is the laptop still under warranty from that purchase?",
-          "file": "audio/tts_live/case_02/v2_r2_3.mp3",
           "dur_ms": 2916,
-          "tts_first_ms": 258,
-          "tts_total_ms": 598
+          "tts_first_ms": 256,
+          "tts_total_ms": 526
+        },
+        {
+          "text": "If that doesn't hold, we'll arrange a repair under warranty.",
+          "file": "audio/tts_live/case_02/v2_r2_2.mp3",
+          "dur_ms": 2880,
+          "tts_first_ms": 213,
+          "tts_total_ms": 567
+        },
+        {
+          "text": "Shall we try the reset now?",
+          "file": "audio/tts_live/case_02/v2_r2_3.mp3",
+          "dur_ms": 1944,
+          "tts_first_ms": 200,
+          "tts_total_ms": 455
         }
       ],
       "timing": {
         "v1": {
-          "first_audio_ms": 2139,
-          "effective_ms": 2139
+          "first_audio_ms": 0,
+          "effective_ms": 0
         },
         "v2": {
-          "first_audio_ms": 300,
-          "effective_ms": 2139,
-          "filler_ms": 300,
+          "first_audio_ms": 100,
+          "effective_ms": 1041,
+          "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_en.mp3"
         }
       },
-      "wall_ms": 12963
+      "wall_ms": 11744
     },
     {
       "n": 3,
       "echo": {
-        "text": "Okay, so it happens in the living room, but when you sit next to the router? I'll look into it.",
-        "file": "audio/tts_live/case_02/echo_r3.mp3",
-        "dur_ms": 4644,
-        "tts_first_ms": 278
+        "text": "Got it — it happens in the living room.",
+        "file": "audio/tts_live/echo_r3_v2.mp3",
+        "dur_ms": 1656,
+        "tts_first_ms": 226
       },
       "user_text_script": "It happens in the living room, but when I sit next to the router it seems to stay connected longer.",
       "user_audio": {
         "file": "audio/tts/case_02/user_r3.mp3"
       },
       "asr": {
-        "text": "It happens in the living room, but when I sit next to the router, it seems to stay connected longer.",
-        "ms": 640,
-        "dur_ms": 5400
+        "text": "It happens in the living room, but When I sit next to the router, it seems. Stay connected longer.",
+        "ms": 242,
+        "dur_ms": 5436,
+        "source": "stream",
+        "mode": "stream",
+        "batch_ms": 523,
+        "chunks": 3,
+        "chunk_ms": 2000,
+        "chunk_ms_list": [
+          452,
+          583,
+          491
+        ]
       },
-      "reply": "Thanks, that helps. That points to a weak Wi-Fi signal or antenna issue. We'll arrange a diagnostic and repair under warranty. Can you confirm the laptop is still within the two-month warranty period?",
+      "reply": "That fits a weak signal or antenna issue. We'll still start with the driver reset, then check the adapter. Shall we go ahead with the reset now?",
       "llm": {
-        "ttft_ms": 1347,
-        "total_ms": 1752,
+        "ttft_ms": 535,
+        "total_ms": 946,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "Thanks, that helps.",
+          "text": "That fits a weak signal or antenna issue.",
           "file": "audio/tts_live/case_02/v2_r3_0.mp3",
-          "dur_ms": 1656,
-          "tts_first_ms": 298,
-          "tts_total_ms": 516
+          "dur_ms": 2196,
+          "tts_first_ms": 206,
+          "tts_total_ms": 487
         },
         {
-          "text": "That points to a weak Wi-Fi signal or antenna issue.",
+          "text": "We'll still start with the driver reset, then check the adapter.",
           "file": "audio/tts_live/case_02/v2_r3_1.mp3",
-          "dur_ms": 3564,
-          "tts_first_ms": 316,
-          "tts_total_ms": 699
-        },
-        {
-          "text": "We'll arrange a diagnostic and repair under warranty.",
-          "file": "audio/tts_live/case_02/v2_r3_2.mp3",
-          "dur_ms": 2916,
-          "tts_first_ms": 263,
-          "tts_total_ms": 604
-        },
-        {
-          "text": "Can you confirm the laptop is still within the two-month warranty period?",
-          "file": "audio/tts_live/case_02/v2_r3_3.mp3",
-          "dur_ms": 3420,
+          "dur_ms": 3240,
           "tts_first_ms": 266,
-          "tts_total_ms": 644
+          "tts_total_ms": 679
+        },
+        {
+          "text": "Shall we go ahead with the reset now?",
+          "file": "audio/tts_live/case_02/v2_r3_2.mp3",
+          "dur_ms": 1800,
+          "tts_first_ms": 237,
+          "tts_total_ms": 474
         }
       ],
       "timing": {
         "v1": {
-          "first_audio_ms": 2285,
-          "effective_ms": 2285
+          "first_audio_ms": 0,
+          "effective_ms": 0
         },
         "v2": {
-          "first_audio_ms": 300,
-          "effective_ms": 2285,
-          "filler_ms": 300,
+          "first_audio_ms": 100,
+          "effective_ms": 983,
+          "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_en.mp3"
         }
       },
-      "wall_ms": 13103
+      "wall_ms": 9074
     },
     {
       "n": 4,
       "echo": {
-        "text": "Understood. It is a dual band router from your building, so what do we want you to do now? I'll take a look.",
-        "file": "audio/tts_live/case_02/echo_r4.mp3",
-        "dur_ms": 6048,
-        "tts_first_ms": 289
+        "text": "It is a dual band router from your building?",
+        "file": "audio/tts_live/echo_r4_v2.mp3",
+        "dur_ms": 2160,
+        "tts_first_ms": 215
       },
       "user_text_script": "It is a dual-band router from my building. So what do you want me to do now?",
       "user_audio": {
         "file": "audio/tts/case_02/user_r4.mp3"
       },
       "asr": {
-        "text": "It is a dual band router from my building, so what do you want me to do now?",
-        "ms": 726,
-        "dur_ms": 4752
+        "text": "It is a dual band router from my building. So what do you want me to do? Ow.",
+        "ms": 235,
+        "dur_ms": 4788,
+        "source": "stream",
+        "mode": "stream",
+        "batch_ms": 677,
+        "chunks": 3,
+        "chunk_ms": 2000,
+        "chunk_ms_list": [
+          476,
+          525,
+          485
+        ]
       },
-      "reply": "Understood. We'll book a warranty repair for the Wi-Fi adapter. Please keep the laptop and charger ready for pickup. What's the best pickup address for you?",
+      "reply": "We'll have you forget the network and reconnect to the 5GHz band. Then we'll reset the adapter driver. Can you confirm your address and phone for the warranty record?",
       "llm": {
-        "ttft_ms": 1166,
-        "total_ms": 1542,
+        "ttft_ms": 800,
+        "total_ms": 1159,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "Understood.",
+          "text": "We'll have you forget the network and reconnect to the 5GHz band.",
           "file": "audio/tts_live/case_02/v2_r4_0.mp3",
-          "dur_ms": 1008,
-          "tts_first_ms": 271,
-          "tts_total_ms": 463
+          "dur_ms": 3924,
+          "tts_first_ms": 257,
+          "tts_total_ms": 650
         },
         {
-          "text": "We'll book a warranty repair for the Wi-Fi adapter.",
+          "text": "Then we'll reset the adapter driver.",
           "file": "audio/tts_live/case_02/v2_r4_1.mp3",
-          "dur_ms": 2844,
-          "tts_first_ms": 323,
-          "tts_total_ms": 644
+          "dur_ms": 2376,
+          "tts_first_ms": 233,
+          "tts_total_ms": 523
         },
         {
-          "text": "Please keep the laptop and charger ready for pickup.",
+          "text": "Can you confirm your address and phone for the warranty record?",
           "file": "audio/tts_live/case_02/v2_r4_2.mp3",
-          "dur_ms": 2268,
-          "tts_first_ms": 270,
-          "tts_total_ms": 552
-        },
-        {
-          "text": "What's the best pickup address for you?",
-          "file": "audio/tts_live/case_02/v2_r4_3.mp3",
-          "dur_ms": 1800,
-          "tts_first_ms": 248,
-          "tts_total_ms": 493
+          "dur_ms": 3096,
+          "tts_first_ms": 247,
+          "tts_total_ms": 571
         }
       ],
       "timing": {
         "v1": {
-          "first_audio_ms": 2163,
-          "effective_ms": 2163
+          "first_audio_ms": 0,
+          "effective_ms": 0
         },
         "v2": {
-          "first_audio_ms": 300,
-          "effective_ms": 2163,
-          "filler_ms": 300,
+          "first_audio_ms": 100,
+          "effective_ms": 1292,
+          "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_en.mp3"
         }
       },
-      "wall_ms": 16131
+      "wall_ms": 8637
     },
     {
       "n": 5,
       "echo": {
-        "text": "So — and if the driver update does not fix it, what happens then? Let me check.",
-        "file": "audio/tts_live/case_02/echo_r5.mp3",
-        "dur_ms": 4500,
-        "tts_first_ms": 286
+        "text": "And if the driver update does not fix it — right?",
+        "file": "audio/tts_live/echo_r5_v2.mp3",
+        "dur_ms": 2196,
+        "tts_first_ms": 307
       },
       "user_text_script": "And if the driver update does not fix it, what happens then?",
       "user_audio": {
         "file": "audio/tts/case_02/user_r5.mp3"
       },
       "asr": {
-        "text": "And if the driver update does not fix it, what happens then?",
-        "ms": 575,
-        "dur_ms": 3744
+        "text": "And if the driver update does not fix it. What happens then?",
+        "ms": 161,
+        "dur_ms": 3780,
+        "source": "stream",
+        "mode": "stream",
+        "batch_ms": 575,
+        "chunks": 2,
+        "chunk_ms": 2000,
+        "chunk_ms_list": [
+          582,
+          411
+        ]
       },
-      "reply": "Good question. If the driver update doesn't fix it, the repair covers the Wi-Fi adapter under warranty. There's no cost to you. What's the best pickup address for the service?",
+      "reply": "If it doesn't fix it, we'll book a warranty repair for the laptop. We'll confirm what's covered once we inspect it. Can you confirm your address and phone for the record?",
       "llm": {
-        "ttft_ms": 491,
-        "total_ms": 676,
+        "ttft_ms": 232,
+        "total_ms": 675,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "Good question.",
+          "text": "If it doesn't fix it, we'll book a warranty repair for the laptop.",
           "file": "audio/tts_live/case_02/v2_r5_0.mp3",
-          "dur_ms": 1296,
-          "tts_first_ms": 293,
-          "tts_total_ms": 524
+          "dur_ms": 3672,
+          "tts_first_ms": 264,
+          "tts_total_ms": 607
         },
         {
-          "text": "If the driver update doesn't fix it, the repair covers the Wi-Fi adapter under warranty.",
+          "text": "We'll confirm what's covered once we inspect it.",
           "file": "audio/tts_live/case_02/v2_r5_1.mp3",
-          "dur_ms": 4644,
-          "tts_first_ms": 243,
-          "tts_total_ms": 680
+          "dur_ms": 2556,
+          "tts_first_ms": 385,
+          "tts_total_ms": 666
         },
         {
-          "text": "There's no cost to you.",
+          "text": "Can you confirm your address and phone for the record?",
           "file": "audio/tts_live/case_02/v2_r5_2.mp3",
-          "dur_ms": 1152,
-          "tts_first_ms": 236,
-          "tts_total_ms": 406
-        },
-        {
-          "text": "What's the best pickup address for the service?",
-          "file": "audio/tts_live/case_02/v2_r5_3.mp3",
-          "dur_ms": 2592,
-          "tts_first_ms": 364,
-          "tts_total_ms": 695
+          "dur_ms": 2952,
+          "tts_first_ms": 238,
+          "tts_total_ms": 524
         }
       ],
       "timing": {
         "v1": {
-          "first_audio_ms": 1359,
-          "effective_ms": 1359
+          "first_audio_ms": 0,
+          "effective_ms": 0
         },
         "v2": {
-          "first_audio_ms": 300,
-          "effective_ms": 1359,
-          "filler_ms": 300,
+          "first_audio_ms": 100,
+          "effective_ms": 657,
+          "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_en.mp3"
         }
       },
-      "wall_ms": 15186
+      "wall_ms": 7055
     },
     {
       "n": 6,
       "echo": {
-        "text": "Okay, that is clear — right? Pulling that up now.",
-        "file": "audio/tts_live/case_02/echo_r6.mp3",
-        "dur_ms": 3384,
-        "tts_first_ms": 625
+        "text": "Got it — you will try the driver first.",
+        "file": "audio/tts_live/echo_r6_v2.mp3",
+        "dur_ms": 1872,
+        "tts_first_ms": 207
       },
       "user_text_script": "Okay, that is clear. I will try the driver first.",
       "user_audio": {
@@ -358,59 +404,71 @@
       },
       "asr": {
         "text": "Okay, that is clear. I will try the driver first.",
-        "ms": 563,
-        "dur_ms": 3744
+        "ms": 238,
+        "dur_ms": 3780,
+        "source": "stream",
+        "mode": "stream",
+        "batch_ms": 864,
+        "chunks": 2,
+        "chunk_ms": 2000,
+        "chunk_ms_list": [
+          655,
+          488
+        ]
       },
-      "reply": "Sounds good. We'll note the driver update as step one. If it fails, the warranty repair is ready. What's the best pickup address in case you need it?",
+      "reply": "Sounds good. Try the driver reset, then reconnect to the 5GHz band. If it still drops, we'll book the warranty repair. Is there anything else?",
       "llm": {
-        "ttft_ms": 852,
-        "total_ms": 1120,
+        "ttft_ms": 308,
+        "total_ms": 640,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
           "text": "Sounds good.",
           "file": "audio/tts_live/case_02/v2_r6_0.mp3",
-          "dur_ms": 1188,
-          "tts_first_ms": 497,
-          "tts_total_ms": 735
+          "dur_ms": 828,
+          "tts_first_ms": 202,
+          "tts_total_ms": 405
         },
         {
-          "text": "We'll note the driver update as step one.",
+          "text": "Try the driver reset, then reconnect to the 5GHz band.",
           "file": "audio/tts_live/case_02/v2_r6_1.mp3",
-          "dur_ms": 2196,
-          "tts_first_ms": 256,
-          "tts_total_ms": 517
+          "dur_ms": 4104,
+          "tts_first_ms": 215,
+          "tts_total_ms": 646
         },
         {
-          "text": "If it fails, the warranty repair is ready.",
+          "text": "If it still drops, we'll book the warranty repair.",
           "file": "audio/tts_live/case_02/v2_r6_2.mp3",
-          "dur_ms": 2592,
-          "tts_first_ms": 267,
-          "tts_total_ms": 587
+          "dur_ms": 2916,
+          "tts_first_ms": 243,
+          "tts_total_ms": 593
         },
         {
-          "text": "What's the best pickup address in case you need it?",
+          "text": "Is there anything else?",
           "file": "audio/tts_live/case_02/v2_r6_3.mp3",
-          "dur_ms": 2700,
-          "tts_first_ms": 241,
-          "tts_total_ms": 585
+          "dur_ms": 1656,
+          "tts_first_ms": 224,
+          "tts_total_ms": 462
         }
       ],
       "timing": {
         "v1": {
-          "first_audio_ms": 1912,
-          "effective_ms": 1912
+          "first_audio_ms": 0,
+          "effective_ms": 0
         },
         "v2": {
-          "first_audio_ms": 300,
-          "effective_ms": 1912,
-          "filler_ms": 300,
+          "first_audio_ms": 100,
+          "effective_ms": 748,
+          "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_en.mp3"
         }
       },
-      "wall_ms": 14796
+      "wall_ms": 7875
     }
   ],
-  "generated_at": "2026-12-10 08:01:57"
+  "asr_mode": "stream",
+  "chunk_ms": 2000,
+  "lead_ms": 250,
+  "generated_at": "2026-12-12 17:50:42"
 }

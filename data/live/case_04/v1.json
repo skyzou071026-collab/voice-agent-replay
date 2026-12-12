@@ -5,8 +5,8 @@
   "asr_model": "asr-1.0",
   "filler": {
     "file": "audio/tts_live/filler_en.mp3",
-    "dur_ms": 2052,
-    "text": "that — right? Pulling that up now."
+    "dur_ms": 360,
+    "text": "Right."
   },
   "rounds": [
     {

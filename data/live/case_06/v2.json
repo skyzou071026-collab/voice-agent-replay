@@ -5,405 +5,418 @@
   "asr_model": "asr-1.0",
   "filler": {
     "file": "audio/tts_live/filler_zh.mp3",
-    "dur_ms": 4392,
-    "text": "好的，that，我看一下。"
+    "dur_ms": 360,
+    "text": "好的。"
   },
   "rounds": [
     {
       "n": 1,
       "echo": {
-        "text": "确认一下，您要投诉，您姓王，洗衣机昨天刚送到，一开机就不对劲？",
-        "file": "audio/tts_live/case_06/echo_r1.mp3",
-        "dur_ms": 6588,
-        "tts_first_ms": 325
+        "text": "您要投诉，您姓王，对吗？",
+        "file": "audio/tts_live/echo_r1_v2.mp3",
+        "dur_ms": 2628,
+        "tts_first_ms": 249
       },
       "user_text_script": "我要投诉。我姓王，洗衣机昨天刚送到，一开机就不对劲。",
       "user_audio": {
         "file": "audio/tts/case_06/user_r1.mp3"
       },
       "asr": {
-        "text": "我要投诉，我姓王，洗衣机昨天刚送到，一开机就不对劲。",
-        "ms": 725,
-        "dur_ms": 5328
+        "text": "我要投诉，我姓王。 洗衣机昨天刚送到。 开机就不对劲",
+        "ms": 234,
+        "dur_ms": 5364,
+        "source": "stream",
+        "mode": "stream",
+        "batch_ms": 628,
+        "chunks": 3,
+        "chunk_ms": 2000,
+        "chunk_ms_list": [
+          585,
+          545,
+          483
+        ]
       },
-      "reply": "您好，很抱歉给您带来不便。洗衣机一开机就不对劲，我们马上帮您处理。请问具体是什么现象，比如不转、异响还是漏水？",
+      "reply": "/女士您好，很抱歉给您带来不便。请问您的订单号是多少？",
       "llm": {
-        "ttft_ms": 714,
-        "total_ms": 950,
+        "ttft_ms": 499,
+        "total_ms": 713,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "您好，很抱歉给您带来不便。",
+          "text": "/女士您好，很抱歉给您带来不便。",
           "file": "audio/tts_live/case_06/v2_r1_0.mp3",
-          "dur_ms": 2520,
-          "tts_first_ms": 336,
-          "tts_total_ms": 625
+          "dur_ms": 2916,
+          "tts_first_ms": 240,
+          "tts_total_ms": 537
         },
         {
-          "text": "洗衣机一开机就不对劲，我们马上帮您处理。",
+          "text": "请问您的订单号是多少？",
           "file": "audio/tts_live/case_06/v2_r1_1.mp3",
-          "dur_ms": 3240,
-          "tts_first_ms": 341,
-          "tts_total_ms": 701
-        },
-        {
-          "text": "请问具体是什么现象，比如不转、异响还是漏水？",
-          "file": "audio/tts_live/case_06/v2_r1_2.mp3",
-          "dur_ms": 4680,
-          "tts_first_ms": 330,
-          "tts_total_ms": 767
+          "dur_ms": 1908,
+          "tts_first_ms": 258,
+          "tts_total_ms": 494
         }
       ],
       "timing": {
         "v1": {
-          "first_audio_ms": 1775,
-          "effective_ms": 1775
+          "first_audio_ms": 0,
+          "effective_ms": 0
         },
         "v2": {
-          "first_audio_ms": 300,
-          "effective_ms": 1775,
-          "filler_ms": 300,
+          "first_audio_ms": 100,
+          "effective_ms": 973,
+          "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_zh.mp3"
         }
       },
-      "wall_ms": 12184
+      "wall_ms": 12811
     },
     {
       "n": 2,
       "echo": {
-        "text": "订单号是八零零幺二三，型号Washer九零零零，我确认一下，马上帮您查。",
-        "file": "audio/tts_live/case_06/echo_r2.mp3",
-        "dur_ms": 7560,
-        "tts_first_ms": 555
+        "text": "好的，订单号是八零零幺。",
+        "file": "audio/tts_live/echo_r2_v2.mp3",
+        "dur_ms": 2556,
+        "tts_first_ms": 222
       },
       "user_text_script": "订单号是 800123，型号 WASHER-9000。脱水的时候声音特别大，整个机器都在抖。",
       "user_audio": {
         "file": "audio/tts/case_06/user_r2.mp3"
       },
       "asr": {
-        "text": "订单号是八零零幺二三，型号Washer九零零零，脱水的时候声音特别大，整个机器都在抖。",
-        "ms": 1002,
-        "dur_ms": 10152
+        "text": "订单号是八零零幺。 三型号 八二九零零零 脱水的时候声音特别。 啊，整个机器都在抖。",
+        "ms": 208,
+        "dur_ms": 10188,
+        "source": "stream",
+        "mode": "stream",
+        "batch_ms": 828,
+        "chunks": 5,
+        "chunk_ms": 2000,
+        "chunk_ms_list": [
+          608,
+          484,
+          1006,
+          692,
+          565
+        ]
       },
-      "reply": "抱歉让您遇到这个问题。脱水时声音大、机器抖动，通常是运输螺栓没拆或放置不平。请问洗衣机现在放的位置地面平不平？",
+      "reply": "感谢您提供信息。您反馈的是脱水时噪音大、整机抖动，这属于安装或平衡问题。请问这个情况是每次脱水都出现吗？",
       "llm": {
-        "ttft_ms": 278,
-        "total_ms": 647,
+        "ttft_ms": 480,
+        "total_ms": 849,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "抱歉让您遇到这个问题。",
+          "text": "感谢您提供信息。",
           "file": "audio/tts_live/case_06/v2_r2_0.mp3",
-          "dur_ms": 1944,
-          "tts_first_ms": 278,
-          "tts_total_ms": 554
+          "dur_ms": 1728,
+          "tts_first_ms": 224,
+          "tts_total_ms": 462
         },
         {
-          "text": "脱水时声音大、机器抖动，通常是运输螺栓没拆或放置不平。",
+          "text": "您反馈的是脱水时噪音大、整机抖动",
           "file": "audio/tts_live/case_06/v2_r2_1.mp3",
-          "dur_ms": 5832,
-          "tts_first_ms": 256,
-          "tts_total_ms": 794
+          "dur_ms": 3744,
+          "tts_first_ms": 284,
+          "tts_total_ms": 639
         },
         {
-          "text": "请问洗衣机现在放的位置地面平不平？",
+          "text": "这属于安装或平衡问题。",
           "file": "audio/tts_live/case_06/v2_r2_2.mp3",
-          "dur_ms": 3096,
-          "tts_first_ms": 273,
-          "tts_total_ms": 794
+          "dur_ms": 2232,
+          "tts_first_ms": 217,
+          "tts_total_ms": 511
+        },
+        {
+          "text": "请问这个情况是每次脱水都出现吗？",
+          "file": "audio/tts_live/case_06/v2_r2_3.mp3",
+          "dur_ms": 3276,
+          "tts_first_ms": 243,
+          "tts_total_ms": 617
         }
       ],
       "timing": {
         "v1": {
-          "first_audio_ms": 1558,
-          "effective_ms": 1558
+          "first_audio_ms": 0,
+          "effective_ms": 0
         },
         "v2": {
-          "first_audio_ms": 300,
-          "effective_ms": 1558,
-          "filler_ms": 300,
+          "first_audio_ms": 100,
+          "effective_ms": 912,
+          "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_zh.mp3"
         }
       },
-      "wall_ms": 10970
+      "wall_ms": 14238
     },
     {
       "n": 3,
       "echo": {
-        "text": "您试过把地脚调平了，还是没有用，对吗？我这就查。",
-        "file": "audio/tts_live/case_06/echo_r3.mp3",
-        "dur_ms": 4212,
-        "tts_first_ms": 287
+        "text": "您试过把地脚调平了？",
+        "file": "audio/tts_live/echo_r3_v2.mp3",
+        "dur_ms": 2052,
+        "tts_first_ms": 197
       },
       "user_text_script": "我试过把地脚调平了，还是没有用，而且现在机器已经不敢用了。",
       "user_audio": {
         "file": "audio/tts/case_06/user_r3.mp3"
       },
       "asr": {
-        "text": "我试过把地脚调平了，还是没有用，而且现在机器已经不敢用了。",
-        "ms": 648,
-        "dur_ms": 5580
+        "text": "我试过把地脚调平了。 还是没有用，而且现在。 机器已经不敢用了。",
+        "ms": 219,
+        "dur_ms": 5616,
+        "source": "stream",
+        "mode": "stream",
+        "batch_ms": 574,
+        "chunks": 3,
+        "chunk_ms": 2000,
+        "chunk_ms_list": [
+          943,
+          652,
+          468
+        ]
       },
-      "reply": "明白，调平后仍抖动，我们按故障机处理。请先停用，我们安排上门检测。请问您希望师傅哪天上门？",
+      "reply": "明白，调平后仍抖动，说明可能是机器本身问题。我们为您安排换货，送新机时同时拉走旧机。请问您同意这个方案吗？",
       "llm": {
-        "ttft_ms": 352,
-        "total_ms": 683,
+        "ttft_ms": 538,
+        "total_ms": 902,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "明白，调平后仍抖动，我们按故障机处理。",
+          "text": "明白，调平后仍抖动，说明可能是机器本身问题。",
           "file": "audio/tts_live/case_06/v2_r3_0.mp3",
-          "dur_ms": 4104,
-          "tts_first_ms": 305,
-          "tts_total_ms": 693
+          "dur_ms": 4320,
+          "tts_first_ms": 257,
+          "tts_total_ms": 659
         },
         {
-          "text": "请先停用，我们安排上门检测。",
+          "text": "我们为您安排换货，送新机时同时拉走旧机。",
           "file": "audio/tts_live/case_06/v2_r3_1.mp3",
-          "dur_ms": 2844,
-          "tts_first_ms": 265,
-          "tts_total_ms": 581
+          "dur_ms": 4068,
+          "tts_first_ms": 264,
+          "tts_total_ms": 649
         },
         {
-          "text": "请问您希望师傅哪天上门？",
+          "text": "请问您同意这个方案吗？",
           "file": "audio/tts_live/case_06/v2_r3_2.mp3",
-          "dur_ms": 2952,
-          "tts_first_ms": 274,
-          "tts_total_ms": 598
+          "dur_ms": 2376,
+          "tts_first_ms": 308,
+          "tts_total_ms": 564
         }
       ],
       "timing": {
         "v1": {
-          "first_audio_ms": 1305,
-          "effective_ms": 1305
+          "first_audio_ms": 0,
+          "effective_ms": 0
         },
         "v2": {
-          "first_audio_ms": 300,
-          "effective_ms": 1305,
-          "filler_ms": 300,
+          "first_audio_ms": 100,
+          "effective_ms": 1014,
+          "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_zh.mp3"
         }
       },
-      "wall_ms": 11657
+      "wall_ms": 15971
     },
     {
       "n": 4,
       "echo": {
-        "text": "我们打算怎么处理，是吧？我马上查。",
-        "file": "audio/tts_live/case_06/echo_r4.mp3",
-        "dur_ms": 3168,
-        "tts_first_ms": 280
+        "text": "我们打算怎么处理，对吗？",
+        "file": "audio/tts_live/echo_r4_v2.mp3",
+        "dur_ms": 2052,
+        "tts_first_ms": 288
       },
       "user_text_script": "你们打算怎么处理？我要换一台。",
       "user_audio": {
         "file": "audio/tts/case_06/user_r4.mp3"
       },
       "asr": {
-        "text": "你们打算怎么处理？我要换一台。",
-        "ms": 542,
-        "dur_ms": 3384
+        "text": "你们打算怎么处理？ 我要换一台",
+        "ms": 172,
+        "dur_ms": 3420,
+        "source": "stream",
+        "mode": "stream",
+        "batch_ms": 506,
+        "chunks": 2,
+        "chunk_ms": 2000,
+        "chunk_ms_list": [
+          461,
+          421
+        ]
       },
-      "reply": "理解您想换机。我们按故障机走换新流程。先安排师傅上门检测确认故障，检测单出来即可换新。请问您希望哪天上门？",
+      "reply": "我们为您换一台新机，送新机时同时拉走旧机。请问您同意这个条件吗？",
       "llm": {
-        "ttft_ms": 208,
-        "total_ms": 598,
+        "ttft_ms": 468,
+        "total_ms": 666,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "理解您想换机。",
+          "text": "我们为您换一台新机，送新机时同时拉走旧机。",
           "file": "audio/tts_live/case_06/v2_r4_0.mp3",
-          "dur_ms": 1476,
-          "tts_first_ms": 290,
-          "tts_total_ms": 557
+          "dur_ms": 4428,
+          "tts_first_ms": 280,
+          "tts_total_ms": 663
         },
         {
-          "text": "我们按故障机走换新流程。",
+          "text": "请问您同意这个条件吗？",
           "file": "audio/tts_live/case_06/v2_r4_1.mp3",
-          "dur_ms": 2412,
-          "tts_first_ms": 263,
-          "tts_total_ms": 568
-        },
-        {
-          "text": "先安排师傅上门检测确认故障",
-          "file": "audio/tts_live/case_06/v2_r4_2.mp3",
-          "dur_ms": 2880,
-          "tts_first_ms": 322,
-          "tts_total_ms": 616
-        },
-        {
-          "text": "检测单出来即可换新。",
-          "file": "audio/tts_live/case_06/v2_r4_3.mp3",
-          "dur_ms": 2124,
-          "tts_first_ms": 337,
-          "tts_total_ms": 588
-        },
-        {
-          "text": "请问您希望哪天上门？",
-          "file": "audio/tts_live/case_06/v2_r4_4.mp3",
-          "dur_ms": 2448,
-          "tts_first_ms": 362,
-          "tts_total_ms": 636
+          "dur_ms": 1872,
+          "tts_first_ms": 250,
+          "tts_total_ms": 517
         }
       ],
       "timing": {
         "v1": {
-          "first_audio_ms": 1040,
-          "effective_ms": 1040
+          "first_audio_ms": 0,
+          "effective_ms": 0
         },
         "v2": {
-          "first_audio_ms": 300,
-          "effective_ms": 1040,
-          "filler_ms": 300,
+          "first_audio_ms": 100,
+          "effective_ms": 920,
+          "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_zh.mp3"
         }
       },
-      "wall_ms": 20088
+      "wall_ms": 7555
     },
     {
       "n": 5,
       "echo": {
-        "text": "好，换的话多久能到，我这就处理。",
-        "file": "audio/tts_live/case_06/echo_r5.mp3",
-        "dur_ms": 3348,
-        "tts_first_ms": 305
+        "text": "好的，换的话，多久能到。",
+        "file": "audio/tts_live/echo_r5_v2.mp3",
+        "dur_ms": 2340,
+        "tts_first_ms": 248
       },
       "user_text_script": "换的话多久能到？上门费谁出？",
       "user_audio": {
         "file": "audio/tts/case_06/user_r5.mp3"
       },
       "asr": {
-        "text": "换的话多久能到？上门费谁出？",
-        "ms": 552,
-        "dur_ms": 3168
+        "text": "换的话，多久能到？ 那门费谁出",
+        "ms": 275,
+        "dur_ms": 3204,
+        "source": "stream",
+        "mode": "stream",
+        "batch_ms": 535,
+        "chunks": 2,
+        "chunk_ms": 2000,
+        "chunk_ms_list": [
+          907,
+          525
+        ]
       },
-      "reply": "检测确认是质量问题，上门费我们承担。换新机在检测单确认后三到五个工作日送达。请问您希望哪天上门检测？",
+      "reply": "换货不收取任何费用。具体到货时间我们核实后告诉您。请问您同意送新机同时拉走旧机吗？",
       "llm": {
-        "ttft_ms": 367,
-        "total_ms": 626,
+        "ttft_ms": 517,
+        "total_ms": 892,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "检测确认是质量问题，上门费我们承担。",
+          "text": "换货不收取任何费用。",
           "file": "audio/tts_live/case_06/v2_r5_0.mp3",
-          "dur_ms": 3384,
-          "tts_first_ms": 290,
-          "tts_total_ms": 694
-        },
-        {
-          "text": "换新机在检测单确认后三到五个工作日送达。",
-          "file": "audio/tts_live/case_06/v2_r5_1.mp3",
-          "dur_ms": 4428,
-          "tts_first_ms": 260,
-          "tts_total_ms": 888
-        },
-        {
-          "text": "请问您希望哪天上门检测？",
-          "file": "audio/tts_live/case_06/v2_r5_2.mp3",
-          "dur_ms": 2448,
+          "dur_ms": 1908,
           "tts_first_ms": 291,
-          "tts_total_ms": 622
+          "tts_total_ms": 581
+        },
+        {
+          "text": "具体到货时间我们核实后告诉您。",
+          "file": "audio/tts_live/case_06/v2_r5_1.mp3",
+          "dur_ms": 3060,
+          "tts_first_ms": 264,
+          "tts_total_ms": 572
+        },
+        {
+          "text": "请问您同意送新机同时拉走旧机吗？",
+          "file": "audio/tts_live/case_06/v2_r5_2.mp3",
+          "dur_ms": 3024,
+          "tts_first_ms": 285,
+          "tts_total_ms": 593
         }
       ],
       "timing": {
         "v1": {
-          "first_audio_ms": 1209,
-          "effective_ms": 1209
+          "first_audio_ms": 0,
+          "effective_ms": 0
         },
         "v2": {
-          "first_audio_ms": 300,
-          "effective_ms": 1209,
-          "filler_ms": 300,
+          "first_audio_ms": 100,
+          "effective_ms": 1083,
+          "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_zh.mp3"
         }
       },
-      "wall_ms": 10364
+      "wall_ms": 16249
     },
     {
       "n": 6,
       "echo": {
-        "text": "好的，那就这样，我看一下。",
-        "file": "audio/tts_live/case_06/echo_r6.mp3",
-        "dur_ms": 2916,
-        "tts_first_ms": 242
+        "text": "那就这样？",
+        "file": "audio/tts_live/echo_r6_v2.mp3",
+        "dur_ms": 1116,
+        "tts_first_ms": 291
       },
       "user_text_script": "好的，那就这样，谢谢。",
       "user_audio": {
         "file": "audio/tts/case_06/user_r6.mp3"
       },
       "asr": {
-        "text": "好的，那就这样。谢谢。",
-        "ms": 556,
-        "dur_ms": 2520
+        "text": "好的，那就这样。 谢谢",
+        "ms": 602,
+        "dur_ms": 2556,
+        "source": "stream",
+        "mode": "stream",
+        "batch_ms": 544,
+        "chunks": 2,
+        "chunk_ms": 2000,
+        "chunk_ms_list": [
+          469,
+          852
+        ]
       },
-      "reply": "最后跟您确认一下。订单号八零零幺二三，型号Washer九零零零。方案是上门检测确认故障后换新机。检测后三到五个工作日送达，质量问题上门费我们承担。工单号稍后短信发给您。请问还有其他问题吗？",
+      "reply": "好的，我们为您安排换货。请确认一下收货地址和联系电话。",
       "llm": {
-        "ttft_ms": 330,
-        "total_ms": 732,
+        "ttft_ms": 421,
+        "total_ms": 568,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "最后跟您确认一下。",
+          "text": "好的，我们为您安排换货。",
           "file": "audio/tts_live/case_06/v2_r6_0.mp3",
-          "dur_ms": 2052,
-          "tts_first_ms": 364,
-          "tts_total_ms": 622
+          "dur_ms": 2268,
+          "tts_first_ms": 242,
+          "tts_total_ms": 499
         },
         {
-          "text": "订单号八零零幺二三，型号Washer九零零零。",
+          "text": "请确认一下收货地址和联系电话。",
           "file": "audio/tts_live/case_06/v2_r6_1.mp3",
-          "dur_ms": 4896,
-          "tts_first_ms": 298,
-          "tts_total_ms": 727
-        },
-        {
-          "text": "方案是上门检测确认故障后换新机。",
-          "file": "audio/tts_live/case_06/v2_r6_2.mp3",
-          "dur_ms": 3852,
-          "tts_first_ms": 424,
-          "tts_total_ms": 832
-        },
-        {
-          "text": "检测后三到五个工作日送达，质量问题上门费我们承担。",
-          "file": "audio/tts_live/case_06/v2_r6_3.mp3",
-          "dur_ms": 4644,
-          "tts_first_ms": 374,
-          "tts_total_ms": 826
-        },
-        {
-          "text": "工单号稍后短信发给您。",
-          "file": "audio/tts_live/case_06/v2_r6_4.mp3",
-          "dur_ms": 2124,
-          "tts_first_ms": 438,
-          "tts_total_ms": 781
-        },
-        {
-          "text": "请问还有其他问题吗？",
-          "file": "audio/tts_live/case_06/v2_r6_5.mp3",
-          "dur_ms": 1836,
-          "tts_first_ms": 714,
-          "tts_total_ms": 921
+          "dur_ms": 2916,
+          "tts_first_ms": 263,
+          "tts_total_ms": 584
         }
       ],
       "timing": {
         "v1": {
-          "first_audio_ms": 1250,
-          "effective_ms": 1250
+          "first_audio_ms": 0,
+          "effective_ms": 0
         },
         "v2": {
-          "first_audio_ms": 300,
-          "effective_ms": 1250,
-          "filler_ms": 300,
+          "first_audio_ms": 100,
+          "effective_ms": 1265,
+          "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_zh.mp3"
         }
       },
-      "wall_ms": 21057
+      "wall_ms": 10262
     }
   ],
-  "generated_at": "2026-12-10 08:03:23"
+  "asr_mode": "stream",
+  "chunk_ms": 2000,
+  "lead_ms": 250,
+  "generated_at": "2026-12-12 17:56:00"
 }

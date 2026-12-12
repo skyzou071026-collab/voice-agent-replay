@@ -1,0 +1,395 @@
+{
+  "case_id": "case_01",
+  "version": "v2",
+  "model": "deepseek-chat",
+  "asr_model": "asr-1.0",
+  "filler": {
+    "file": "audio/tts_live/filler_en.mp3",
+    "dur_ms": 2052,
+    "text": "that — right? Pulling that up now."
+  },
+  "rounds": [
+    {
+      "n": 1,
+      "echo": {
+        "text": "Understood. Extremely dissatisfied with your recent order? I'll take a look.",
+        "file": "audio/tts_live/case_01/echo_r1.mp3",
+        "dur_ms": 4572,
+        "tts_first_ms": 319
+      },
+      "user_text_script": "I am extremely dissatisfied with my recent order. My name is John Davis, and the refrigerator I ordered arrived yesterday and it is damaged.",
+      "user_audio": {
+        "file": "audio/call_recording_02.wav"
+      },
+      "asr": {
+        "text": "I am extremely dissatisfied with my recent order. I am John Davis and I am calling about order number one two three four five six. The FR forty four oh one refrigerator arrived yesterday and it's damaged. There is a huge dent on the side and it's not cooling properly. I want to know what you are going to do about this. I demand the replacement and I want it delivered as soon as possible. I've been without a working refrigerator for two days now.",
+        "ms": 1532,
+        "dur_ms": 25450
+      },
+      "reply": "I'm sorry about that. We'll replace the damaged FR-4401 refrigerator. We can arrange delivery within two business days at no cost. Would that timing work for you?",
+      "llm": {
+        "ttft_ms": 1631,
+        "total_ms": 1963,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "I'm sorry about that.",
+          "file": "audio/tts_live/case_01/v2_r1_0.mp3",
+          "dur_ms": 1512,
+          "tts_first_ms": 359,
+          "tts_total_ms": 537
+        },
+        {
+          "text": "We'll replace the damaged FR-4401 refrigerator.",
+          "file": "audio/tts_live/case_01/v2_r1_1.mp3",
+          "dur_ms": 3960,
+          "tts_first_ms": 332,
+          "tts_total_ms": 671
+        },
+        {
+          "text": "We can arrange delivery within two business days at no cost.",
+          "file": "audio/tts_live/case_01/v2_r1_2.mp3",
+          "dur_ms": 3672,
+          "tts_first_ms": 304,
+          "tts_total_ms": 644
+        },
+        {
+          "text": "Would that timing work for you?",
+          "file": "audio/tts_live/case_01/v2_r1_3.mp3",
+          "dur_ms": 1440,
+          "tts_first_ms": 322,
+          "tts_total_ms": 544
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 3522,
+          "effective_ms": 3522
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 3522,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 6776
+    },
+    {
+      "n": 2,
+      "echo": {
+        "text": "So — the order number is one two three four five six? Let me check.",
+        "file": "audio/tts_live/case_01/echo_r2.mp3",
+        "dur_ms": 5436,
+        "tts_first_ms": 361
+      },
+      "user_text_script": "The order number is 123456. It is the FR-4401, and there is a huge dent on the side. It is not cooling properly either.",
+      "user_audio": {
+        "file": "audio/tts/case_01/user_r2.mp3"
+      },
+      "asr": {
+        "text": "The order number is one two three four five six. It is the FR four four zero one, and there is a huge dent on the side. It is not cooling properly either.",
+        "ms": 737,
+        "dur_ms": 10440
+      },
+      "reply": "Understood. We'll ship a replacement FR-4401 within two business days, free of charge. We'll also collect the damaged unit at the same time. Does that work for you?",
+      "llm": {
+        "ttft_ms": 966,
+        "total_ms": 1311,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "Understood.",
+          "file": "audio/tts_live/case_01/v2_r2_0.mp3",
+          "dur_ms": 900,
+          "tts_first_ms": 539,
+          "tts_total_ms": 734
+        },
+        {
+          "text": "We'll ship a replacement FR-4401 within two business days, free of charge.",
+          "file": "audio/tts_live/case_01/v2_r2_1.mp3",
+          "dur_ms": 6300,
+          "tts_first_ms": 250,
+          "tts_total_ms": 806
+        },
+        {
+          "text": "We'll also collect the damaged unit at the same time.",
+          "file": "audio/tts_live/case_01/v2_r2_2.mp3",
+          "dur_ms": 2772,
+          "tts_first_ms": 338,
+          "tts_total_ms": 674
+        },
+        {
+          "text": "Does that work for you?",
+          "file": "audio/tts_live/case_01/v2_r2_3.mp3",
+          "dur_ms": 1404,
+          "tts_first_ms": 343,
+          "tts_total_ms": 569
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 2242,
+          "effective_ms": 2242
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 2242,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 5747
+    },
+    {
+      "n": 3,
+      "echo": {
+        "text": "You found it right after the delivery team left — right? Pulling that up now.",
+        "file": "audio/tts_live/case_01/echo_r3.mp3",
+        "dur_ms": 4068,
+        "tts_first_ms": 454
+      },
+      "user_text_script": "I found it right after the delivery team left. I have been without a working fridge for two days now, and the food is spoiling.",
+      "user_audio": {
+        "file": "audio/tts/case_01/user_r3.mp3"
+      },
+      "asr": {
+        "text": "I found it right after the delivery team left. I have been without a working fridge for two days now, and the food is spoiling.",
+        "ms": 767,
+        "dur_ms": 6804
+      },
+      "reply": "We're sorry about the spoiled food. We'll cover up to one hundred dollars for food loss with a receipt. The replacement arrives within two business days, free of charge. Can you email us the receipt?",
+      "llm": {
+        "ttft_ms": 1781,
+        "total_ms": 2218,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "We're sorry about the spoiled food.",
+          "file": "audio/tts_live/case_01/v2_r3_0.mp3",
+          "dur_ms": 2052,
+          "tts_first_ms": 271,
+          "tts_total_ms": 562
+        },
+        {
+          "text": "We'll cover up to one hundred dollars for food loss with a receipt.",
+          "file": "audio/tts_live/case_01/v2_r3_1.mp3",
+          "dur_ms": 3132,
+          "tts_first_ms": 285,
+          "tts_total_ms": 643
+        },
+        {
+          "text": "The replacement arrives within two business days, free of charge.",
+          "file": "audio/tts_live/case_01/v2_r3_2.mp3",
+          "dur_ms": 3528,
+          "tts_first_ms": 422,
+          "tts_total_ms": 887
+        },
+        {
+          "text": "Can you email us the receipt?",
+          "file": "audio/tts_live/case_01/v2_r3_3.mp3",
+          "dur_ms": 1512,
+          "tts_first_ms": 223,
+          "tts_total_ms": 451
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 2819,
+          "effective_ms": 2819
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 2819,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 6420
+    },
+    {
+      "n": 4,
+      "echo": {
+        "text": "Right — you demand a replacement and you want it delivered as soon as possible. Bear with me.",
+        "file": "audio/tts_live/case_01/echo_r4.mp3",
+        "dur_ms": 4464,
+        "tts_first_ms": 240
+      },
+      "user_text_script": "I demand a replacement, and I want it delivered as soon as possible.",
+      "user_audio": {
+        "file": "audio/tts/case_01/user_r4.mp3"
+      },
+      "asr": {
+        "text": "I demand a replacement and I want it delivered as soon as possible.",
+        "ms": 933,
+        "dur_ms": 3672
+      },
+      "reply": "We've scheduled the replacement FR-4401 for delivery within two business days, free of charge. We'll collect the damaged unit then. Is there anything else?",
+      "llm": {
+        "ttft_ms": 2928,
+        "total_ms": 3352,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "We've scheduled the replacement FR-4401 for delivery within two business days, free of charge.",
+          "file": "audio/tts_live/case_01/v2_r4_0.mp3",
+          "dur_ms": 7632,
+          "tts_first_ms": 236,
+          "tts_total_ms": 863
+        },
+        {
+          "text": "We'll collect the damaged unit then.",
+          "file": "audio/tts_live/case_01/v2_r4_1.mp3",
+          "dur_ms": 1800,
+          "tts_first_ms": 307,
+          "tts_total_ms": 536
+        },
+        {
+          "text": "Is there anything else?",
+          "file": "audio/tts_live/case_01/v2_r4_2.mp3",
+          "dur_ms": 1152,
+          "tts_first_ms": 270,
+          "tts_total_ms": 458
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 4097,
+          "effective_ms": 4097
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 4097,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 6775
+    },
+    {
+      "n": 5,
+      "echo": {
+        "text": "Got it — how fast can we actually get it here, and who pays for the return. Give me a second.",
+        "file": "audio/tts_live/case_01/echo_r5.mp3",
+        "dur_ms": 4968,
+        "tts_first_ms": 223
+      },
+      "user_text_script": "How fast can you actually get it here? And who pays for the return?",
+      "user_audio": {
+        "file": "audio/tts/case_01/user_r5.mp3"
+      },
+      "asr": {
+        "text": "How fast can you actually get it here, and who pays for the return?",
+        "ms": 587,
+        "dur_ms": 4284
+      },
+      "reply": "We can deliver within two business days, and the return is free. We'll collect the damaged unit when we drop off the new one.",
+      "llm": {
+        "ttft_ms": 1281,
+        "total_ms": 1672,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "We can deliver within two business days, and the return is free.",
+          "file": "audio/tts_live/case_01/v2_r5_0.mp3",
+          "dur_ms": 3996,
+          "tts_first_ms": 266,
+          "tts_total_ms": 631
+        },
+        {
+          "text": "We'll collect the damaged unit when we drop off the new one.",
+          "file": "audio/tts_live/case_01/v2_r5_1.mp3",
+          "dur_ms": 2556,
+          "tts_first_ms": 225,
+          "tts_total_ms": 541
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 2134,
+          "effective_ms": 2134
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 2134,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 4053
+    },
+    {
+      "n": 6,
+      "echo": {
+        "text": "Let me make sure — all right, that works for me?",
+        "file": "audio/tts_live/case_01/echo_r6.mp3",
+        "dur_ms": 2412,
+        "tts_first_ms": 245
+      },
+      "user_text_script": "Alright, that works for me. Nothing else.",
+      "user_audio": {
+        "file": "audio/tts/case_01/user_r6.mp3"
+      },
+      "asr": {
+        "text": "All right, that works for me. Nothing else.",
+        "ms": 568,
+        "dur_ms": 2016
+      },
+      "reply": "Thanks for confirming. To recap: order 123456, FR-4401 refrigerator, replacement with free delivery and free return pickup within two business days, plus up to $100 food loss with receipt. Your ticket number is 78901. Anything else?",
+      "llm": {
+        "ttft_ms": 1452,
+        "total_ms": 1891,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "Thanks for confirming.",
+          "file": "audio/tts_live/case_01/v2_r6_0.mp3",
+          "dur_ms": 1008,
+          "tts_first_ms": 344,
+          "tts_total_ms": 514
+        },
+        {
+          "text": "To recap: order 123456, FR-4401 refrigerator, replacement with free delivery and free return pickup within two business days, plus up to $100 food loss with receipt.",
+          "file": "audio/tts_live/case_01/v2_r6_1.mp3",
+          "dur_ms": 14400,
+          "tts_first_ms": 304,
+          "tts_total_ms": 1468
+        },
+        {
+          "text": "Your ticket number is 78901.",
+          "file": "audio/tts_live/case_01/v2_r6_2.mp3",
+          "dur_ms": 3096,
+          "tts_first_ms": 280,
+          "tts_total_ms": 643
+        },
+        {
+          "text": "Anything else?",
+          "file": "audio/tts_live/case_01/v2_r6_3.mp3",
+          "dur_ms": 900,
+          "tts_first_ms": 259,
+          "tts_total_ms": 434
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 2364,
+          "effective_ms": 2364
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 2364,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 6078
+    }
+  ],
+  "generated_at": "2026-12-10 08:00:38"
+}

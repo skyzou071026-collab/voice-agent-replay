@@ -1,0 +1,360 @@
+{
+  "case_id": "case_05",
+  "version": "v2",
+  "model": "deepseek-chat",
+  "asr_model": "asr-1.0",
+  "filler": {
+    "file": "audio/tts_live/filler_en.mp3",
+    "dur_ms": 2052,
+    "text": "that — right? Pulling that up now."
+  },
+  "rounds": [
+    {
+      "n": 1,
+      "echo": {
+        "text": "So — calling to complain about the washer dryer combo you purchased? Let me check.",
+        "file": "audio/tts_live/case_05/echo_r1.mp3",
+        "dur_ms": 4428,
+        "tts_first_ms": 267
+      },
+      "user_text_script": "I am calling to complain about the washer-dryer combo I purchased. This is Angela Ramirez, and my order number is 765432. It is making an incredibly loud noise.",
+      "user_audio": {
+        "file": "audio/call_recording_17.wav"
+      },
+      "asr": {
+        "text": "I am calling to complain about the washer dryer combo I purchased. This is Angela Ramirez, and my order number is seven six five four three two. It's making an incredibly loud noise and it's shaking violently during the spin cycle. I'm worried it's going to break down completely. I want a technician to come out and fix this as soon as possible. This is unacceptable for a brand new appliance.",
+        "ms": 1687,
+        "dur_ms": 24000
+      },
+      "reply": "I'm sorry to hear that. We'll get a technician out to you. First, can you confirm the model number of the unit?",
+      "llm": {
+        "ttft_ms": 679,
+        "total_ms": 910,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "I'm sorry to hear that.",
+          "file": "audio/tts_live/case_05/v2_r1_0.mp3",
+          "dur_ms": 1404,
+          "tts_first_ms": 249,
+          "tts_total_ms": 480
+        },
+        {
+          "text": "We'll get a technician out to you.",
+          "file": "audio/tts_live/case_05/v2_r1_1.mp3",
+          "dur_ms": 1476,
+          "tts_first_ms": 1525,
+          "tts_total_ms": 1775
+        },
+        {
+          "text": "First, can you confirm the model number of the unit?",
+          "file": "audio/tts_live/case_05/v2_r1_2.mp3",
+          "dur_ms": 2808,
+          "tts_first_ms": 241,
+          "tts_total_ms": 554
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 2615,
+          "effective_ms": 2615
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 2615,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 12104
+    },
+    {
+      "n": 2,
+      "echo": {
+        "text": "It shakes violently during the spin cycle, and you are worried it is going to break down completely — right? Pulling that up now.",
+        "file": "audio/tts_live/case_05/echo_r2.mp3",
+        "dur_ms": 6228,
+        "tts_first_ms": 232
+      },
+      "user_text_script": "It shakes violently during the spin cycle, and I am worried it is going to break down completely.",
+      "user_audio": {
+        "file": "audio/tts/case_05/user_r2.mp3"
+      },
+      "asr": {
+        "text": "It shakes violently during the spin cycle, and I am worried it is going to break down completely.",
+        "ms": 691,
+        "dur_ms": 5184
+      },
+      "reply": "Understood. We'll arrange a technician visit for the violent shaking. Can you confirm the model number of the unit?",
+      "llm": {
+        "ttft_ms": 553,
+        "total_ms": 689,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "Understood.",
+          "file": "audio/tts_live/case_05/v2_r2_0.mp3",
+          "dur_ms": 828,
+          "tts_first_ms": 269,
+          "tts_total_ms": 454
+        },
+        {
+          "text": "We'll arrange a technician visit for the violent shaking.",
+          "file": "audio/tts_live/case_05/v2_r2_1.mp3",
+          "dur_ms": 2664,
+          "tts_first_ms": 268,
+          "tts_total_ms": 591
+        },
+        {
+          "text": "Can you confirm the model number of the unit?",
+          "file": "audio/tts_live/case_05/v2_r2_2.mp3",
+          "dur_ms": 2268,
+          "tts_first_ms": 264,
+          "tts_total_ms": 598
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 1513,
+          "effective_ms": 1513
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 1513,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 9738
+    },
+    {
+      "n": 3,
+      "echo": {
+        "text": "Right — the shipping bolts were removed at installation and the floor is tiled and level. Bear with me.",
+        "file": "audio/tts_live/case_05/echo_r3.mp3",
+        "dur_ms": 4536,
+        "tts_first_ms": 277
+      },
+      "user_text_script": "The shipping bolts were removed at installation, and the floor is tiled and level. So what now?",
+      "user_audio": {
+        "file": "audio/tts/case_05/user_r3.mp3"
+      },
+      "asr": {
+        "text": "The shipping bolts were removed at installation and the floor is tiled and level. So what now?",
+        "ms": 604,
+        "dur_ms": 5580
+      },
+      "reply": "We'll book a technician to inspect and repair it. What's the model number of your unit?",
+      "llm": {
+        "ttft_ms": 680,
+        "total_ms": 847,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "We'll book a technician to inspect and repair it.",
+          "file": "audio/tts_live/case_05/v2_r3_0.mp3",
+          "dur_ms": 2412,
+          "tts_first_ms": 317,
+          "tts_total_ms": 610
+        },
+        {
+          "text": "What's the model number of your unit?",
+          "file": "audio/tts_live/case_05/v2_r3_1.mp3",
+          "dur_ms": 1656,
+          "tts_first_ms": 254,
+          "tts_total_ms": 499
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 1601,
+          "effective_ms": 1601
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 1601,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 10904
+    },
+    {
+      "n": 4,
+      "echo": {
+        "text": "Got it — you want a technician to come out and fix it. Give me a second.",
+        "file": "audio/tts_live/case_05/echo_r4.mp3",
+        "dur_ms": 3348,
+        "tts_first_ms": 253
+      },
+      "user_text_script": "I want a technician to come out and fix it. When can someone come?",
+      "user_audio": {
+        "file": "audio/tts/case_05/user_r4.mp3"
+      },
+      "asr": {
+        "text": "I want a technician to come out and fix it. When can someone come?",
+        "ms": 627,
+        "dur_ms": 3600
+      },
+      "reply": "We can schedule a technician visit within two business days. What's the model number of your unit?",
+      "llm": {
+        "ttft_ms": 283,
+        "total_ms": 416,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "We can schedule a technician visit within two business days.",
+          "file": "audio/tts_live/case_05/v2_r4_0.mp3",
+          "dur_ms": 3168,
+          "tts_first_ms": 288,
+          "tts_total_ms": 605
+        },
+        {
+          "text": "What's the model number of your unit?",
+          "file": "audio/tts_live/case_05/v2_r4_1.mp3",
+          "dur_ms": 1656,
+          "tts_first_ms": 265,
+          "tts_total_ms": 529
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 1198,
+          "effective_ms": 1198
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 1198,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 8870
+    },
+    {
+      "n": 5,
+      "echo": {
+        "text": "Let me make sure — and what if he does not have the part, and is the visit chargeable?",
+        "file": "audio/tts_live/case_05/echo_r5.mp3",
+        "dur_ms": 4284,
+        "tts_first_ms": 330
+      },
+      "user_text_script": "And what if he does not have the part? And is the visit chargeable?",
+      "user_audio": {
+        "file": "audio/tts/case_05/user_r5.mp3"
+      },
+      "asr": {
+        "text": "And what if he does not have the part, and is the visit chargeable?",
+        "ms": 558,
+        "dur_ms": 3888
+      },
+      "reply": "The visit is free under warranty. If a part is needed, we'll order it at no cost. What's the model number of your unit?",
+      "llm": {
+        "ttft_ms": 427,
+        "total_ms": 533,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "The visit is free under warranty.",
+          "file": "audio/tts_live/case_05/v2_r5_0.mp3",
+          "dur_ms": 2268,
+          "tts_first_ms": 254,
+          "tts_total_ms": 550
+        },
+        {
+          "text": "If a part is needed, we'll order it at no cost.",
+          "file": "audio/tts_live/case_05/v2_r5_1.mp3",
+          "dur_ms": 2808,
+          "tts_first_ms": 306,
+          "tts_total_ms": 642
+        },
+        {
+          "text": "What's the model number of your unit?",
+          "file": "audio/tts_live/case_05/v2_r5_2.mp3",
+          "dur_ms": 2052,
+          "tts_first_ms": 284,
+          "tts_total_ms": 517
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 1239,
+          "effective_ms": 1239
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 1239,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 11364
+    },
+    {
+      "n": 6,
+      "echo": {
+        "text": "So, all right, book it? Let me see what I can do.",
+        "file": "audio/tts_live/case_05/echo_r6.mp3",
+        "dur_ms": 3132,
+        "tts_first_ms": 486
+      },
+      "user_text_script": "Alright, book it. Thank you.",
+      "user_audio": {
+        "file": "audio/tts/case_05/user_r6.mp3"
+      },
+      "asr": {
+        "text": "All right, book it. Thank you.",
+        "ms": 505,
+        "dur_ms": 2304
+      },
+      "reply": "Thank you. To book it, we still need the model number. Can you read it off the unit?",
+      "llm": {
+        "ttft_ms": 630,
+        "total_ms": 739,
+        "model": "deepseek-chat"
+      },
+      "sentences": [
+        {
+          "text": "Thank you.",
+          "file": "audio/tts_live/case_05/v2_r6_0.mp3",
+          "dur_ms": 1008,
+          "tts_first_ms": 1346,
+          "tts_total_ms": 1541
+        },
+        {
+          "text": "To book it, we still need the model number.",
+          "file": "audio/tts_live/case_05/v2_r6_1.mp3",
+          "dur_ms": 2376,
+          "tts_first_ms": 301,
+          "tts_total_ms": 610
+        },
+        {
+          "text": "Can you read it off the unit?",
+          "file": "audio/tts_live/case_05/v2_r6_2.mp3",
+          "dur_ms": 1512,
+          "tts_first_ms": 313,
+          "tts_total_ms": 526
+        }
+      ],
+      "timing": {
+        "v1": {
+          "first_audio_ms": 2481,
+          "effective_ms": 2481
+        },
+        "v2": {
+          "first_audio_ms": 300,
+          "effective_ms": 2481,
+          "filler_ms": 300,
+          "filler_file": "audio/tts_live/filler_en.mp3"
+        }
+      },
+      "wall_ms": 12759
+    }
+  ],
+  "generated_at": "2026-12-10 08:10:57"
+}
