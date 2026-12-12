@@ -47,10 +47,12 @@
           452
         ]
       },
-      "reply": "I'm sorry about that. We'll get this sorted. Since restarting and your router both check out, this points to the laptop's Wi-Fi adapter. We can run a quick reset of the network driver now. Does that work for you?",
+      "reply": "I'm sorry about that. We can help. Since restarting didn't fix it, we'll treat this as a hardware fault. We can arrange a replacement unit and collect the old one. Does that work for you?",
       "llm": {
-        "ttft_ms": 250,
-        "total_ms": 639,
+        "ttft_ms": 458,
+        "total_ms": 1110,
+        "answer_ready_ms": 594,
+        "streaming": true,
         "model": "deepseek-chat"
       },
       "sentences": [
@@ -58,36 +60,36 @@
           "text": "I'm sorry about that.",
           "file": "audio/tts_live/case_02/v2_r1_0.mp3",
           "dur_ms": 1260,
-          "tts_first_ms": 253,
-          "tts_total_ms": 483
+          "tts_first_ms": 258,
+          "tts_total_ms": 501
         },
         {
-          "text": "We'll get this sorted.",
+          "text": "We can help.",
           "file": "audio/tts_live/case_02/v2_r1_1.mp3",
-          "dur_ms": 1008,
-          "tts_first_ms": 245,
-          "tts_total_ms": 462
+          "dur_ms": 828,
+          "tts_first_ms": 220,
+          "tts_total_ms": 419
         },
         {
-          "text": "Since restarting and your router both check out, this points to the laptop's Wi-Fi adapter.",
+          "text": "Since restarting didn't fix it, we'll treat this as a hardware fault.",
           "file": "audio/tts_live/case_02/v2_r1_2.mp3",
-          "dur_ms": 5580,
-          "tts_first_ms": 228,
-          "tts_total_ms": 746
+          "dur_ms": 3492,
+          "tts_first_ms": 220,
+          "tts_total_ms": 549
         },
         {
-          "text": "We can run a quick reset of the network driver now.",
+          "text": "We can arrange a replacement unit and collect the old one.",
           "file": "audio/tts_live/case_02/v2_r1_3.mp3",
-          "dur_ms": 2520,
-          "tts_first_ms": 224,
-          "tts_total_ms": 505
+          "dur_ms": 2808,
+          "tts_first_ms": 221,
+          "tts_total_ms": 739
         },
         {
           "text": "Does that work for you?",
           "file": "audio/tts_live/case_02/v2_r1_4.mp3",
-          "dur_ms": 1008,
-          "tts_first_ms": 248,
-          "tts_total_ms": 462
+          "dur_ms": 1260,
+          "tts_first_ms": 211,
+          "tts_total_ms": 446
         }
       ],
       "timing": {
@@ -97,7 +99,7 @@
         },
         "v2": {
           "first_audio_ms": 100,
-          "effective_ms": 705,
+          "effective_ms": 1054,
           "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_en.mp3"
         }
@@ -132,40 +134,42 @@
           497
         ]
       },
-      "reply": "Understood, that rules out your network. We'll reset the Wi-Fi adapter driver on the laptop. If that doesn't hold, we'll arrange a repair under warranty. Shall we try the reset now?",
+      "reply": "Understood. It's still under warranty at two months. We'll arrange a replacement and collect the old unit. Does that work for you?",
       "llm": {
-        "ttft_ms": 538,
-        "total_ms": 1017,
+        "ttft_ms": 424,
+        "total_ms": 1030,
+        "answer_ready_ms": 560,
+        "streaming": true,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "Understood, that rules out your network.",
+          "text": "Understood.",
           "file": "audio/tts_live/case_02/v2_r2_0.mp3",
-          "dur_ms": 2556,
-          "tts_first_ms": 255,
-          "tts_total_ms": 567
+          "dur_ms": 828,
+          "tts_first_ms": 237,
+          "tts_total_ms": 452
         },
         {
-          "text": "We'll reset the Wi-Fi adapter driver on the laptop.",
+          "text": "It's still under warranty at two months.",
           "file": "audio/tts_live/case_02/v2_r2_1.mp3",
-          "dur_ms": 2916,
-          "tts_first_ms": 256,
-          "tts_total_ms": 526
+          "dur_ms": 2124,
+          "tts_first_ms": 190,
+          "tts_total_ms": 437
         },
         {
-          "text": "If that doesn't hold, we'll arrange a repair under warranty.",
+          "text": "We'll arrange a replacement and collect the old unit.",
           "file": "audio/tts_live/case_02/v2_r2_2.mp3",
-          "dur_ms": 2880,
-          "tts_first_ms": 213,
-          "tts_total_ms": 567
+          "dur_ms": 2592,
+          "tts_first_ms": 263,
+          "tts_total_ms": 587
         },
         {
-          "text": "Shall we try the reset now?",
+          "text": "Does that work for you?",
           "file": "audio/tts_live/case_02/v2_r2_3.mp3",
-          "dur_ms": 1944,
-          "tts_first_ms": 200,
-          "tts_total_ms": 455
+          "dur_ms": 1368,
+          "tts_first_ms": 274,
+          "tts_total_ms": 488
         }
       ],
       "timing": {
@@ -175,7 +179,7 @@
         },
         "v2": {
           "first_audio_ms": 100,
-          "effective_ms": 1041,
+          "effective_ms": 1045,
           "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_en.mp3"
         }
@@ -209,33 +213,35 @@
           491
         ]
       },
-      "reply": "That fits a weak signal or antenna issue. We'll still start with the driver reset, then check the adapter. Shall we go ahead with the reset now?",
+      "reply": "Thanks, that helps. We'll still treat it as a hardware fault and arrange a replacement. Does that work for you?",
       "llm": {
-        "ttft_ms": 535,
-        "total_ms": 946,
+        "ttft_ms": 234,
+        "total_ms": 5034,
+        "answer_ready_ms": 323,
+        "streaming": true,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "That fits a weak signal or antenna issue.",
+          "text": "Thanks, that helps.",
           "file": "audio/tts_live/case_02/v2_r3_0.mp3",
-          "dur_ms": 2196,
-          "tts_first_ms": 206,
-          "tts_total_ms": 487
+          "dur_ms": 1548,
+          "tts_first_ms": 233,
+          "tts_total_ms": 494
         },
         {
-          "text": "We'll still start with the driver reset, then check the adapter.",
+          "text": "We'll still treat it as a hardware fault and arrange a replacement.",
           "file": "audio/tts_live/case_02/v2_r3_1.mp3",
-          "dur_ms": 3240,
-          "tts_first_ms": 266,
-          "tts_total_ms": 679
+          "dur_ms": 3168,
+          "tts_first_ms": 207,
+          "tts_total_ms": 559
         },
         {
-          "text": "Shall we go ahead with the reset now?",
+          "text": "Does that work for you?",
           "file": "audio/tts_live/case_02/v2_r3_2.mp3",
-          "dur_ms": 1800,
-          "tts_first_ms": 237,
-          "tts_total_ms": 474
+          "dur_ms": 1152,
+          "tts_first_ms": 231,
+          "tts_total_ms": 433
         }
       ],
       "timing": {
@@ -245,7 +251,7 @@
         },
         "v2": {
           "first_audio_ms": 100,
-          "effective_ms": 983,
+          "effective_ms": 798,
           "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_en.mp3"
         }
@@ -279,33 +285,28 @@
           485
         ]
       },
-      "reply": "We'll have you forget the network and reconnect to the 5GHz band. Then we'll reset the adapter driver. Can you confirm your address and phone for the warranty record?",
+      "reply": "We'll arrange a replacement and collect the old unit. Does that work for you?",
       "llm": {
-        "ttft_ms": 800,
-        "total_ms": 1159,
+        "ttft_ms": 369,
+        "total_ms": 5327,
+        "answer_ready_ms": 500,
+        "streaming": true,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "We'll have you forget the network and reconnect to the 5GHz band.",
+          "text": "We'll arrange a replacement and collect the old unit.",
           "file": "audio/tts_live/case_02/v2_r4_0.mp3",
-          "dur_ms": 3924,
-          "tts_first_ms": 257,
-          "tts_total_ms": 650
+          "dur_ms": 2556,
+          "tts_first_ms": 240,
+          "tts_total_ms": 568
         },
         {
-          "text": "Then we'll reset the adapter driver.",
+          "text": "Does that work for you?",
           "file": "audio/tts_live/case_02/v2_r4_1.mp3",
-          "dur_ms": 2376,
-          "tts_first_ms": 233,
-          "tts_total_ms": 523
-        },
-        {
-          "text": "Can you confirm your address and phone for the warranty record?",
-          "file": "audio/tts_live/case_02/v2_r4_2.mp3",
-          "dur_ms": 3096,
-          "tts_first_ms": 247,
-          "tts_total_ms": 571
+          "dur_ms": 1008,
+          "tts_first_ms": 237,
+          "tts_total_ms": 430
         }
       ],
       "timing": {
@@ -315,7 +316,7 @@
         },
         "v2": {
           "first_audio_ms": 100,
-          "effective_ms": 1292,
+          "effective_ms": 975,
           "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_en.mp3"
         }
@@ -348,33 +349,28 @@
           411
         ]
       },
-      "reply": "If it doesn't fix it, we'll book a warranty repair for the laptop. We'll confirm what's covered once we inspect it. Can you confirm your address and phone for the record?",
+      "reply": "If a driver update doesn't fix it, the replacement still stands. Does the replacement plan work for you?",
       "llm": {
-        "ttft_ms": 232,
-        "total_ms": 675,
+        "ttft_ms": 374,
+        "total_ms": 5271,
+        "answer_ready_ms": 498,
+        "streaming": true,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "If it doesn't fix it, we'll book a warranty repair for the laptop.",
+          "text": "If a driver update doesn't fix it, the replacement still stands.",
           "file": "audio/tts_live/case_02/v2_r5_0.mp3",
-          "dur_ms": 3672,
-          "tts_first_ms": 264,
-          "tts_total_ms": 607
+          "dur_ms": 3564,
+          "tts_first_ms": 248,
+          "tts_total_ms": 585
         },
         {
-          "text": "We'll confirm what's covered once we inspect it.",
+          "text": "Does the replacement plan work for you?",
           "file": "audio/tts_live/case_02/v2_r5_1.mp3",
-          "dur_ms": 2556,
-          "tts_first_ms": 385,
-          "tts_total_ms": 666
-        },
-        {
-          "text": "Can you confirm your address and phone for the record?",
-          "file": "audio/tts_live/case_02/v2_r5_2.mp3",
-          "dur_ms": 2952,
-          "tts_first_ms": 238,
-          "tts_total_ms": 524
+          "dur_ms": 1908,
+          "tts_first_ms": 228,
+          "tts_total_ms": 484
         }
       ],
       "timing": {
@@ -384,7 +380,7 @@
         },
         "v2": {
           "first_audio_ms": 100,
-          "effective_ms": 657,
+          "effective_ms": 907,
           "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_en.mp3"
         }
@@ -417,40 +413,28 @@
           488
         ]
       },
-      "reply": "Sounds good. Try the driver reset, then reconnect to the 5GHz band. If it still drops, we'll book the warranty repair. Is there anything else?",
+      "reply": "Good. Please confirm your delivery address and phone number for the replacement.",
       "llm": {
-        "ttft_ms": 308,
-        "total_ms": 640,
+        "ttft_ms": 645,
+        "total_ms": 2814,
+        "answer_ready_ms": 839,
+        "streaming": true,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "Sounds good.",
+          "text": "Good.",
           "file": "audio/tts_live/case_02/v2_r6_0.mp3",
           "dur_ms": 828,
-          "tts_first_ms": 202,
-          "tts_total_ms": 405
+          "tts_first_ms": 253,
+          "tts_total_ms": 447
         },
         {
-          "text": "Try the driver reset, then reconnect to the 5GHz band.",
+          "text": "Please confirm your delivery address and phone number for the replacement.",
           "file": "audio/tts_live/case_02/v2_r6_1.mp3",
-          "dur_ms": 4104,
-          "tts_first_ms": 215,
-          "tts_total_ms": 646
-        },
-        {
-          "text": "If it still drops, we'll book the warranty repair.",
-          "file": "audio/tts_live/case_02/v2_r6_2.mp3",
-          "dur_ms": 2916,
-          "tts_first_ms": 243,
-          "tts_total_ms": 593
-        },
-        {
-          "text": "Is there anything else?",
-          "file": "audio/tts_live/case_02/v2_r6_3.mp3",
-          "dur_ms": 1656,
-          "tts_first_ms": 224,
-          "tts_total_ms": 462
+          "dur_ms": 3420,
+          "tts_first_ms": 240,
+          "tts_total_ms": 631
         }
       ],
       "timing": {
@@ -460,7 +444,7 @@
         },
         "v2": {
           "first_audio_ms": 100,
-          "effective_ms": 748,
+          "effective_ms": 1330,
           "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_en.mp3"
         }

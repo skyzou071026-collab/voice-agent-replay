@@ -292,20 +292,47 @@ def build(case_id: str, chunk_ms: int, lead_ms: int) -> dict[str, Any]:
         seed = f"{case_id}-r{n}"
         echo = (make_generic(lang, voice, speed, case_id, n) if n == 1
                 else make_echo(a["text"], lang, seed, voice, speed, "v2", n, case_id))
-        r = ai_llm.chat(system, history, max_tokens=700, temperature=0.3)
+        # 流式：模型每吐一段就检查「首句是否已经完整」，完整了立刻送 TTS，
+        # 不再等整段生成完——省下「等后文」的那段时间。
+        first_ready: dict[str, Any] = {}
+        first_clip: dict[str, Any] = {}
+
+        def fire_first(text_so_far: str, at_ms: int) -> None:
+            if first_ready:
+                return
+            parts = ai_llm.split_sentences(textfix.sanitize(text_so_far))
+            if not parts:
+                return
+            head = parts[0]
+            if len(parts) == 1 and not re.search(r"[.!?。！？]$", text_so_far.strip()):
+                return                      # 还在第一句中间
+            first_ready["ms"] = at_ms
+            t = tts_retry(head, voice, speed)
+            rel = f"{case_id}/v2_r{n}_0.mp3"
+            dur = save_mp3(os.path.join(AUDIO_LIVE, *rel.split("/")), t["mp3"])
+            first_clip.update({"text": head, "file": f"audio/tts_live/{rel}", "dur_ms": dur,
+                               "tts_first_ms": t["first_ms"], "tts_total_ms": t["total_ms"]})
+
+        r = ai_llm.chat(system, history, max_tokens=700, temperature=0.3, on_delta=fire_first)
         history.append({"role": "assistant", "content": r["text"]})
         cleaned = textfix.sanitize(r["text"])
         sents = [s for s in ai_llm.split_sentences(cleaned) if _speakable(s)]
 
         clips, first_tts = [], None
+        if first_clip and sents and first_clip["text"] == sents[0]:
+            clips.append(first_clip)
+            first_tts = first_clip["tts_first_ms"]
+            sents = sents[1:]
         for i, s in enumerate(sents):
             t = tts_retry(s, voice, speed)
-            rel = f"{case_id}/v2_r{n}_{i}.mp3"
+            rel = f"{case_id}/v2_r{n}_{i + len(clips)}.mp3"
             dur = save_mp3(os.path.join(AUDIO_LIVE, *rel.split("/")), t["mp3"])
             if first_tts is None:
                 first_tts = t["first_ms"]
             clips.append({"text": s, "file": f"audio/tts_live/{rel}", "dur_ms": dur,
                           "tts_first_ms": t["first_ms"], "tts_total_ms": t["total_ms"]})
+        if first_ready and clips:
+            clips[0]["ready_ms"] = first_ready["ms"]
 
         rounds.append({
             "n": n,
@@ -318,18 +345,23 @@ def build(case_id: str, chunk_ms: int, lead_ms: int) -> dict[str, Any]:
                     "chunk_ms": a["chunk_ms"], "chunk_ms_list": a["chunk_ms_list"]},
             "reply": cleaned,
             "llm": {"ttft_ms": r["ttft_ms"], "total_ms": r["total_ms"],
+                    "answer_ready_ms": (first_ready.get("ms") or r["ttft_ms"]),
+                    "streaming": bool(first_ready),
                     "model": r.get("model", "?")},
             "sentences": clips,
             "timing": {"v1": {"first_audio_ms": 0, "effective_ms": 0},
                        "v2": {"first_audio_ms": FILLER_MS,
-                              "effective_ms": a["ready_after_ms"] + r["ttft_ms"] + (first_tts or 0),
+                              "effective_ms": (a["ready_after_ms"]
+                                               + (first_ready.get("ms") or r["ttft_ms"])
+                                               + (first_tts or 0)),
                               "filler_ms": FILLER_MS, "filler_file": filler["file"]}},
             "wall_ms": int((time.perf_counter() - t_start) * 1000),
         })
-        print("   R%d 识别尾部 %4dms（批式 %s，%d 块）· 开场白 %4dms · ttft %4dms · 有效 %5dms"
+        print("   R%d 识别尾部 %4dms（批式 %s，%d 块）· 开场白 %4dms · 首句就绪 %4dms · 有效 %5dms"
               % (n, a["ready_after_ms"], old_batch.get(n), a["chunks"],
-                 echo["dur_ms"], r["ttft_ms"],
-                 a["ready_after_ms"] + r["ttft_ms"] + (first_tts or 0)))
+                 echo["dur_ms"], (first_ready.get("ms") or r["ttft_ms"]),
+                 (a["ready_after_ms"] + (first_ready.get("ms") or r["ttft_ms"])
+                  + (first_tts or 0))))
 
     payload = {"case_id": case_id, "version": "v2", "model": rounds[0]["llm"]["model"],
                "asr_model": ai_asr.model(), "filler": filler, "rounds": rounds,
@@ -337,6 +369,74 @@ def build(case_id: str, chunk_ms: int, lead_ms: int) -> dict[str, Any]:
                "generated_at": time.strftime("%Y-%m-%d %H:%M:%S")}
     json.dump(payload, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     return payload
+
+
+def regen_answers(case_id: str) -> int:
+    """只重跑「模型 + 合成」：保留已经实测好的识别尾部与开场白。
+
+    用途：改流式合成策略时，不必再花几分钟重放音频做识别。
+    """
+    case = pipeline.load_case(case_id)
+    lang = case.get("lang", "en")
+    system = policy.prompt_for("v2", lang)
+    voice = opener.VOICES["agent"][lang]
+    speed = opener.VOICES["agent_speed"][lang]
+    p = os.path.join(LIVE_DIR, case_id, "v2.json")
+    data = json.load(open(p, encoding="utf-8"))
+    history: list[dict[str, str]] = []
+    for rnd in data["rounds"]:
+        n = rnd["n"]
+        history.append({"role": "user", "content": rnd["asr"]["text"]})
+        first_ready: dict[str, Any] = {}
+        first_clip: dict[str, Any] = {}
+
+        def fire_first(text_so_far: str, at_ms: int) -> None:
+            if first_ready:
+                return
+            parts = ai_llm.split_sentences(textfix.sanitize(text_so_far))
+            if not parts:
+                return
+            head = parts[0]
+            if len(parts) == 1 and not re.search(r"[.!?。！？]$", text_so_far.strip()):
+                return
+            first_ready["ms"] = at_ms
+            t = tts_retry(head, voice, speed)
+            rel = f"{case_id}/v2_r{n}_0.mp3"
+            dur = save_mp3(os.path.join(AUDIO_LIVE, *rel.split("/")), t["mp3"])
+            first_clip.update({"text": head, "file": f"audio/tts_live/{rel}", "dur_ms": dur,
+                               "tts_first_ms": t["first_ms"], "tts_total_ms": t["total_ms"]})
+
+        r = ai_llm.chat(system, history, max_tokens=700, temperature=0.3, on_delta=fire_first)
+        history.append({"role": "assistant", "content": r["text"]})
+        cleaned = textfix.sanitize(r["text"])
+        sents = [s for s in ai_llm.split_sentences(cleaned) if _speakable(s)]
+
+        clips, first_tts = [], None
+        if first_clip and sents and first_clip["text"] == sents[0]:
+            clips.append(first_clip)
+            first_tts = first_clip["tts_first_ms"]
+            sents = sents[1:]
+        for s in sents:
+            t = tts_retry(s, voice, speed)
+            rel = f"{case_id}/v2_r{n}_{len(clips)}.mp3"
+            dur = save_mp3(os.path.join(AUDIO_LIVE, *rel.split("/")), t["mp3"])
+            if first_tts is None:
+                first_tts = t["first_ms"]
+            clips.append({"text": s, "file": f"audio/tts_live/{rel}", "dur_ms": dur,
+                          "tts_first_ms": t["first_ms"], "tts_total_ms": t["total_ms"]})
+
+        ready = first_ready.get("ms") or r["ttft_ms"]
+        rnd["reply"] = cleaned
+        rnd["sentences"] = clips
+        rnd["llm"] = {"ttft_ms": r["ttft_ms"], "total_ms": r["total_ms"],
+                      "answer_ready_ms": ready, "streaming": bool(first_ready),
+                      "model": r.get("model", "?")}
+        rnd["timing"]["v2"]["effective_ms"] = (rnd["asr"]["ms"] + ready + (first_tts or 0))
+        print("   R%d 首句就绪 %4dms（整段 %4dms，省 %3dms）· 有效 %5dms"
+              % (n, ready, r["total_ms"], max(0, r["total_ms"] - ready),
+                 rnd["timing"]["v2"]["effective_ms"]))
+    json.dump(data, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    return len(data["rounds"])
 
 
 def _speakable(text: str) -> bool:
@@ -374,6 +474,8 @@ def main() -> int:
     ap.add_argument("--lead-ms", type=int, default=250)
     ap.add_argument("--check-only", action="store_true", help="只打印识别相似度，不写数据")
     ap.add_argument("--echo-only", action="store_true", help="只重做开场白")
+    ap.add_argument("--answers-only", action="store_true",
+                    help="只重跑模型与合成（复用识别与开场白）")
     args = ap.parse_args()
 
     ids = ([c["id"] for c in pipeline.list_cases() if not c.get("error")]
@@ -383,6 +485,9 @@ def main() -> int:
         print("\n== %s" % cid)
         if args.echo_only:
             refresh_echoes(cid)
+            continue
+        if args.answers_only:
+            regen_answers(cid)
             continue
         if args.check_only:
             for rnd in case["rounds"]:

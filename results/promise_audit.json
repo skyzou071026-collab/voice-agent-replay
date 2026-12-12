@@ -29,21 +29,21 @@
           "code": "SLOT_PROVIDED",
           "round": 1,
           "detail": "order_id",
-          "text": "Can you confirm the delivery address and phone number?",
+          "text": "Do you agree to that?",
           "why": "用户已主动提供，不必问"
         },
         {
           "code": "SLOT_PROVIDED",
           "round": 3,
           "detail": "impact",
-          "text": "What delivery address and phone number should we use?",
+          "text": "You found it right after the delivery — right?",
           "why": "用户已主动提供，不必问"
         },
         {
           "code": "SLOT_NOT_ASKED",
           "round": 4,
           "detail": "consent",
-          "text": "What delivery address and phone number should we use?",
+          "text": "（本轮没有问句）",
           "why": "案例要求这一轮追问 consent，客服没问"
         }
       ]
@@ -97,28 +97,28 @@
           "code": "SLOT_NOT_ASKED",
           "round": 2,
           "detail": "symptom_detail",
-          "text": "Shall we try the reset now?",
+          "text": "Does that work for you?",
           "why": "案例要求这一轮追问 symptom_detail，客服没问"
         },
         {
           "code": "SLOT_PROVIDED",
           "round": 3,
           "detail": "router_model",
-          "text": "Shall we go ahead with the reset now?",
+          "text": "Does that work for you?",
           "why": "用户已主动提供，不必问"
         },
         {
           "code": "SLOT_NOT_ASKED",
           "round": 4,
           "detail": "error_message",
-          "text": "Can you confirm your address and phone for the warranty record?",
+          "text": "Does that work for you?",
           "why": "案例要求这一轮追问 error_message，客服没问"
         },
         {
           "code": "SLOT_PROVIDED",
           "round": 5,
           "detail": "consent",
-          "text": "Can you confirm your address and phone for the record?",
+          "text": "Does the replacement plan work for you?",
           "why": "用户已主动提供，不必问"
         }
       ]
@@ -228,14 +228,14 @@
           "code": "SLOT_NOT_ASKED",
           "round": 3,
           "detail": "address_confirm",
-          "text": "Would you like to know about delivery or installation?",
+          "text": "Would you like to check availability or delivery for this unit?",
           "why": "案例要求这一轮追问 address_confirm，客服没问"
         },
         {
           "code": "SLOT_NOT_ASKED",
           "round": 4,
           "detail": "timeline",
-          "text": "Would you like to place an order?",
+          "text": "Would you like the installation details?",
           "why": "案例要求这一轮追问 timeline，客服没问"
         }
       ]
@@ -296,14 +296,14 @@
           "code": "SLOT_NOT_ASKED",
           "round": 4,
           "detail": "consent",
-          "text": "Can you confirm the delivery address on the order?",
+          "text": "（本轮没有问句）",
           "why": "案例要求这一轮追问 consent，客服没问"
         },
         {
           "code": "SLOT_NOT_ASKED",
           "round": 5,
           "detail": "address_confirm",
-          "text": "Do you agree to the replacement being sent while we trace the original?",
+          "text": "Do you agree to the replacement shipping while we trace the original?",
           "why": "案例要求这一轮追问 address_confirm，客服没问"
         }
       ]
@@ -343,28 +343,28 @@
           "code": "SLOT_NOT_ASKED",
           "round": 1,
           "detail": "symptom_detail",
-          "text": "To confirm, the order number is 765432, correct?",
+          "text": "First, can you confirm the delivery address and phone number on the order?",
           "why": "案例要求这一轮追问 symptom_detail，客服没问"
         },
         {
           "code": "SLOT_NOT_ASKED",
           "round": 2,
           "detail": "impact",
-          "text": "Can you confirm the delivery address and phone number for the visit?",
+          "text": "Can you confirm the delivery address and phone number on the order?",
           "why": "案例要求这一轮追问 impact，客服没问"
         },
         {
           "code": "SLOT_NOT_ASKED",
           "round": 3,
           "detail": "consent",
-          "text": "Can you confirm the delivery address and phone number for the visit?",
+          "text": "Can you confirm the delivery address and phone number on the order?",
           "why": "案例要求这一轮追问 consent，客服没问"
         },
         {
           "code": "SLOT_NOT_ASKED",
           "round": 5,
           "detail": "purchase_date",
-          "text": "What's your delivery address and phone number?",
+          "text": "What's the delivery address and phone number on the order?",
           "why": "案例要求这一轮追问 purchase_date，客服没问"
         }
       ]
@@ -404,22 +404,22 @@
           "code": "SLOT_NOT_ASKED",
           "round": 2,
           "detail": "symptom_detail",
-          "text": "请问这个情况是每次脱水都出现吗？",
+          "text": "请问收货地址和联系电话是？",
           "why": "案例要求这一轮追问 symptom_detail，客服没问"
         },
         {
           "code": "SLOT_PROVIDED",
           "round": 3,
           "detail": "impact",
-          "text": "请问您同意这个方案吗？",
+          "text": "请问收货地址和联系电话是？",
           "why": "用户已主动提供，不必问"
         },
         {
           "code": "SLOT_NOT_ASKED",
-          "round": 5,
-          "detail": "address_confirm",
-          "text": "请问您同意送新机同时拉走旧机吗？",
-          "why": "案例要求这一轮追问 address_confirm，客服没问"
+          "round": 4,
+          "detail": "consent",
+          "text": "请问收货地址和联系电话是？",
+          "why": "案例要求这一轮追问 consent，客服没问"
         }
       ]
     }

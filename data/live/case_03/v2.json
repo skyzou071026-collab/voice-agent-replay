@@ -42,33 +42,35 @@
           878
         ]
       },
-      "reply": "The AC 789 is 12,000 BTU. It includes a remote control at no extra cost. Is there anything else you'd like to know about it?",
+      "reply": "The AC 789 is 12,000 BTU. Yes, it includes a remote control at no extra cost. Is there anything else you'd like to know about it?",
       "llm": {
-        "ttft_ms": 234,
-        "total_ms": 445,
+        "ttft_ms": 296,
+        "total_ms": 5386,
+        "answer_ready_ms": 449,
+        "streaming": true,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
           "text": "The AC 789 is 12,000 BTU.",
           "file": "audio/tts_live/case_03/v2_r1_0.mp3",
-          "dur_ms": 4752,
-          "tts_first_ms": 218,
-          "tts_total_ms": 727
+          "dur_ms": 4896,
+          "tts_first_ms": 292,
+          "tts_total_ms": 739
         },
         {
-          "text": "It includes a remote control at no extra cost.",
+          "text": "Yes, it includes a remote control at no extra cost.",
           "file": "audio/tts_live/case_03/v2_r1_1.mp3",
-          "dur_ms": 2808,
-          "tts_first_ms": 226,
-          "tts_total_ms": 530
+          "dur_ms": 3276,
+          "tts_first_ms": 230,
+          "tts_total_ms": 585
         },
         {
           "text": "Is there anything else you'd like to know about it?",
           "file": "audio/tts_live/case_03/v2_r1_2.mp3",
-          "dur_ms": 2592,
-          "tts_first_ms": 249,
-          "tts_total_ms": 584
+          "dur_ms": 2052,
+          "tts_first_ms": 261,
+          "tts_total_ms": 535
         }
       ],
       "timing": {
@@ -78,7 +80,7 @@
         },
         "v2": {
           "first_audio_ms": 100,
-          "effective_ms": 1081,
+          "effective_ms": 1370,
           "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_en.mp3"
         }
@@ -112,33 +114,35 @@
           452
         ]
       },
-      "reply": "12,000 BTU. That suits a room around 18 square meters. Would you like to know about installation or delivery?",
+      "reply": "12,000 BTU covers roughly 18 square meters well. The remote control is included, not sold separately. Would you like to know about installation or delivery?",
       "llm": {
-        "ttft_ms": 419,
-        "total_ms": 743,
+        "ttft_ms": 392,
+        "total_ms": 1251,
+        "answer_ready_ms": 542,
+        "streaming": true,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "12,000 BTU.",
+          "text": "12,000 BTU covers roughly 18 square meters well.",
           "file": "audio/tts_live/case_03/v2_r2_0.mp3",
-          "dur_ms": 2088,
-          "tts_first_ms": 319,
-          "tts_total_ms": 579
+          "dur_ms": 4716,
+          "tts_first_ms": 212,
+          "tts_total_ms": 691
         },
         {
-          "text": "That suits a room around 18 square meters.",
+          "text": "The remote control is included, not sold separately.",
           "file": "audio/tts_live/case_03/v2_r2_1.mp3",
-          "dur_ms": 2664,
-          "tts_first_ms": 292,
-          "tts_total_ms": 502
+          "dur_ms": 2844,
+          "tts_first_ms": 245,
+          "tts_total_ms": 537
         },
         {
           "text": "Would you like to know about installation or delivery?",
           "file": "audio/tts_live/case_03/v2_r2_2.mp3",
-          "dur_ms": 2916,
-          "tts_first_ms": 284,
-          "tts_total_ms": 587
+          "dur_ms": 3240,
+          "tts_first_ms": 225,
+          "tts_total_ms": 537
         }
       ],
       "timing": {
@@ -148,7 +152,7 @@
         },
         "v2": {
           "first_audio_ms": 100,
-          "effective_ms": 940,
+          "effective_ms": 956,
           "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_en.mp3"
         }
@@ -182,33 +186,35 @@
           462
         ]
       },
-      "reply": "It comes with a remote control included. Nothing extra to buy. Would you like to know about delivery or installation?",
+      "reply": "The remote control is included in the box. It is not sold separately. Would you like to check availability or delivery for this unit?",
       "llm": {
-        "ttft_ms": 271,
-        "total_ms": 468,
+        "ttft_ms": 164,
+        "total_ms": 2298,
+        "answer_ready_ms": 276,
+        "streaming": true,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "It comes with a remote control included.",
+          "text": "The remote control is included in the box.",
           "file": "audio/tts_live/case_03/v2_r3_0.mp3",
           "dur_ms": 2268,
-          "tts_first_ms": 250,
-          "tts_total_ms": 624
+          "tts_first_ms": 239,
+          "tts_total_ms": 516
         },
         {
-          "text": "Nothing extra to buy.",
+          "text": "It is not sold separately.",
           "file": "audio/tts_live/case_03/v2_r3_1.mp3",
-          "dur_ms": 1224,
-          "tts_first_ms": 193,
-          "tts_total_ms": 409
+          "dur_ms": 1296,
+          "tts_first_ms": 267,
+          "tts_total_ms": 500
         },
         {
-          "text": "Would you like to know about delivery or installation?",
+          "text": "Would you like to check availability or delivery for this unit?",
           "file": "audio/tts_live/case_03/v2_r3_2.mp3",
-          "dur_ms": 3024,
-          "tts_first_ms": 192,
-          "tts_total_ms": 710
+          "dur_ms": 3348,
+          "tts_first_ms": 255,
+          "tts_total_ms": 625
         }
       ],
       "timing": {
@@ -218,7 +224,7 @@
         },
         "v2": {
           "first_audio_ms": 100,
-          "effective_ms": 733,
+          "effective_ms": 727,
           "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_en.mp3"
         }
@@ -251,33 +257,35 @@
           489
         ]
       },
-      "reply": "Installation is available as a paid add-on. We'll confirm the exact delivery time after you order. Would you like to place an order?",
+      "reply": "We offer standard installation as a paid add-on. Delivery timing depends on your address, so we'll confirm it once you order. Would you like the installation details?",
       "llm": {
-        "ttft_ms": 724,
-        "total_ms": 1289,
+        "ttft_ms": 334,
+        "total_ms": 2733,
+        "answer_ready_ms": 505,
+        "streaming": true,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "Installation is available as a paid add-on.",
+          "text": "We offer standard installation as a paid add-on.",
           "file": "audio/tts_live/case_03/v2_r4_0.mp3",
-          "dur_ms": 2592,
-          "tts_first_ms": 218,
-          "tts_total_ms": 513
-        },
-        {
-          "text": "We'll confirm the exact delivery time after you order.",
-          "file": "audio/tts_live/case_03/v2_r4_1.mp3",
           "dur_ms": 2808,
-          "tts_first_ms": 395,
-          "tts_total_ms": 719
+          "tts_first_ms": 263,
+          "tts_total_ms": 641
         },
         {
-          "text": "Would you like to place an order?",
+          "text": "Delivery timing depends on your address, so we'll confirm it once you order.",
+          "file": "audio/tts_live/case_03/v2_r4_1.mp3",
+          "dur_ms": 4644,
+          "tts_first_ms": 262,
+          "tts_total_ms": 650
+        },
+        {
+          "text": "Would you like the installation details?",
           "file": "audio/tts_live/case_03/v2_r4_2.mp3",
-          "dur_ms": 1872,
-          "tts_first_ms": 206,
-          "tts_total_ms": 521
+          "dur_ms": 2448,
+          "tts_first_ms": 379,
+          "tts_total_ms": 667
         }
       ],
       "timing": {
@@ -287,7 +295,7 @@
         },
         "v2": {
           "first_audio_ms": 100,
-          "effective_ms": 1182,
+          "effective_ms": 1008,
           "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_en.mp3"
         }
@@ -319,33 +327,28 @@
           423
         ]
       },
-      "reply": "The AC 789 comes with a standard manufacturer warranty. We'll confirm the exact coverage terms for you. Would you like to place an order?",
+      "reply": "The AC 789 comes with a one-year manufacturer warranty. Would you like to know what the warranty covers?",
       "llm": {
-        "ttft_ms": 698,
-        "total_ms": 955,
+        "ttft_ms": 274,
+        "total_ms": 1020,
+        "answer_ready_ms": 412,
+        "streaming": true,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "The AC 789 comes with a standard manufacturer warranty.",
+          "text": "The AC 789 comes with a one-year manufacturer warranty.",
           "file": "audio/tts_live/case_03/v2_r5_0.mp3",
           "dur_ms": 4716,
-          "tts_first_ms": 185,
-          "tts_total_ms": 632
+          "tts_first_ms": 196,
+          "tts_total_ms": 592
         },
         {
-          "text": "We'll confirm the exact coverage terms for you.",
+          "text": "Would you like to know what the warranty covers?",
           "file": "audio/tts_live/case_03/v2_r5_1.mp3",
-          "dur_ms": 2952,
-          "tts_first_ms": 238,
-          "tts_total_ms": 568
-        },
-        {
-          "text": "Would you like to place an order?",
-          "file": "audio/tts_live/case_03/v2_r5_2.mp3",
-          "dur_ms": 1260,
-          "tts_first_ms": 227,
-          "tts_total_ms": 437
+          "dur_ms": 1944,
+          "tts_first_ms": 255,
+          "tts_total_ms": 496
         }
       ],
       "timing": {
@@ -355,7 +358,7 @@
         },
         "v2": {
           "first_audio_ms": 100,
-          "effective_ms": 1057,
+          "effective_ms": 782,
           "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_en.mp3"
         }
@@ -388,33 +391,35 @@
           335
         ]
       },
-      "reply": "Thank you for calling. We're glad we could help with the AC 789. Have a great day.",
+      "reply": "Thanks for calling. To recap: the AC 789 is 12,000 BTU with a remote included and a one-year warranty. Is there anything else we can help with?",
       "llm": {
-        "ttft_ms": 381,
-        "total_ms": 696,
+        "ttft_ms": 641,
+        "total_ms": 1185,
+        "answer_ready_ms": 725,
+        "streaming": true,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "Thank you for calling.",
+          "text": "Thanks for calling.",
           "file": "audio/tts_live/case_03/v2_r6_0.mp3",
-          "dur_ms": 1224,
-          "tts_first_ms": 267,
-          "tts_total_ms": 479
+          "dur_ms": 900,
+          "tts_first_ms": 227,
+          "tts_total_ms": 442
         },
         {
-          "text": "We're glad we could help with the AC 789.",
+          "text": "To recap: the AC 789 is 12,000 BTU with a remote included and a one-year warranty.",
           "file": "audio/tts_live/case_03/v2_r6_1.mp3",
-          "dur_ms": 3132,
-          "tts_first_ms": 281,
-          "tts_total_ms": 631
+          "dur_ms": 9360,
+          "tts_first_ms": 233,
+          "tts_total_ms": 952
         },
         {
-          "text": "Have a great day.",
+          "text": "Is there anything else we can help with?",
           "file": "audio/tts_live/case_03/v2_r6_2.mp3",
-          "dur_ms": 936,
-          "tts_first_ms": 320,
-          "tts_total_ms": 514
+          "dur_ms": 1908,
+          "tts_first_ms": 223,
+          "tts_total_ms": 521
         }
       ],
       "timing": {
@@ -424,7 +429,7 @@
         },
         "v2": {
           "first_audio_ms": 100,
-          "effective_ms": 733,
+          "effective_ms": 1037,
           "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_en.mp3"
         }

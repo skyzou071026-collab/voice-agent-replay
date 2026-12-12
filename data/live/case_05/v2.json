@@ -46,33 +46,35 @@
           681
         ]
       },
-      "reply": "I'm sorry to hear that. We'll get a technician out to you. To confirm, the order number is 765432, correct?",
+      "reply": "I'm sorry about that. We'll get a technician out to you. First, can you confirm the delivery address and phone number on the order?",
       "llm": {
-        "ttft_ms": 339,
-        "total_ms": 590,
+        "ttft_ms": 240,
+        "total_ms": 2350,
+        "answer_ready_ms": 360,
+        "streaming": true,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "I'm sorry to hear that.",
+          "text": "I'm sorry about that.",
           "file": "audio/tts_live/case_05/v2_r1_0.mp3",
-          "dur_ms": 1260,
-          "tts_first_ms": 298,
-          "tts_total_ms": 523
+          "dur_ms": 1296,
+          "tts_first_ms": 210,
+          "tts_total_ms": 429
         },
         {
           "text": "We'll get a technician out to you.",
           "file": "audio/tts_live/case_05/v2_r1_1.mp3",
-          "dur_ms": 1476,
-          "tts_first_ms": 222,
-          "tts_total_ms": 443
+          "dur_ms": 1512,
+          "tts_first_ms": 245,
+          "tts_total_ms": 450
         },
         {
-          "text": "To confirm, the order number is 765432, correct?",
+          "text": "First, can you confirm the delivery address and phone number on the order?",
           "file": "audio/tts_live/case_05/v2_r1_2.mp3",
-          "dur_ms": 4932,
-          "tts_first_ms": 209,
-          "tts_total_ms": 603
+          "dur_ms": 3744,
+          "tts_first_ms": 248,
+          "tts_total_ms": 617
         }
       ],
       "timing": {
@@ -82,7 +84,7 @@
         },
         "v2": {
           "first_audio_ms": 100,
-          "effective_ms": 1070,
+          "effective_ms": 1003,
           "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_en.mp3"
         }
@@ -116,33 +118,35 @@
           478
         ]
       },
-      "reply": "Understood. We'll arrange a technician visit for the shaking. Can you confirm the delivery address and phone number for the visit?",
+      "reply": "I understand. We'll arrange a technician visit for the shaking. Can you confirm the delivery address and phone number on the order?",
       "llm": {
-        "ttft_ms": 441,
-        "total_ms": 700,
+        "ttft_ms": 262,
+        "total_ms": 1015,
+        "answer_ready_ms": 373,
+        "streaming": true,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "Understood.",
+          "text": "I understand.",
           "file": "audio/tts_live/case_05/v2_r2_0.mp3",
-          "dur_ms": 828,
-          "tts_first_ms": 225,
-          "tts_total_ms": 403
+          "dur_ms": 1008,
+          "tts_first_ms": 218,
+          "tts_total_ms": 418
         },
         {
           "text": "We'll arrange a technician visit for the shaking.",
           "file": "audio/tts_live/case_05/v2_r2_1.mp3",
-          "dur_ms": 2232,
-          "tts_first_ms": 193,
-          "tts_total_ms": 461
+          "dur_ms": 2268,
+          "tts_first_ms": 259,
+          "tts_total_ms": 525
         },
         {
-          "text": "Can you confirm the delivery address and phone number for the visit?",
+          "text": "Can you confirm the delivery address and phone number on the order?",
           "file": "audio/tts_live/case_05/v2_r2_2.mp3",
-          "dur_ms": 4212,
-          "tts_first_ms": 398,
-          "tts_total_ms": 612
+          "dur_ms": 3168,
+          "tts_first_ms": 249,
+          "tts_total_ms": 572
         }
       ],
       "timing": {
@@ -152,7 +156,7 @@
         },
         "v2": {
           "first_audio_ms": 100,
-          "effective_ms": 895,
+          "effective_ms": 820,
           "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_en.mp3"
         }
@@ -186,26 +190,28 @@
           565
         ]
       },
-      "reply": "We'll have a technician inspect it. Can you confirm the delivery address and phone number for the visit?",
+      "reply": "We'll send a technician to inspect it. Can you confirm the delivery address and phone number on the order?",
       "llm": {
-        "ttft_ms": 598,
-        "total_ms": 865,
+        "ttft_ms": 250,
+        "total_ms": 2455,
+        "answer_ready_ms": 429,
+        "streaming": true,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "We'll have a technician inspect it.",
+          "text": "We'll send a technician to inspect it.",
           "file": "audio/tts_live/case_05/v2_r3_0.mp3",
-          "dur_ms": 1908,
-          "tts_first_ms": 220,
-          "tts_total_ms": 483
+          "dur_ms": 1692,
+          "tts_first_ms": 264,
+          "tts_total_ms": 485
         },
         {
-          "text": "Can you confirm the delivery address and phone number for the visit?",
+          "text": "Can you confirm the delivery address and phone number on the order?",
           "file": "audio/tts_live/case_05/v2_r3_1.mp3",
-          "dur_ms": 3132,
-          "tts_first_ms": 261,
-          "tts_total_ms": 552
+          "dur_ms": 3348,
+          "tts_first_ms": 199,
+          "tts_total_ms": 569
         }
       ],
       "timing": {
@@ -215,7 +221,7 @@
         },
         "v2": {
           "first_audio_ms": 100,
-          "effective_ms": 1134,
+          "effective_ms": 1009,
           "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_en.mp3"
         }
@@ -248,26 +254,28 @@
           754
         ]
       },
-      "reply": "We'll book the technician visit once we have your address. What is the delivery address and phone number?",
+      "reply": "We'll book the technician visit once we confirm your address. What's the delivery address and phone number on the order?",
       "llm": {
-        "ttft_ms": 303,
-        "total_ms": 455,
+        "ttft_ms": 638,
+        "total_ms": 1441,
+        "answer_ready_ms": 784,
+        "streaming": true,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "We'll book the technician visit once we have your address.",
+          "text": "We'll book the technician visit once we confirm your address.",
           "file": "audio/tts_live/case_05/v2_r4_0.mp3",
-          "dur_ms": 2700,
-          "tts_first_ms": 221,
-          "tts_total_ms": 555
+          "dur_ms": 3024,
+          "tts_first_ms": 301,
+          "tts_total_ms": 636
         },
         {
-          "text": "What is the delivery address and phone number?",
+          "text": "What's the delivery address and phone number on the order?",
           "file": "audio/tts_live/case_05/v2_r4_1.mp3",
-          "dur_ms": 2592,
-          "tts_first_ms": 237,
-          "tts_total_ms": 505
+          "dur_ms": 2412,
+          "tts_first_ms": 255,
+          "tts_total_ms": 585
         }
       ],
       "timing": {
@@ -277,7 +285,7 @@
         },
         "v2": {
           "first_audio_ms": 100,
-          "effective_ms": 1029,
+          "effective_ms": 1590,
           "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_en.mp3"
         }
@@ -310,33 +318,35 @@
           610
         ]
       },
-      "reply": "The visit is free under warranty. If a part is needed, we'll confirm cost and timing with you. What's your delivery address and phone number?",
+      "reply": "The visit is covered under warranty. If a part is needed, we'll arrange it. What's the delivery address and phone number on the order?",
       "llm": {
-        "ttft_ms": 315,
-        "total_ms": 633,
+        "ttft_ms": 577,
+        "total_ms": 1282,
+        "answer_ready_ms": 736,
+        "streaming": true,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "The visit is free under warranty.",
+          "text": "The visit is covered under warranty.",
           "file": "audio/tts_live/case_05/v2_r5_0.mp3",
-          "dur_ms": 2376,
-          "tts_first_ms": 199,
-          "tts_total_ms": 517
+          "dur_ms": 2052,
+          "tts_first_ms": 223,
+          "tts_total_ms": 529
         },
         {
-          "text": "If a part is needed, we'll confirm cost and timing with you.",
+          "text": "If a part is needed, we'll arrange it.",
           "file": "audio/tts_live/case_05/v2_r5_1.mp3",
-          "dur_ms": 3744,
-          "tts_first_ms": 215,
-          "tts_total_ms": 819
+          "dur_ms": 1980,
+          "tts_first_ms": 300,
+          "tts_total_ms": 588
         },
         {
-          "text": "What's your delivery address and phone number?",
+          "text": "What's the delivery address and phone number on the order?",
           "file": "audio/tts_live/case_05/v2_r5_2.mp3",
-          "dur_ms": 2124,
-          "tts_first_ms": 215,
-          "tts_total_ms": 534
+          "dur_ms": 2448,
+          "tts_first_ms": 224,
+          "tts_total_ms": 477
         }
       ],
       "timing": {
@@ -346,7 +356,7 @@
         },
         "v2": {
           "first_audio_ms": 100,
-          "effective_ms": 875,
+          "effective_ms": 1320,
           "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_en.mp3"
         }
@@ -379,26 +389,28 @@
           360
         ]
       },
-      "reply": "Thank you. We still need your delivery address and phone number to book the visit.",
+      "reply": "We still need your delivery address and phone number to book the visit. Could you provide those?",
       "llm": {
-        "ttft_ms": 312,
-        "total_ms": 394,
+        "ttft_ms": 667,
+        "total_ms": 3151,
+        "answer_ready_ms": 864,
+        "streaming": true,
         "model": "deepseek-chat"
       },
       "sentences": [
         {
-          "text": "Thank you.",
+          "text": "We still need your delivery address and phone number to book the visit.",
           "file": "audio/tts_live/case_05/v2_r6_0.mp3",
-          "dur_ms": 828,
-          "tts_first_ms": 282,
-          "tts_total_ms": 473
+          "dur_ms": 3744,
+          "tts_first_ms": 194,
+          "tts_total_ms": 588
         },
         {
-          "text": "We still need your delivery address and phone number to book the visit.",
+          "text": "Could you provide those?",
           "file": "audio/tts_live/case_05/v2_r6_1.mp3",
-          "dur_ms": 3528,
-          "tts_first_ms": 237,
-          "tts_total_ms": 601
+          "dur_ms": 1368,
+          "tts_first_ms": 221,
+          "tts_total_ms": 447
         }
       ],
       "timing": {
@@ -408,7 +420,7 @@
         },
         "v2": {
           "first_audio_ms": 100,
-          "effective_ms": 704,
+          "effective_ms": 1168,
           "filler_ms": 100,
           "filler_file": "audio/tts_live/filler_en.mp3"
         }

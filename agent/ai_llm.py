@@ -54,16 +54,16 @@ def _bases(name: str) -> list[str]:
     return [override] if override else list(_BASES[name])
 
 
-def _chat(url: str, key: str, payload: dict) -> dict[str, Any]:
+def _chat(url: str, key: str, payload: dict, on_delta=None) -> dict[str, Any]:
     return stream_chat(url, payload, {
         "Authorization": f"Bearer {key}",
         "Content-Type": "application/json",
         "Accept": "text/event-stream",
-    })
+    }, on_delta=on_delta)
 
 
 def _openai_like(name: str, path: str, system: str, messages: list[dict],
-                 max_tokens: int, temperature: float) -> dict[str, Any]:
+                 max_tokens: int, temperature: float, on_delta=None) -> dict[str, Any]:
     key = credential(*_KEYS[name])
     payload = {
         "model": model(),
@@ -77,7 +77,7 @@ def _openai_like(name: str, path: str, system: str, messages: list[dict],
     def call(base: str) -> dict[str, Any]:
         nonlocal last
         try:
-            return _chat(base.rstrip("/") + path, key, payload)
+            return _chat(base.rstrip("/") + path, key, payload, on_delta)
         except Exception as e:  # noqa: BLE001 - 逐个地址重试
             last = describe(e) if not isinstance(e, RuntimeError) else str(e)
             raise
@@ -90,7 +90,7 @@ def _openai_like(name: str, path: str, system: str, messages: list[dict],
 
 
 def _minimax(system: str, messages: list[dict], max_tokens: int,
-             temperature: float, reasoning_effort: str) -> dict[str, Any]:
+             temperature: float, reasoning_effort: str, on_delta=None) -> dict[str, Any]:
     key = credential(*_KEYS["minimax"])
     payload: dict[str, Any] = {
         "model": model(),
@@ -108,7 +108,8 @@ def _minimax(system: str, messages: list[dict], max_tokens: int,
     def call(base: str) -> dict[str, Any]:
         nonlocal last
         try:
-            return _chat(base.rstrip("/") + "/v1/text/chatcompletion_v2", key, payload)
+            return _chat(base.rstrip("/") + "/v1/text/chatcompletion_v2", key, payload,
+                         on_delta)
         except Exception as e:  # noqa: BLE001 - 两个域名逐个试
             last = describe(e) if not isinstance(e, RuntimeError) else str(e)
             raise
@@ -121,13 +122,14 @@ def _minimax(system: str, messages: list[dict], max_tokens: int,
 
 
 def chat(system: str, messages: list[dict], max_tokens: int = 700,
-         temperature: float = 0.3, reasoning_effort: str = "minimal") -> dict[str, Any]:
+         temperature: float = 0.3, reasoning_effort: str = "minimal",
+         on_delta=None) -> dict[str, Any]:
     """统一入口：按 LLM_PROVIDER 派发到具体供应商。"""
     name = provider()
     if name == "minimax":
-        return _minimax(system, messages, max_tokens, temperature, reasoning_effort)
+        return _minimax(system, messages, max_tokens, temperature, reasoning_effort, on_delta)
     path = "/chat/completions"
-    return _openai_like(name, path, system, messages, max_tokens, temperature)
+    return _openai_like(name, path, system, messages, max_tokens, temperature, on_delta)
 
 
 # ------------------------------------------------------------------ 切句

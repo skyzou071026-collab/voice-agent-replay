@@ -203,7 +203,7 @@ def sse_events(resp: Any) -> Iterator[dict]:
 
 
 def stream_chat(url: str, payload: dict, headers: dict,
-                timeout: int = 120) -> dict[str, Any]:
+                timeout: int = 120, on_delta=None) -> dict[str, Any]:
     """流式对话，测「首字延迟」和「总耗时」，返回 {text, ttft_ms, total_ms}。
 
     OpenAI 兼容协议和 MiniMax 的 chatcompletion_v2 走同一个循环：
@@ -244,6 +244,11 @@ def stream_chat(url: str, payload: dict, headers: dict,
                     if ttft is None:
                         ttft = ms_since(t0)
                     parts.append(delta)
+                    if on_delta is not None:
+                        try:
+                            on_delta("".join(parts), ms_since(t0))
+                        except Exception:      # 回调出错不能打断生成
+                            pass
         if not parts and tail:
             # 有时返回的是一整个 JSON（不是 SSE），错误信息在里面
             try:
