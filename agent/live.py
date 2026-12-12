@@ -7,12 +7,14 @@
 真实链路的时间轴口径
 --------------------
 T0  用户说完（音频时长从文件头算）
-T1  客服第一个声音
-      v1 串行：asr_ms + llm_ttft + tts_first
-      v2 并行：300ms（预制应答先顶上）
+T1  首声：客服第一个声音
+      v1 串行：asr_ms + llm_ttft + tts_first（等识别、等模型、等合成）
+      v2 预录：预录应答直接从本地起播，按 100ms 计，不含识别
+T1b 复述确认起播
+      v2 = asr_ms + 确认语首包（实测）；识别慢只推后它，不再推后首声
 T2  实质回答开始
       v1 = T1
-      v2 = asr_ms + llm_ttft + tts_first
+      v2 = max(asr_ms + llm_ttft + tts_first, 复述确认播完 + 120)
 """
 
 from __future__ import annotations
@@ -25,6 +27,10 @@ from agent import schema
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIVE_DIR = os.path.join(ROOT, "data", "live")
+
+#: 预录应答的起播延迟。它是本地预录音频，不经过识别与合成，
+#: 只剩播放调度——这里按 100ms 计（设计假设，不是供应商实测值）。
+FILLER_START_MS = 100
 
 
 def live_path(case_id: str, ver: str) -> str:
@@ -64,8 +70,11 @@ def list_live() -> list[dict[str, Any]]:
     return out
 
 
-def load_live_session(case: dict[str, Any], ver: str) -> dict[str, Any] | None:
-    p = live_path(case["id"], ver)
+def load_live_session(case: dict[str, Any], ver: str,
+                      base_dir: str | None = None) -> dict[str, Any] | None:
+    """base_dir 用来读「修复前」的快照（data/live_before），默认读 data/live。"""
+    p = (os.path.join(base_dir, case["id"], f"{ver}.json") if base_dir
+         else live_path(case["id"], ver))
     if not os.path.exists(p):
         return None
     with open(p, encoding="utf-8") as f:
@@ -77,7 +86,7 @@ def load_live_session(case: dict[str, Any], ver: str) -> dict[str, Any] | None:
 
     rounds_out = []
     for item in raw["rounds"]:
-        t = item["timing"][ver]
+        t = (item.get("timing") or {}).get(ver) or {}
         sentences = item.get("sentences") or []
         filler = raw.get("filler") or {}
 
@@ -92,6 +101,18 @@ def load_live_session(case: dict[str, Any], ver: str) -> dict[str, Any] | None:
             item["sentences"][0].get("tts_first_ms") or 250 if item.get("sentences") else 0)
 
         chunks: list[dict[str, Any]] = []
+        # v2 的第一声是预录应答：用户一停就播，不等识别返回。
+        # 它只有几百毫秒（构建时按最窄空档裁过），一定在复述确认之前播完，
+        # 所以「识别慢」只推后复述确认，不再推后首声。
+        if ver == "v2" and filler.get("file"):
+            chunks.append({
+                "kind": "ack",
+                "text": filler.get("text") or "（预录应答）",
+                "slot": None,
+                "start_ms": FILLER_START_MS,
+                "end_ms": FILLER_START_MS + (filler.get("dur_ms") or 0),
+                "audio": {"src": "/" + filler["file"], "dur_ms": filler.get("dur_ms")},
+            })
         if ver == "v2" and item.get("echo", {}).get("file"):
             # 开场：复述用户刚说的问题并请对方确认（模板生成，不等模型）
             chunks.append({
@@ -103,18 +124,8 @@ def load_live_session(case: dict[str, Any], ver: str) -> dict[str, Any] | None:
                 "audio": {"src": "/" + item["echo"]["file"],
                           "dur_ms": item["echo"].get("dur_ms")},
             })
-            # 关键：答案必须等开场白说完再播，否则两条声音会叠在一起
-            cursor = max(answer_ready, chunks[0]["end_ms"] + 120)
-        elif ver == "v2" and filler.get("file"):
-            chunks.append({
-                "kind": "ack",
-                "text": "（预制应答，模型在后台思考）",
-                "slot": None,
-                "start_ms": t["first_audio_ms"],
-                "end_ms": t["first_audio_ms"] + (filler.get("dur_ms") or 0),
-                "audio": {"src": "/" + filler["file"], "dur_ms": filler.get("dur_ms")},
-            })
-            cursor = max(answer_ready, chunks[0]["end_ms"] + 120)
+            # 关键：答案必须等复述确认说完再播，否则两条声音会叠在一起
+            cursor = max(answer_ready, chunks[-1]["end_ms"] + 120)
         else:
             first_actual = answer_ready
             cursor = first_actual

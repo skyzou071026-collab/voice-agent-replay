@@ -35,6 +35,13 @@ ECHO_TEMPLATES = {
     ],
 }
 
+#: 开场白太长会把实质回答推后，超过时长上限时改用这组短模板：
+#: 只保留「复述 + 反问」，不带 "I'll take a look" 这类尾巴。
+SHORT_TEMPLATES = {
+    "en": ["{echo} — right?", "Got it — {echo}.", "{echo}?"],
+    "zh": ["{echo}，对吗？", "好的，{echo}。", "{echo}？"],
+}
+
 VOICES = {
     # 客服换成更利落的女声；中文用 Warm_Girl（和之前的 yujie 明显不同）
     "agent": {"en": "English_ConfidentWoman", "zh": "Chinese (Mandarin)_Warm_Girl"},
@@ -150,8 +157,79 @@ def _fit_clauses(text: str, lang: str, budget: int) -> str:
     return out.strip(" ,.!?;，。！？；：、")
 
 
-def echo_of(asr_text: str, lang: str, max_words: int = 18, seed: str = "") -> str:
-    """复述确认：尽量完整地复述用户这句话，按小句边界停，不从中间截断。"""
+_EN_DANGLING = {"my", "your", "our", "his", "her", "its", "their", "the", "a", "an",
+                "this", "that", "these", "those", "in", "on", "at", "for", "from", "by",
+                "to", "of", "and", "but", "or", "with", "is", "are", "was", "were", "do",
+                "does", "did", "will", "would", "can", "could", "have", "has", "had", "not"}
+_EN_STOP = {"i", "you", "we", "it", "is", "are", "was", "were", "the", "a", "an", "and",
+            "but", "or", "to", "of", "in", "on", "at", "for", "that", "this", "my", "your",
+            "do", "does", "not", "be", "so", "if", "about"}
+_ZH_DANGLING = ("的", "和", "跟", "因为", "所以", "而且", "但是", "我", "你", "您", "是")
+
+
+def _strip_tail(text: str, lang: str) -> str:
+    """去掉句末悬空的虚词：「with my.」→「with」。"""
+    if lang == "zh":
+        s, changed = text, True
+        while changed and len(s) > 4:
+            changed = False
+            for w in _ZH_DANGLING:
+                if s.endswith(w):
+                    s, changed = s[:-len(w)], True
+        return s
+    words = text.split()
+    while words and words[-1].lower().strip(",.;:!?") in _EN_DANGLING:
+        words.pop()
+    return " ".join(words)
+
+
+def _content_score(text: str, lang: str) -> int:
+    if lang == "zh":
+        return len([c for c in text if c not in "，。？！、；： "])
+    return sum(1 for w in (text or "").lower().split()
+               if w.strip(",.;:!?") not in _EN_STOP)
+
+
+def _informative(pick: str, sentences: list[str], lang: str, budget: int):
+    """选信息量最大的那一段：当前这句太短就换句中更有内容的小句。
+
+    流式识别会把一句话切成几块，拼回来常有「with my.」「Good,」这种半截小句，
+    直接复述会得到「Good?」——这里改成挑内容最多的小句，太短就返回 None。
+    """
+    cand = _strip_tail(pick, lang)
+    best, best_score = cand, _content_score(cand, lang)
+    if best_score >= (5 if lang == "zh" else 3):
+        return best
+    for s in sentences:
+        for c in _clauses(to_second_person(s, lang)):
+            c = _strip_tail(c.strip(" ,.!?;，。！？；：、"), lang)
+            words = len(c.replace(" ", "")) if lang == "zh" else len(c.split())
+            if words > budget:
+                continue
+            score = _content_score(c, lang)
+            if score > best_score:
+                best, best_score = c, score
+    return best if best_score >= (5 if lang == "zh" else 2) else None
+
+
+def pick_short_template(lang: str, seed: str) -> str:
+    options = SHORT_TEMPLATES.get(lang) or SHORT_TEMPLATES["en"]
+    case_part, _, round_part = seed.partition("-r")
+    try:
+        n = int(round_part)
+    except ValueError:
+        n = 0
+    h = int(hashlib.sha256(case_part.encode("utf-8")).hexdigest()[:8], 16)
+    return options[(h + max(n - 1, 0)) % len(options)]
+
+
+def echo_of(asr_text: str, lang: str, max_words: int = 18, seed: str = "",
+            budget: int | None = None, short: bool = False) -> str:
+    """复述确认：尽量完整地复述用户这句话，按小句边界停，不从中间截断。
+
+    budget 是复述部分的预算（中文按字数、英文按词数）。不给就用默认值，
+    给的话会被调用方用来压短开场白——开场白太长会把实质回答推后。
+    """
     text = (asr_text or "").strip()
     sentences = [p.strip() for p in re.split(r"(?<=[.!?。！？])\s*", text) if p.strip()]
     pick = sentences[0] if sentences else text
@@ -165,12 +243,18 @@ def echo_of(asr_text: str, lang: str, max_words: int = 18, seed: str = "") -> st
     pick = to_second_person(pick, lang)
 
     # 中文按字数、英文按词数给预算；整句拿，不切词
-    budget = 26 if lang == "zh" else 18
+    if budget is None:
+        budget = 26 if lang == "zh" else 18
     pick = _fit_clauses(pick, lang, budget)
+    if short:
+        pick = _informative(pick, sentences, lang, budget)
+        if not pick:                       # 复述不出有内容的一句，就退回一句通用确认
+            return "Let me check that for you." if lang != "zh" else "我查一下，好吗？"
     if not pick:
         pick = sentences[0] if sentences else text
 
-    tpl = pick_template(lang, seed or pick)
+    tpl = (pick_short_template(lang, seed or pick) if short
+           else pick_template(lang, seed or pick))
     prefix = tpl.split("{echo}")[0]
     mid_sentence = bool(prefix) and not prefix.rstrip().endswith(".")
     if mid_sentence and pick[:1].isupper() and pick.split()[0] not in ("I", "I'm"):

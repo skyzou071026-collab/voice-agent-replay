@@ -11,8 +11,10 @@
 ------------------------------------------
 v1 串行：ASR 完 → 等模型想完 → 合成第一句 → 才开口
          T1 = asr + ttft + tts_first            （用户听到的是一段真实的长静默）
-v2 并行：ASR 完 → 300ms 内先播一句预制应答 → 模型在后台想 → 首句一到就接
-         T1 = 300ms，T2 = asr + ttft + tts_first
+v2 预录：用户一停 → 100ms 内先播预录应答 → 识别回来接复述确认 → 首句一到就接
+         T1 = 100ms（预录应答起播，不含识别）
+         T1b = asr + 确认语首包（识别慢只推后这句）
+         T2 = max(asr + ttft + tts_first, 复述确认播完 + 120)
 
 产物
 ----
@@ -38,7 +40,11 @@ from agent import ai_asr, ai_llm, ai_tts, opener, pipeline, policy, textfix  # n
 
 LIVE_DIR = os.path.join(ROOT, "data", "live")
 AUDIO_LIVE = os.path.join(ROOT, "audio", "tts_live")
-FILLER_MS = 300
+#: 预录应答的起播延迟（本地预录音频，不含识别；设计假设）
+FILLER_MS = 100
+#: 预录应答的文案与裁剪上限：必须短于「识别完成到复述确认起播」的最窄空档（实测 586ms）
+FILLER_TEXT = {"en": "Right.", "zh": "好的。"}
+FILLER_MAX_MS = 480
 #: 开场不再是"稍等我查一下"这种空话，而是把用户的问题复述一遍并请对方确认——
 #: 这样等待的时间是"有用的话"，而且确认由系统模板生成，不占模型时间。
 ECHO_TEMPLATES = {
@@ -88,15 +94,57 @@ def mp3_len(data: bytes) -> int:
 
 
 def ensure_filler(lang: str, voice: str) -> dict[str, Any]:
-    """保留旧接口：没有逐轮确认时的兜底应答。"""
+    """预录应答：用户一停就播的第一声，不等识别、不等模型。
+
+    只有几百毫秒，必须短于「识别完成到复述确认起播」的最窄空档，
+    否则会和复述确认撞在一起。所以合成后按帧裁到 FILLER_MAX_MS。
+    """
     rel = f"filler_{lang}.mp3"
     path = os.path.join(AUDIO_LIVE, rel)
-    text = pick_template(lang, f"filler-{lang}").format(echo="that")
+    text = FILLER_TEXT.get(lang) or FILLER_TEXT["en"]
     if os.path.exists(path):
         return {"file": f"audio/tts_live/{rel}", "dur_ms": mp3_len_path(path), "text": text}
     r = ai_tts.tts(text, voice, VOICES["agent_speed"][lang])
-    dur = save_mp3(path, r["mp3"])
+    dur = save_mp3(path, trim_mp3(r["mp3"], FILLER_MAX_MS))
     return {"file": f"audio/tts_live/{rel}", "dur_ms": dur, "tts_ms": r["first_ms"], "text": text}
+
+
+def trim_mp3(data: bytes, target_ms: int) -> bytes:
+    """按帧保留前 target_ms 毫秒，只砍尾部静音帧，不动帧内数据。"""
+    bits_v1 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0]
+    bits_v2 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0]
+    srates = {3: [44100, 48000, 32000], 2: [22050, 24000, 16000], 0: [11025, 12000, 8000]}
+    off, head = 0, b""
+    if data[:3] == b"ID3":
+        sz = (((data[6] & 0x7F) << 21) | ((data[7] & 0x7F) << 14)
+              | ((data[8] & 0x7F) << 7) | (data[9] & 0x7F))
+        off = 10 + sz
+        head = data[:off]
+    total, end = 0.0, off
+    while off + 4 <= len(data):
+        if data[off] != 0xFF or (data[off + 1] & 0xE0) != 0xE0:
+            off += 1
+            continue
+        b1, b2 = data[off + 1], data[off + 2]
+        ver_id = (b1 >> 3) & 0x03
+        layer = (b1 >> 1) & 0x03
+        br_idx, sr_idx = (b2 >> 4) & 0x0F, (b2 >> 2) & 0x03
+        pad = (b2 >> 1) & 0x01
+        if layer != 1 or br_idx in (0, 15) or sr_idx == 3:
+            off += 1
+            continue
+        br = (bits_v1 if ver_id == 3 else bits_v2)[br_idx] * 1000
+        sr = srates[ver_id][sr_idx]
+        if ver_id == 3:
+            samples, flen = 1152, int(144 * br / sr) + pad
+        else:
+            samples, flen = 576, int(72 * br / sr) + pad
+        if total + samples / sr * 1000 > target_ms and total > 0:
+            break
+        total += samples / sr * 1000
+        off += flen
+        end = off
+    return head + data[end:]
 
 
 def pick_template(lang: str, seed: str) -> str:
@@ -180,7 +228,9 @@ def build(case_id: str, ver: str, force: bool = False) -> dict[str, Any]:
 
         # 复述确认：用识别文本套模板，不经过模型，所以 300ms 就能开口
         echo_text = echo_of(a["text"], lang, seed=f"{case_id}-r{n}")
-        echo_rel = f"{case_id}/echo_r{n}.mp3"
+        # 开场白音频按「是否重跑」分文件：默认沿用共享的 echo_r{n}.mp3（v1 / v2 的老快照
+        # 正在引用它，不能被覆盖）；--force 重跑时写到自己版本的文件里，首包延迟重新实测。
+        echo_rel = f"{case_id}/echo_r{n}.mp3" if not force else f"{case_id}/echo_r{n}_{ver}.mp3"
         echo_path = os.path.join(AUDIO_LIVE, *echo_rel.split("/"))
         if os.path.exists(echo_path) and not force:
             echo_dur = mp3_len_path(echo_path)
