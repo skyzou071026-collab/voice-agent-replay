@@ -12,10 +12,11 @@
     {
       "n": 1,
       "echo": {
-        "text": "Got it — and you are calling about order number one two.",
-        "file": "audio/tts_live/echo_r1_v2.mp3",
-        "dur_ms": 2412,
-        "tts_first_ms": 348
+        "text": "I'm sorry about this — let me look into it for you.",
+        "file": "audio/tts_live/case_01/generic_r1_v2.mp3",
+        "dur_ms": 2196,
+        "tts_first_ms": 302,
+        "kind": "generic"
       },
       "user_text_script": "I am extremely dissatisfied with my recent order. My name is John Davis, and the refrigerator I ordered arrived yesterday and it is damaged.",
       "user_audio": {
@@ -93,9 +94,9 @@
       "n": 2,
       "echo": {
         "text": "The order number is one, two, three?",
-        "file": "audio/tts_live/echo_r2_v2.mp3",
-        "dur_ms": 3276,
-        "tts_first_ms": 202
+        "file": "audio/tts_live/case_01/echo_r2_v2.mp3",
+        "dur_ms": 3492,
+        "tts_first_ms": 192
       },
       "user_text_script": "The order number is 123456. It is the FR-4401, and there is a huge dent on the side. It is not cooling properly either.",
       "user_audio": {
@@ -166,9 +167,9 @@
       "n": 3,
       "echo": {
         "text": "You found it right after the delivery — right?",
-        "file": "audio/tts_live/echo_r3_v2.mp3",
-        "dur_ms": 2160,
-        "tts_first_ms": 275
+        "file": "audio/tts_live/case_01/echo_r3_v2.mp3",
+        "dur_ms": 1908,
+        "tts_first_ms": 180
       },
       "user_text_script": "I found it right after the delivery team left. I have been without a working fridge for two days now, and the food is spoiling.",
       "user_audio": {
@@ -237,9 +238,9 @@
       "n": 4,
       "echo": {
         "text": "Got it — you demand a replacement, and you want it.",
-        "file": "audio/tts_live/echo_r4_v2.mp3",
-        "dur_ms": 2916,
-        "tts_first_ms": 224
+        "file": "audio/tts_live/case_01/echo_r4_v2.mp3",
+        "dur_ms": 2664,
+        "tts_first_ms": 202
       },
       "user_text_script": "I demand a replacement, and I want it delivered as soon as possible.",
       "user_audio": {
@@ -306,9 +307,9 @@
       "n": 5,
       "echo": {
         "text": "How fast can we actually get it here?",
-        "file": "audio/tts_live/echo_r5_v2.mp3",
-        "dur_ms": 1728,
-        "tts_first_ms": 230
+        "file": "audio/tts_live/case_01/echo_r5_v2.mp3",
+        "dur_ms": 1908,
+        "tts_first_ms": 215
       },
       "user_text_script": "How fast can you actually get it here? And who pays for the return?",
       "user_audio": {
@@ -376,9 +377,9 @@
       "n": 6,
       "echo": {
         "text": "All right, that works for me — right?",
-        "file": "audio/tts_live/echo_r6_v2.mp3",
-        "dur_ms": 2052,
-        "tts_first_ms": 244
+        "file": "audio/tts_live/case_01/echo_r6_v2.mp3",
+        "dur_ms": 2160,
+        "tts_first_ms": 209
       },
       "user_text_script": "Alright, that works for me. Nothing else.",
       "user_audio": {

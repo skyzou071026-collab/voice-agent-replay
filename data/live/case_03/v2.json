@@ -12,10 +12,11 @@
     {
       "n": 1,
       "echo": {
-        "text": "To inquire about the AC 789?",
-        "file": "audio/tts_live/echo_r1_v2.mp3",
-        "dur_ms": 3384,
-        "tts_first_ms": 338
+        "text": "I'm sorry about this — let me look into it for you.",
+        "file": "audio/tts_live/case_03/generic_r1_v2.mp3",
+        "dur_ms": 2160,
+        "tts_first_ms": 297,
+        "kind": "generic"
       },
       "user_text_script": "Hello, I am Sarah Miller. I am calling to inquire about the AC-7892 air conditioner unit. I saw it on your website and I have a few questions.",
       "user_audio": {
@@ -88,9 +89,9 @@
       "n": 2,
       "echo": {
         "text": "It is four bedroom of about eighteen — right?",
-        "file": "audio/tts_live/echo_r2_v2.mp3",
-        "dur_ms": 3132,
-        "tts_first_ms": 199
+        "file": "audio/tts_live/case_03/echo_r2_v2.mp3",
+        "dur_ms": 2196,
+        "tts_first_ms": 313
       },
       "user_text_script": "It is for a bedroom of about 18 square meters. First question: what is the BTU rating?",
       "user_audio": {
@@ -158,9 +159,9 @@
       "n": 3,
       "echo": {
         "text": "Got it — second question, does it come.",
-        "file": "audio/tts_live/echo_r3_v2.mp3",
-        "dur_ms": 2700,
-        "tts_first_ms": 330
+        "file": "audio/tts_live/case_03/echo_r3_v2.mp3",
+        "dur_ms": 2160,
+        "tts_first_ms": 218
       },
       "user_text_script": "Second question: does it come with a remote control, or is that sold separately?",
       "user_audio": {
@@ -228,9 +229,9 @@
       "n": 4,
       "echo": {
         "text": "And how long does delivery take?",
-        "file": "audio/tts_live/echo_r4_v2.mp3",
+        "file": "audio/tts_live/case_03/echo_r4_v2.mp3",
         "dur_ms": 2124,
-        "tts_first_ms": 318
+        "tts_first_ms": 251
       },
       "user_text_script": "Good. What about installation, and how long does delivery take?",
       "user_audio": {
@@ -297,9 +298,9 @@
       "n": 5,
       "echo": {
         "text": "And what is the warranty — right?",
-        "file": "audio/tts_live/echo_r5_v2.mp3",
-        "dur_ms": 1980,
-        "tts_first_ms": 238
+        "file": "audio/tts_live/case_03/echo_r5_v2.mp3",
+        "dur_ms": 1800,
+        "tts_first_ms": 229
       },
       "user_text_script": "And what is the warranty?",
       "user_audio": {
@@ -365,9 +366,9 @@
       "n": 6,
       "echo": {
         "text": "Got it — that answers everything.",
-        "file": "audio/tts_live/echo_r6_v2.mp3",
-        "dur_ms": 1656,
-        "tts_first_ms": 198
+        "file": "audio/tts_live/case_03/echo_r6_v2.mp3",
+        "dur_ms": 1512,
+        "tts_first_ms": 278
       },
       "user_text_script": "That answers everything, thank you.",
       "user_audio": {

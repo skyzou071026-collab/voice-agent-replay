@@ -12,10 +12,11 @@
     {
       "n": 1,
       "echo": {
-        "text": "您要投诉，您姓王，对吗？",
-        "file": "audio/tts_live/echo_r1_v2.mp3",
-        "dur_ms": 2628,
-        "tts_first_ms": 249
+        "text": "非常抱歉，我先帮您记下来。",
+        "file": "audio/tts_live/case_06/generic_r1_v2.mp3",
+        "dur_ms": 2592,
+        "tts_first_ms": 257,
+        "kind": "generic"
       },
       "user_text_script": "我要投诉。我姓王，洗衣机昨天刚送到，一开机就不对劲。",
       "user_audio": {
@@ -76,9 +77,9 @@
       "n": 2,
       "echo": {
         "text": "好的，订单号是八零零幺。",
-        "file": "audio/tts_live/echo_r2_v2.mp3",
-        "dur_ms": 2556,
-        "tts_first_ms": 222
+        "file": "audio/tts_live/case_06/echo_r2_v2.mp3",
+        "dur_ms": 2700,
+        "tts_first_ms": 304
       },
       "user_text_script": "订单号是 800123，型号 WASHER-9000。脱水的时候声音特别大，整个机器都在抖。",
       "user_audio": {
@@ -155,9 +156,9 @@
       "n": 3,
       "echo": {
         "text": "您试过把地脚调平了？",
-        "file": "audio/tts_live/echo_r3_v2.mp3",
-        "dur_ms": 2052,
-        "tts_first_ms": 197
+        "file": "audio/tts_live/case_06/echo_r3_v2.mp3",
+        "dur_ms": 1944,
+        "tts_first_ms": 304
       },
       "user_text_script": "我试过把地脚调平了，还是没有用，而且现在机器已经不敢用了。",
       "user_audio": {
@@ -225,9 +226,9 @@
       "n": 4,
       "echo": {
         "text": "我们打算怎么处理，对吗？",
-        "file": "audio/tts_live/echo_r4_v2.mp3",
-        "dur_ms": 2052,
-        "tts_first_ms": 288
+        "file": "audio/tts_live/case_06/echo_r4_v2.mp3",
+        "dur_ms": 2124,
+        "tts_first_ms": 226
       },
       "user_text_script": "你们打算怎么处理？我要换一台。",
       "user_audio": {
@@ -287,9 +288,9 @@
       "n": 5,
       "echo": {
         "text": "好的，换的话，多久能到。",
-        "file": "audio/tts_live/echo_r5_v2.mp3",
+        "file": "audio/tts_live/case_06/echo_r5_v2.mp3",
         "dur_ms": 2340,
-        "tts_first_ms": 248
+        "tts_first_ms": 261
       },
       "user_text_script": "换的话多久能到？上门费谁出？",
       "user_audio": {
@@ -356,9 +357,9 @@
       "n": 6,
       "echo": {
         "text": "那就这样？",
-        "file": "audio/tts_live/echo_r6_v2.mp3",
+        "file": "audio/tts_live/case_06/echo_r6_v2.mp3",
         "dur_ms": 1116,
-        "tts_first_ms": 291
+        "tts_first_ms": 233
       },
       "user_text_script": "好的，那就这样，谢谢。",
       "user_audio": {

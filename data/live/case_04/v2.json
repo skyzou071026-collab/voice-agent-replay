@@ -12,10 +12,11 @@
     {
       "n": 1,
       "echo": {
-        "text": "Got it — can we please Please look into this and tell you where your order.",
-        "file": "audio/tts_live/echo_r1_v2.mp3",
-        "dur_ms": 3420,
-        "tts_first_ms": 483
+        "text": "I'm sorry about this — let me look into it for you.",
+        "file": "audio/tts_live/case_04/generic_r1_v2.mp3",
+        "dur_ms": 2268,
+        "tts_first_ms": 231,
+        "kind": "generic"
       },
       "user_text_script": "I am calling about the HD-2771 hard drive I ordered. This is Linda Garcia. It was supposed to arrive three days ago and I have had no updates.",
       "user_audio": {
@@ -107,9 +108,9 @@
       "n": 2,
       "echo": {
         "text": "The order number is six five four?",
-        "file": "audio/tts_live/echo_r2_v2.mp3",
-        "dur_ms": 2412,
-        "tts_first_ms": 204
+        "file": "audio/tts_live/case_04/echo_r2_v2.mp3",
+        "dur_ms": 1980,
+        "tts_first_ms": 283
       },
       "user_text_script": "The order number is 654321. The tracking page just says in transit, and it has said that for five days.",
       "user_audio": {
@@ -186,9 +187,9 @@
       "n": 3,
       "echo": {
         "text": "The delay is already causing problems — right?",
-        "file": "audio/tts_live/echo_r3_v2.mp3",
-        "dur_ms": 2268,
-        "tts_first_ms": 327
+        "file": "audio/tts_live/case_04/echo_r3_v2.mp3",
+        "dur_ms": 2232,
+        "tts_first_ms": 212
       },
       "user_text_script": "I need this for my business. The delay is already causing problems for my clients.",
       "user_audio": {
@@ -263,9 +264,9 @@
       "n": 4,
       "echo": {
         "text": "Got it — so what are we going to do about it.",
-        "file": "audio/tts_live/echo_r4_v2.mp3",
-        "dur_ms": 2376,
-        "tts_first_ms": 248
+        "file": "audio/tts_live/case_04/echo_r4_v2.mp3",
+        "dur_ms": 2268,
+        "tts_first_ms": 291
       },
       "user_text_script": "So what are you going to do about it?",
       "user_audio": {
@@ -331,9 +332,9 @@
       "n": 5,
       "echo": {
         "text": "Send the second one, but you want to know when?",
-        "file": "audio/tts_live/echo_r5_v2.mp3",
-        "dur_ms": 2520,
-        "tts_first_ms": 217
+        "file": "audio/tts_live/case_04/echo_r5_v2.mp3",
+        "dur_ms": 2412,
+        "tts_first_ms": 193
       },
       "user_text_script": "Send the second one, but I want to know when it will actually be here.",
       "user_audio": {
@@ -400,9 +401,9 @@
       "n": 6,
       "echo": {
         "text": "Fine, Thursday then — right?",
-        "file": "audio/tts_live/echo_r6_v2.mp3",
-        "dur_ms": 2052,
-        "tts_first_ms": 234
+        "file": "audio/tts_live/case_04/echo_r6_v2.mp3",
+        "dur_ms": 1656,
+        "tts_first_ms": 506
       },
       "user_text_script": "Fine. Thursday then.",
       "user_audio": {

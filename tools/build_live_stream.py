@@ -42,6 +42,21 @@ TMP = os.path.join(AUDIO_LIVE, "_chunks")
 FILLER_MS = 100
 FILLER_TEXT = {"en": "Right.", "zh": "好的。"}
 ECHO_MAX_MS = 3500
+#: 第一轮是「投诉描述」，话长、识别也碎。这一轮用预置的通用应答复述——
+#: 不依赖识别出的细节，也不承诺任何政策，纯粹把时间买下来给模型思考。
+GENERIC_MAX_MS = 2600
+GENERIC_REPLY = {
+    "en": [
+        "I'm sorry about this — let me look into it for you.",
+        "I'm sorry — let me check that for you.",
+        "Sorry — checking now.",
+    ],
+    "zh": [
+        "非常抱歉，我先帮您记下来。",
+        "很抱歉，我看一下。",
+        "抱歉，我查一下。",
+    ],
+}
 #: 先试短模板（复述完整、只是去掉尾巴），再收紧预算——不要把复述切在数字中间
 ECHO_PLAN = {"en": [(True, 14), (True, 9), (False, 14)], "zh": [(True, 20), (True, 12), (False, 20)]}
 
@@ -214,16 +229,35 @@ def save_mp3(path: str, data: bytes) -> int:
     return mp3_duration_ms(path)
 
 
-def make_echo(asr_text: str, lang: str, seed: str, voice: str, speed: float, ver: str, n: int):
+def make_echo(asr_text: str, lang: str, seed: str, voice: str, speed: float, ver: str,
+              n: int, case_id: str):
     """复述确认：超时长上限就换短模板 / 收紧预算，返回文本、音频与实测首包。"""
     best = None
     for short, budget in ECHO_PLAN[lang]:
         text = opener.echo_of(asr_text, lang, seed=seed, budget=budget, short=short)
         r = tts_retry(text, voice, speed)
-        rel = f"audio/tts_live/echo_r{n}_{ver}.mp3"
-        dur = save_mp3(os.path.join(AUDIO_LIVE, f"echo_r{n}_{ver}.mp3"), r["mp3"])
+        # 每个案例的开场白文案不同，音频必须按案例分开存，否则会互相覆盖
+        rel = f"audio/tts_live/{case_id}/echo_r{n}_{ver}.mp3"
+        dur = save_mp3(os.path.join(AUDIO_LIVE, case_id, f"echo_r{n}_{ver}.mp3"), r["mp3"])
         best = {"text": text, "file": rel, "dur_ms": dur, "tts_first_ms": r["first_ms"]}
         if dur <= ECHO_MAX_MS:
+            break
+    return best
+
+
+def make_generic(lang: str, voice: str, speed: float, case_id: str, n: int):
+    """首轮通用应答：预置文案 + 预合成，和识别结果无关，所以不受切块影响。
+
+    一档太长就换下一档——这句是拿来买时间的，太长反而把实质回答推后。
+    """
+    best = None
+    for text in (GENERIC_REPLY.get(lang) or GENERIC_REPLY["en"]):
+        r = tts_retry(text, voice, speed)
+        rel = f"audio/tts_live/{case_id}/generic_r{n}_v2.mp3"
+        dur = save_mp3(os.path.join(AUDIO_LIVE, case_id, f"generic_r{n}_v2.mp3"), r["mp3"])
+        best = {"text": text, "file": rel, "dur_ms": dur,
+                "tts_first_ms": r["first_ms"], "kind": "generic"}
+        if dur <= GENERIC_MAX_MS:
             break
     return best
 
@@ -256,7 +290,8 @@ def build(case_id: str, chunk_ms: int, lead_ms: int) -> dict[str, Any]:
         history.append({"role": "user", "content": a["text"]})
 
         seed = f"{case_id}-r{n}"
-        echo = make_echo(a["text"], lang, seed, voice, speed, "v2", n)
+        echo = (make_generic(lang, voice, speed, case_id, n) if n == 1
+                else make_echo(a["text"], lang, seed, voice, speed, "v2", n, case_id))
         r = ai_llm.chat(system, history, max_tokens=700, temperature=0.3)
         history.append({"role": "assistant", "content": r["text"]})
         cleaned = textfix.sanitize(r["text"])
@@ -322,7 +357,9 @@ def refresh_echoes(case_id: str) -> int:
     for rnd in data["rounds"]:
         n = rnd["n"]
         old = (rnd.get("echo") or {}).get("dur_ms")
-        echo = make_echo(rnd["asr"]["text"], lang, f"{case_id}-r{n}", voice, speed, "v2", n)
+        echo = (make_generic(lang, voice, speed, case_id, n) if n == 1
+                else make_echo(rnd["asr"]["text"], lang, f"{case_id}-r{n}", voice, speed,
+                               "v2", n, case_id))
         rnd["echo"] = echo
         n_done += 1
         print("   R%d 开场白 %sms → %sms  %r" % (n, old, echo["dur_ms"], echo["text"]))

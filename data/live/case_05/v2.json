@@ -12,10 +12,11 @@
     {
       "n": 1,
       "echo": {
-        "text": "Technician to come out and fix this as soon?",
-        "file": "audio/tts_live/echo_r1_v2.mp3",
-        "dur_ms": 1980,
-        "tts_first_ms": 232
+        "text": "I'm sorry about this — let me look into it for you.",
+        "file": "audio/tts_live/case_05/generic_r1_v2.mp3",
+        "dur_ms": 2556,
+        "tts_first_ms": 238,
+        "kind": "generic"
       },
       "user_text_script": "I am calling to complain about the washer-dryer combo I purchased. This is Angela Ramirez, and my order number is 765432. It is making an incredibly loud noise.",
       "user_audio": {
@@ -92,9 +93,9 @@
       "n": 2,
       "echo": {
         "text": "It shakes violently during the spin — right?",
-        "file": "audio/tts_live/echo_r2_v2.mp3",
+        "file": "audio/tts_live/case_05/echo_r2_v2.mp3",
         "dur_ms": 2268,
-        "tts_first_ms": 301
+        "tts_first_ms": 247
       },
       "user_text_script": "It shakes violently during the spin cycle, and I am worried it is going to break down completely.",
       "user_audio": {
@@ -162,9 +163,9 @@
       "n": 3,
       "echo": {
         "text": "Got it — the shipping bolts were removed at installation.",
-        "file": "audio/tts_live/echo_r3_v2.mp3",
-        "dur_ms": 2592,
-        "tts_first_ms": 248
+        "file": "audio/tts_live/case_05/echo_r3_v2.mp3",
+        "dur_ms": 2772,
+        "tts_first_ms": 247
       },
       "user_text_script": "The shipping bolts were removed at installation, and the floor is tiled and level. So what now?",
       "user_audio": {
@@ -225,9 +226,9 @@
       "n": 4,
       "echo": {
         "text": "You want a technician to come out and fix it?",
-        "file": "audio/tts_live/echo_r4_v2.mp3",
-        "dur_ms": 1908,
-        "tts_first_ms": 317
+        "file": "audio/tts_live/case_05/echo_r4_v2.mp3",
+        "dur_ms": 1836,
+        "tts_first_ms": 249
       },
       "user_text_script": "I want a technician to come out and fix it. When can someone come?",
       "user_audio": {
@@ -287,9 +288,9 @@
       "n": 5,
       "echo": {
         "text": "And what if he does not have the part — right?",
-        "file": "audio/tts_live/echo_r5_v2.mp3",
-        "dur_ms": 2556,
-        "tts_first_ms": 239
+        "file": "audio/tts_live/case_05/echo_r5_v2.mp3",
+        "dur_ms": 1800,
+        "tts_first_ms": 204
       },
       "user_text_script": "And what if he does not have the part? And is the visit chargeable?",
       "user_audio": {
@@ -356,9 +357,9 @@
       "n": 6,
       "echo": {
         "text": "Got it — all right, book it.",
-        "file": "audio/tts_live/echo_r6_v2.mp3",
-        "dur_ms": 1440,
-        "tts_first_ms": 235
+        "file": "audio/tts_live/case_05/echo_r6_v2.mp3",
+        "dur_ms": 1548,
+        "tts_first_ms": 244
       },
       "user_text_script": "Alright, book it. Thank you.",
       "user_audio": {

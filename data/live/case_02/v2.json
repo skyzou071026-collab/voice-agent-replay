@@ -12,10 +12,11 @@
     {
       "n": 1,
       "echo": {
-        "text": "Number nine eight seven six five four?",
-        "file": "audio/tts_live/echo_r1_v2.mp3",
-        "dur_ms": 2412,
-        "tts_first_ms": 238
+        "text": "I'm sorry — let me check that for you.",
+        "file": "audio/tts_live/case_02/generic_r1_v2.mp3",
+        "dur_ms": 1800,
+        "tts_first_ms": 275,
+        "kind": "generic"
       },
       "user_text_script": "Hi, this is Maria Rodriguez. I am having trouble with my LAP-2110 laptop, order number 987654. The Wi-Fi keeps disconnecting and I cannot get a stable connection.",
       "user_audio": {
@@ -107,9 +108,9 @@
       "n": 2,
       "echo": {
         "text": "You bought it about two months ago — right?",
-        "file": "audio/tts_live/echo_r2_v2.mp3",
-        "dur_ms": 1908,
-        "tts_first_ms": 272
+        "file": "audio/tts_live/case_02/echo_r2_v2.mp3",
+        "dur_ms": 1836,
+        "tts_first_ms": 192
       },
       "user_text_script": "I bought it about two months ago. I have restarted it many times and checked my router, but everything else on the network works fine.",
       "user_audio": {
@@ -185,9 +186,9 @@
       "n": 3,
       "echo": {
         "text": "Got it — it happens in the living room.",
-        "file": "audio/tts_live/echo_r3_v2.mp3",
-        "dur_ms": 1656,
-        "tts_first_ms": 226
+        "file": "audio/tts_live/case_02/echo_r3_v2.mp3",
+        "dur_ms": 1800,
+        "tts_first_ms": 216
       },
       "user_text_script": "It happens in the living room, but when I sit next to the router it seems to stay connected longer.",
       "user_audio": {
@@ -255,9 +256,9 @@
       "n": 4,
       "echo": {
         "text": "It is a dual band router from your building?",
-        "file": "audio/tts_live/echo_r4_v2.mp3",
-        "dur_ms": 2160,
-        "tts_first_ms": 215
+        "file": "audio/tts_live/case_02/echo_r4_v2.mp3",
+        "dur_ms": 2268,
+        "tts_first_ms": 225
       },
       "user_text_script": "It is a dual-band router from my building. So what do you want me to do now?",
       "user_audio": {
@@ -325,9 +326,9 @@
       "n": 5,
       "echo": {
         "text": "And if the driver update does not fix it — right?",
-        "file": "audio/tts_live/echo_r5_v2.mp3",
-        "dur_ms": 2196,
-        "tts_first_ms": 307
+        "file": "audio/tts_live/case_02/echo_r5_v2.mp3",
+        "dur_ms": 2340,
+        "tts_first_ms": 188
       },
       "user_text_script": "And if the driver update does not fix it, what happens then?",
       "user_audio": {
@@ -394,9 +395,9 @@
       "n": 6,
       "echo": {
         "text": "Got it — you will try the driver first.",
-        "file": "audio/tts_live/echo_r6_v2.mp3",
-        "dur_ms": 1872,
-        "tts_first_ms": 207
+        "file": "audio/tts_live/case_02/echo_r6_v2.mp3",
+        "dur_ms": 1980,
+        "tts_first_ms": 248
       },
       "user_text_script": "Okay, that is clear. I will try the driver first.",
       "user_audio": {
