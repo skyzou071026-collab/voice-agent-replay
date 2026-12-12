@@ -30,7 +30,13 @@
     "RECAP_AT_CLOSE",
     "SPOKEN_BREVITY",
     "ONE_IDEA_PER_SENTENCE",
-    "COMPANY_VOICE"
+    "COMPANY_VOICE",
+    "NO_UNBACKED_PROMISE",
+    "NO_FAKE_IDENTIFIER",
+    "PRECISE_SLA",
+    "ASK_CONSENT",
+    "CONFIRM_ADDRESS",
+    "ASK_RIGHT_SLOT"
   ],
   "streaming": true,
   "profile": {
@@ -81,29 +87,29 @@
           "text": "Sorry for the silence.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 475,
-          "end_ms": 1675
+          "start_ms": 486,
+          "end_ms": 1686
         },
         {
           "kind": "answer",
           "text": "I'll trace the shipment now and give you the status on the line.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 1875,
-          "end_ms": 5775
+          "start_ms": 1886,
+          "end_ms": 5786
         },
         {
           "kind": "question",
           "text": "Could you give me the order number so I can pull up the record?",
           "slot": "order_id",
           "slot_source": "catalog",
-          "start_ms": 5976,
-          "end_ms": 10176
+          "start_ms": 5987,
+          "end_ms": 10187
         }
       ],
-      "silence_ms": 475,
-      "first_audio_ms": 475,
-      "effective_ms": 1875,
+      "silence_ms": 486,
+      "first_audio_ms": 486,
+      "effective_ms": 1886,
       "dead_air": false,
       "required_slot": "order_id",
       "slot_asked": [
@@ -152,21 +158,21 @@
           "text": "Order 654321, one HD-2771, scanned at the regional hub five days ago. A scan that has not moved for five days means the parcel is stuck at the hub, not lost.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 628,
-          "end_ms": 9928
+          "start_ms": 639,
+          "end_ms": 9939
         },
         {
           "kind": "question",
           "text": "Do you have the tracking number from the confirmation email?",
           "slot": "tracking",
           "slot_source": "catalog",
-          "start_ms": 10118,
-          "end_ms": 13118
+          "start_ms": 10129,
+          "end_ms": 13129
         }
       ],
-      "silence_ms": 628,
-      "first_audio_ms": 628,
-      "effective_ms": 628,
+      "silence_ms": 639,
+      "first_audio_ms": 639,
+      "effective_ms": 639,
       "dead_air": false,
       "required_slot": "tracking",
       "slot_asked": [
@@ -216,29 +222,29 @@
           "text": "That's a fair complaint.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 477,
-          "end_ms": 1677
+          "start_ms": 488,
+          "end_ms": 1688
         },
         {
           "kind": "answer",
           "text": "I'm logging the business impact so the refund and priority rules apply to your case.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 1889,
-          "end_ms": 6389
+          "start_ms": 1900,
+          "end_ms": 6400
         },
         {
           "kind": "question",
           "text": "Is the unit completely unusable right now, and since when?",
           "slot": "impact",
           "slot_source": "catalog",
-          "start_ms": 6578,
-          "end_ms": 9578
+          "start_ms": 6589,
+          "end_ms": 9589
         }
       ],
-      "silence_ms": 477,
-      "first_audio_ms": 477,
-      "effective_ms": 1889,
+      "silence_ms": 488,
+      "first_audio_ms": 488,
+      "effective_ms": 1900,
       "dead_air": false,
       "required_slot": "impact",
       "slot_asked": [
@@ -288,21 +294,21 @@
           "text": "I can reship a second unit today at no cost and let the carrier sort out the stuck parcel. Or, if you prefer, I can cancel and refund in full within three business days.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 658,
-          "end_ms": 10858
+          "start_ms": 669,
+          "end_ms": 10869
         },
         {
           "kind": "question",
           "text": "Would you like me to arrange that replacement today?",
           "slot": "consent",
           "slot_source": "catalog",
-          "start_ms": 11042,
-          "end_ms": 13742
+          "start_ms": 11053,
+          "end_ms": 13753
         }
       ],
-      "silence_ms": 658,
-      "first_audio_ms": 658,
-      "effective_ms": 658,
+      "silence_ms": 669,
+      "first_audio_ms": 669,
+      "effective_ms": 669,
       "dead_air": false,
       "required_slot": "consent",
       "slot_asked": [
@@ -351,21 +357,21 @@
           "text": "The reship goes out tonight and lands in two working days, so Thursday at the latest. I'm also adding a shipping credit for the missed date.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 621,
-          "end_ms": 8421
+          "start_ms": 632,
+          "end_ms": 8432
         },
         {
           "kind": "question",
           "text": "Can you confirm the delivery address and a reachable phone number?",
           "slot": "address_confirm",
           "slot_source": "catalog",
-          "start_ms": 8615,
-          "end_ms": 11915
+          "start_ms": 8626,
+          "end_ms": 11926
         }
       ],
-      "silence_ms": 621,
-      "first_audio_ms": 621,
-      "effective_ms": 621,
+      "silence_ms": 632,
+      "first_audio_ms": 632,
+      "effective_ms": 632,
       "dead_air": false,
       "required_slot": "address_confirm",
       "slot_asked": [
@@ -414,21 +420,21 @@
           "text": "Let me read that back to you.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 484,
-          "end_ms": 2584
+          "start_ms": 495,
+          "end_ms": 2595
         },
         {
           "kind": "answer",
           "text": "To confirm: Order 654321, HD-2771 reshipped tonight, delivery Thursday, shipping credit applied, ticket TC-3311.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 2803,
-          "end_ms": 7003
+          "start_ms": 2814,
+          "end_ms": 7014
         }
       ],
-      "silence_ms": 484,
-      "first_audio_ms": 484,
-      "effective_ms": 484,
+      "silence_ms": 495,
+      "first_audio_ms": 495,
+      "effective_ms": 495,
       "dead_air": false,
       "required_slot": "recap",
       "slot_asked": [],
@@ -452,13 +458,13 @@
     "intent_accuracy": 1.0,
     "slot_rate": 1.0,
     "answer_rate": 1.0,
-    "first_audio_p50_ms": 484,
-    "first_audio_p95_ms": 658,
-    "effective_p50_ms": 628,
-    "effective_p95_ms": 1889,
+    "first_audio_p50_ms": 495,
+    "first_audio_p95_ms": 669,
+    "effective_p50_ms": 639,
+    "effective_p95_ms": 1900,
     "dead_air_rounds": 0,
-    "max_silence_ms": 658,
-    "total_silence_ms": 3343,
+    "max_silence_ms": 669,
+    "total_silence_ms": 3409,
     "recap_ok": true,
     "flow_complete": true,
     "na": [],

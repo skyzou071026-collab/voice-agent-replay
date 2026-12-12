@@ -33,6 +33,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 from agent import ai_switch, live, live_run, pipeline, schema  # noqa: E402
+from eval import diagnose as diagmod    # noqa: E402
 from eval import optimizer as optmod   # noqa: E402
 
 STATIC_DIR = os.path.join(ROOT, "app", "static")
@@ -197,12 +198,14 @@ class Handler(BaseHTTPRequestHandler):
                                "hint": "先跑 python tools/build_live.py"}, 404)
         ev1 = pipeline.evaluate_live(s1)
         ev2 = pipeline.evaluate_live(s2)
+        diag = diagmod.diagnose_live(s1, ev1)
         return self._json({
             "case": s1["case"], "mode": "live",
             "v1": {"session": s1, "eval": ev1},
             "v2": {"session": s2, "eval": ev2},
-            "diagnosis": {"items": [], "rules_needed": [], "by_code": {}, "total": 0},
-            "rules": [], "diff": [],
+            "diagnosis": diag,
+            "rules": diag["rules_needed"],
+            "diff": optmod.diff_lines(read_prompt("v1"), read_prompt("v2")),
         })
 
     def _prompts(self, qs: dict) -> None:

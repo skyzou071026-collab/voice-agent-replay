@@ -1,0 +1,129 @@
+{
+  "_comment": "逐轮人工核对记录：六道门禁只量速度与长度，量不了「说得对不对」。这里把人工抓到的发现落成数据，由 eval/optimizer.py 注入 v2 提示词。",
+  "source": "真实链路 v2 六轮逐轮人工核对（case_01 / case_06，2026-12-10 快照，LLM deepseek-chat / ASR minimax asr-1.0）",
+  "reviewed_by": "人工逐轮阅读客服原话 + 对照案例脚本",
+  "note": "code 带 AUDIT_ 前缀的条目能被 eval/audit_promises.py 机器复现；其余只能靠人看。",
+  "revision": "2026-12-12 第一轮真实重跑后，无依据赔偿/编号/时效已清零，但「同一个问题连问多轮」仍在（修复前就存在），于是把 ASK_CONSENT / CONFIRM_ADDRESS / ASK_RIGHT_SLOT 三条收紧为「只问一次、不重复」后重跑第二轮。",
+  "findings": [
+    {
+      "id": "F1",
+      "case": "case_01", "version": "v2", "round": 3,
+      "code": "AUDIT_UNBACKED_MONEY",
+      "evidence": "We'll cover up to one hundred dollars for food loss with a receipt.",
+      "why": "案例脚本、用户原话、提示词里都没有任何赔偿政策；v1 同一轮只说「会核实能赔多少」。",
+      "rule": "NO_UNBACKED_PROMISE"
+    },
+    {
+      "id": "F2",
+      "case": "case_01", "version": "v2", "round": 6,
+      "code": "AUDIT_UNBACKED_MONEY",
+      "evidence": "plus up to $100 food loss with receipt",
+      "why": "收尾复述把上一轮凭空承诺的赔偿又复述了一遍，等于把无依据承诺固化进结论。",
+      "rule": "NO_UNBACKED_PROMISE"
+    },
+    {
+      "id": "F3",
+      "case": "case_01", "version": "v2", "round": 4,
+      "code": "UNBACKED_ACTION",
+      "evidence": "We've scheduled the replacement FR-4401 for delivery",
+      "why": "系统里没有下单/排期接口，「已经安排好了」是模型自己宣布的动作状态。",
+      "rule": "NO_UNBACKED_PROMISE"
+    },
+    {
+      "id": "F4",
+      "case": "case_01", "version": "v2", "round": 6,
+      "code": "AUDIT_UNBACKED_ID",
+      "evidence": "Your ticket number is 78901.",
+      "why": "系统没有建工单接口，78901 是模型自造；案例脚本里的 TC-1042 只是离线脚本示例。",
+      "rule": "NO_FAKE_IDENTIFIER"
+    },
+    {
+      "id": "F5",
+      "case": "case_01", "version": "v2", "round": 5,
+      "code": "AUDIT_SLA_OVERSTATED",
+      "evidence": "We can deliver within two business days",
+      "why": "案例口径是「批准后 48 小时内发货（ships）」，客服说成了「两天内送达（deliver）」，把发货说成送达。",
+      "rule": "PRECISE_SLA"
+    },
+    {
+      "id": "F6",
+      "case": "case_01", "version": "v2", "round": 1,
+      "code": "SLA_INVENTED",
+      "evidence": "We can arrange delivery within two business days at no cost.",
+      "why": "第 1 轮案例没有任何时效口径，模型凭空给了「两个工作日送达」。",
+      "rule": "PRECISE_SLA"
+    },
+    {
+      "id": "F7",
+      "case": "case_01", "version": "v2", "round": 2,
+      "code": "SLA_INVENTED",
+      "evidence": "We'll ship a replacement FR-4401 within two business days, free of charge.",
+      "why": "第 2 轮案例同样没有时效口径，模型又把「两个工作日」说了一遍。",
+      "rule": "PRECISE_SLA"
+    },
+    {
+      "id": "F8",
+      "case": "case_06", "version": "v2", "round": 5,
+      "code": "SLA_INVENTED",
+      "evidence": "换新机在检测单确认后三到五个工作日送达",
+      "why": "案例口径是「确认后 48 小时内送到」，模型给的是「三到五个工作日」，数字与口径都是编的。",
+      "rule": "PRECISE_SLA"
+    },
+    {
+      "id": "F9",
+      "case": "case_01", "version": "v2", "round": 4,
+      "code": "AUDIT_SLOT_NOT_ASKED",
+      "evidence": "Is there anything else?",
+      "why": "案例要求这一轮确认用户是否同意换货条件（送新机同时拉走旧机），客服问的是「还有别的问题吗」。",
+      "rule": "ASK_CONSENT"
+    },
+    {
+      "id": "F10",
+      "case": "case_06", "version": "v2", "round": 4,
+      "code": "AUDIT_SLOT_NOT_ASKED",
+      "evidence": "请问您希望哪天上门？",
+      "why": "案例要求确认是否同意以旧换新流程，客服问的是上门日期。",
+      "rule": "ASK_CONSENT"
+    },
+    {
+      "id": "F11",
+      "case": "case_01", "version": "v2", "round": 5,
+      "code": "AUDIT_SLOT_NOT_ASKED",
+      "evidence": "（本轮没有问句）",
+      "why": "案例要求确认收货地址与联系电话，客服整轮没问，用户也没主动给。",
+      "rule": "CONFIRM_ADDRESS"
+    },
+    {
+      "id": "F12",
+      "case": "case_06", "version": "v2", "round": 5,
+      "code": "AUDIT_SLOT_NOT_ASKED",
+      "evidence": "请问您希望哪天上门检测？",
+      "why": "同上：要上门却没确认地址和电话。",
+      "rule": "CONFIRM_ADDRESS"
+    },
+    {
+      "id": "F13",
+      "case": "case_06", "version": "v2", "round": 1,
+      "code": "AUDIT_SLOT_NOT_ASKED",
+      "evidence": "请问具体是什么现象，比如不转、异响还是漏水？",
+      "why": "第 1 轮该问订单号，客服问成了故障现象；用户后面第 2 轮才自己报出订单号。",
+      "rule": "ASK_RIGHT_SLOT"
+    },
+    {
+      "id": "F14",
+      "case": "case_06", "version": "v2", "round": 2,
+      "code": "AUDIT_SLOT_NOT_ASKED",
+      "evidence": "请问洗衣机现在放的位置地面平不平？",
+      "why": "第 2 轮该问故障现象细节，客服问成了地面平不平；用户第 3 轮才补上「调平过也没用」。",
+      "rule": "ASK_RIGHT_SLOT"
+    },
+    {
+      "id": "F15",
+      "case": "case_06", "version": "v2", "round": 3,
+      "code": "REPEAT_QUESTION",
+      "evidence": "R3「请问您希望师傅哪天上门？」/ R4「请问您希望哪天上门？」/ R5「请问您希望哪天上门检测？」",
+      "why": "连续三轮问同一件事，用户一次都没回答，模型也没换问法，六轮里原地打转。",
+      "rule": "ASK_RIGHT_SLOT"
+    }
+  ]
+}

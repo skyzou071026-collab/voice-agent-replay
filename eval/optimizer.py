@@ -2,10 +2,15 @@
 
 改写是确定性、可审阅的：规则库里的每条约束都对应一类失败码（见 diagnose.py），
 改写结果写回 agent/prompts/system_v2.md，可以直接 diff v1 与 v2。
+
+除了机器归因出来的规则，还会叠加两类常驻约束：
+    ALWAYS_ON      电话这个媒介本身的约束（要短、一句一件事、公司口吻）
+    manual_rules() 人工逐轮核对抓到的「说得对不对」问题（证据见 eval/manual_findings.json）
 """
 
 from __future__ import annotations
 
+import json
 import os
 from typing import Any
 
@@ -54,10 +59,71 @@ RULE_LIB: dict[str, str] = {
         "中文单句不超过 20 个字。**不要用逗号把多件事串成一句**。"
         "需要追问时，把问题**单独作为最后一句**（以问号结尾），不要塞进同一句里。"
     ),
+    # ---- 以下六条来自「逐轮人工核对」，证据见 eval/manual_findings.json ----
+    "NO_UNBACKED_PROMISE": (
+        "RULE: NO_UNBACKED_PROMISE — 金额、赔偿、补偿、运费、费用：只有用户自己说过、"
+        "或公司政策原文里写明的，才能说。**没有依据的赔偿一律不要承诺**"
+        "（例如「凭小票最高赔 100 美元食物损失」），改成「我们会核实能赔多少，再回复您」。"
+        "也不要宣布系统里没有的动作状态（已安排、已排期、已退款、已建工单）。"
+    ),
+    "NO_FAKE_IDENTIFIER": (
+        "RULE: NO_FAKE_IDENTIFIER — 不要编造任何编号（工单号、参考号、索赔号、订单号）。"
+        "系统里没有工单号，就说「工单号稍后短信发给您」。"
+        "**这条优先于 RECAP_AT_CLOSE**：收尾复述时如果没有真实工单号，就不要报编号。"
+    ),
+    "PRECISE_SLA": (
+        "RULE: PRECISE_SLA — 时效只说公司政策原文里的说法，**发货（ships）不等于送达（deliver）**，"
+        "不要把「批准后 48 小时内发货」说成「两天内送达」，也不要凭空给出「两个工作日」"
+        "「三到五个工作日」这类数字。没有依据的时效就说「我们核实后告诉您」。"
+    ),
+    "ASK_CONSENT": (
+        "RULE: ASK_CONSENT — 提出处理方案时，问一次用户是否同意这个方案的条件"
+        "（例如「送新机的同时拉走旧机」），**全通话只问一次**；"
+        "用户已经明确要求换货/退款/上门，就不必再确认「要不要这么做」，只需确认条件；"
+        "用户已经同意过（说过 yes / 可以 / that works）就不要再问；"
+        "不要用「还有别的问题吗」代替。"
+    ),
+    "CONFIRM_ADDRESS": (
+        "RULE: CONFIRM_ADDRESS — 需要上门或换货时，要确认收货地址和联系电话："
+        "用户没主动给就问，用户给过就复述一遍请他确认；"
+        "**问过一次用户没答，就先推进别的，不要再问第二遍**。"
+    ),
+    "ASK_RIGHT_SLOT": (
+        "RULE: ASK_RIGHT_SLOT — 追问只问当前最缺的那一项，顺序是：订单号 → 故障现象 → 影响范围 → "
+        "收货地址与电话 → 上门时间。**用户已经说过的不要再问**（订单号、型号、故障现象常常第一轮就说完了）；"
+        "**同一句问话全通话最多出现一次**：上一轮问了用户没答，就先给结论或换下一项，"
+        "不要把同一个问题连问两轮。"
+    ),
 }
 
 #: 每条提示词都会带上的常驻约束（与失败归因无关）
 ALWAYS_ON = ["SPOKEN_BREVITY", "ONE_IDEA_PER_SENTENCE", "COMPANY_VOICE"]
+
+
+#: 人工逐轮核对记录：六道门禁量速度与长度，量不了「说得对不对」，
+#: 这份记录把人工抓到的发现变成可注入的规则（见 eval/manual_findings.json）。
+MANUAL_FINDINGS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                    "manual_findings.json")
+
+
+def load_manual_findings() -> list[dict[str, Any]]:
+    """读人工核对记录；文件缺失或写坏时返回空列表，不影响原有自动改写。"""
+    try:
+        with open(MANUAL_FINDINGS_PATH, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return []
+    return [x for x in (data.get("findings") or []) if isinstance(x, dict)]
+
+
+def manual_rules() -> list[str]:
+    """按记录里的出现顺序取规则，去重。"""
+    out: list[str] = []
+    for item in load_manual_findings():
+        rule = item.get("rule")
+        if rule and rule not in out:
+            out.append(rule)
+    return out
 
 
 def _strip_strategy_section(base: str) -> str:
@@ -91,6 +157,10 @@ def optimize(base_prompt: str, diagnosis: dict[str, Any],
     for r in ALWAYS_ON:
         if r not in rules:
             rules.append(r)
+    manual = manual_rules()
+    for r in manual:
+        if r not in rules:
+            rules.append(r)
     text = build_prompt(base_prompt, rules)
     path = None
     if write_to:
@@ -100,6 +170,7 @@ def optimize(base_prompt: str, diagnosis: dict[str, Any],
     return {
         "prompt": text,
         "rules_added": rules,
+        "manual_rules": manual,
         "path": path,
         "chars_added": len(text) - len(base_prompt),
     }

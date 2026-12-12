@@ -2,18 +2,18 @@
 
 - 案例：`case_03`（Product Inquiry / Neutral）
 - 来电人：Sarah Miller｜订单：N/A｜产品：AC-7892
-- 生成时间：2026-12-09 21:38:25
+- 生成时间：2026-12-12 12:36:42
 - 门禁结论：v1 **未通过** → v2 **通过**
 
 ## 一、指标对比
 
 | 指标 | v1 基线 | v2 调优后 |
 | --- | --- | --- |
-| 起始应答 P50 / P95 | 1448ms / 1723ms | 588ms / 659ms |
-| 有效回答 P50 / P95 | 1448ms / 1723ms | 624ms / 1588ms |
+| 起始应答 P50 / P95 | 1448ms / 1723ms | 600ms / 670ms |
+| 有效回答 P50 / P95 | 1448ms / 1723ms | 635ms / 1599ms |
 | 无反馈等待轮数 | 6 / 6 | 0 / 6 |
-| 累计静默 | 9408ms | 3506ms |
-| 最长静默 | 1723ms | 659ms |
+| 累计静默 | 9408ms | 3573ms |
+| 最长静默 | 1723ms | 670ms |
 | 意图识别准确率 | 100% | 100% |
 | 关键信息追问率 | 0% | 100% |
 | 答复要点覆盖率 | 33% | 100% |
@@ -34,12 +34,12 @@
 
 | 轮次 | 用户说完→首声 | 静默判定 | 有效回答 | 意图识别 | 追问槽位 | 要点覆盖 |
 | --- | --- | --- | --- | --- | --- | --- |
-| R1 | 484ms | ✅ | 1588ms | identity_and_need ✅ | ✅ usage_scene | ✅ |
-| R2 | 659ms | ✅ | 659ms | fact_check ✅ | ✅ budget | ✅ |
-| R3 | 649ms | ✅ | 649ms | fact_check ✅ | ✅ address_confirm | ✅ |
-| R4 | 624ms | ✅ | 624ms | timing_commitment ✅ | ✅ timeline | ✅ |
-| R5 | 588ms | ✅ | 588ms | timing_commitment ✅ | ✅ consent | ✅ |
-| R6 | 502ms | ✅ | 502ms | recap_close ✅ | ✅ — | ✅ |
+| R1 | 495ms | ✅ | 1599ms | identity_and_need ✅ | ✅ usage_scene | ✅ |
+| R2 | 670ms | ✅ | 670ms | fact_check ✅ | ✅ budget | ✅ |
+| R3 | 660ms | ✅ | 660ms | fact_check ✅ | ✅ address_confirm | ✅ |
+| R4 | 635ms | ✅ | 635ms | timing_commitment ✅ | ✅ timeline | ✅ |
+| R5 | 600ms | ✅ | 600ms | timing_commitment ✅ | ✅ consent | ✅ |
+| R6 | 513ms | ✅ | 513ms | recap_close ✅ | ✅ — | ✅ |
 
 ## 四、失败归因（v1）
 
@@ -74,5 +74,5 @@
 
 - v1：未通过，未通过项：关键信息追问率 ≥ 0.95、答复要点覆盖 ≥ 0.9、P95 起始应答 ≤ 700ms、无反馈等待轮数 = 0、收尾复述完整
 - v2：通过，未通过项：无
-- 静默卸载：累计 9408ms → 3506ms（减少 5902ms）
-- 有效回答代价：P50 1448ms → 624ms（-824ms）
+- 静默卸载：累计 9408ms → 3573ms（减少 5835ms）
+- 有效回答代价：P50 1448ms → 635ms（-813ms）

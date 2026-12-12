@@ -30,7 +30,13 @@
     "RECAP_AT_CLOSE",
     "SPOKEN_BREVITY",
     "ONE_IDEA_PER_SENTENCE",
-    "COMPANY_VOICE"
+    "COMPANY_VOICE",
+    "NO_UNBACKED_PROMISE",
+    "NO_FAKE_IDENTIFIER",
+    "PRECISE_SLA",
+    "ASK_CONSENT",
+    "CONFIRM_ADDRESS",
+    "ASK_RIGHT_SLOT"
   ],
   "streaming": true,
   "profile": {
@@ -81,29 +87,29 @@
           "text": "Sorry you're stuck on this.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 490,
-          "end_ms": 1990
+          "start_ms": 501,
+          "end_ms": 2001
         },
         {
           "kind": "answer",
           "text": "I can see order 987654 for a LAP-2110, so the unit is still in its 12-month warranty.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 2208,
-          "end_ms": 7308
+          "start_ms": 2219,
+          "end_ms": 7319
         },
         {
           "kind": "question",
           "text": "Do you remember the purchase date, roughly?",
           "slot": "purchase_date",
           "slot_source": "catalog",
-          "start_ms": 7483,
-          "end_ms": 9583
+          "start_ms": 7494,
+          "end_ms": 9594
         }
       ],
-      "silence_ms": 490,
-      "first_audio_ms": 490,
-      "effective_ms": 2208,
+      "silence_ms": 501,
+      "first_audio_ms": 501,
+      "effective_ms": 2219,
       "dead_air": false,
       "required_slot": "purchase_date",
       "slot_asked": [
@@ -150,21 +156,21 @@
           "text": "Since other devices hold the connection, the fault is most likely the laptop's wireless adapter driver, not the router. First test: forget the network, rejoin it, and tell me whether the drop happens in the same place in the room.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 651,
-          "end_ms": 12651
+          "start_ms": 662,
+          "end_ms": 12662
         },
         {
           "kind": "question",
           "text": "Can you describe exactly where the damage is and how it looks?",
           "slot": "symptom_detail",
           "slot_source": "catalog",
-          "start_ms": 12847,
-          "end_ms": 16447
+          "start_ms": 12858,
+          "end_ms": 16458
         }
       ],
-      "silence_ms": 651,
-      "first_audio_ms": 651,
-      "effective_ms": 651,
+      "silence_ms": 662,
+      "first_audio_ms": 662,
+      "effective_ms": 662,
       "dead_air": false,
       "required_slot": "symptom_detail",
       "slot_asked": [
@@ -214,21 +220,21 @@
           "text": "That pattern points to signal strength or band steering rather than a dead adapter. We'll pin the adapter to the 5 GHz band and see whether the drops stop.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 624,
-          "end_ms": 9324
+          "start_ms": 635,
+          "end_ms": 9335
         },
         {
           "kind": "question",
           "text": "Which router model is the laptop connecting to?",
           "slot": "router_model",
           "slot_source": "catalog",
-          "start_ms": 9503,
-          "end_ms": 11903
+          "start_ms": 9514,
+          "end_ms": 11914
         }
       ],
-      "silence_ms": 624,
-      "first_audio_ms": 624,
-      "effective_ms": 624,
+      "silence_ms": 635,
+      "first_audio_ms": 635,
+      "effective_ms": 635,
       "dead_air": false,
       "required_slot": "router_model",
       "slot_asked": [
@@ -278,21 +284,21 @@
           "text": "Install the LAP-2110 wireless driver 2.4.1 from our support page, then reboot once. If it drops again, send me the exact message you see, even if it is just 'no internet'.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 651,
-          "end_ms": 9951
+          "start_ms": 662,
+          "end_ms": 9962
         },
         {
           "kind": "question",
           "text": "What is the exact error message on screen?",
           "slot": "error_message",
           "slot_source": "catalog",
-          "start_ms": 10128,
-          "end_ms": 12528
+          "start_ms": 10140,
+          "end_ms": 12540
         }
       ],
-      "silence_ms": 651,
-      "first_audio_ms": 651,
-      "effective_ms": 651,
+      "silence_ms": 662,
+      "first_audio_ms": 662,
+      "effective_ms": 662,
       "dead_air": false,
       "required_slot": "error_message",
       "slot_asked": [
@@ -342,21 +348,21 @@
           "text": "If it still drops after the driver, we book a depot repair with free pickup and a 5-day turnaround. Warranty covers parts and labour, so there is no charge either way.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 608,
-          "end_ms": 9908
+          "start_ms": 619,
+          "end_ms": 9919
         },
         {
           "kind": "question",
           "text": "Would you like me to arrange that replacement today?",
           "slot": "consent",
           "slot_source": "catalog",
-          "start_ms": 10091,
-          "end_ms": 12791
+          "start_ms": 10102,
+          "end_ms": 12802
         }
       ],
-      "silence_ms": 608,
-      "first_audio_ms": 608,
-      "effective_ms": 608,
+      "silence_ms": 619,
+      "first_audio_ms": 619,
+      "effective_ms": 619,
       "dead_air": false,
       "required_slot": "consent",
       "slot_asked": [
@@ -406,21 +412,21 @@
           "text": "Let me read that back to you.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 508,
-          "end_ms": 2608
+          "start_ms": 519,
+          "end_ms": 2619
         },
         {
           "kind": "answer",
           "text": "To confirm: Order 987654, LAP-2110, driver 2.4.1 then retest, depot repair in 5 days if it still drops, ticket TC-2087.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 2847,
-          "end_ms": 8847
+          "start_ms": 2858,
+          "end_ms": 8858
         }
       ],
-      "silence_ms": 508,
-      "first_audio_ms": 508,
-      "effective_ms": 508,
+      "silence_ms": 519,
+      "first_audio_ms": 519,
+      "effective_ms": 519,
       "dead_air": false,
       "required_slot": "recap",
       "slot_asked": [],
@@ -444,13 +450,13 @@
     "intent_accuracy": 1.0,
     "slot_rate": 1.0,
     "answer_rate": 1.0,
-    "first_audio_p50_ms": 608,
-    "first_audio_p95_ms": 651,
-    "effective_p50_ms": 624,
-    "effective_p95_ms": 2208,
+    "first_audio_p50_ms": 619,
+    "first_audio_p95_ms": 662,
+    "effective_p50_ms": 635,
+    "effective_p95_ms": 2219,
     "dead_air_rounds": 0,
-    "max_silence_ms": 651,
-    "total_silence_ms": 3532,
+    "max_silence_ms": 662,
+    "total_silence_ms": 3598,
     "recap_ok": true,
     "flow_complete": true,
     "na": [],

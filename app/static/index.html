@@ -581,7 +581,7 @@ function renderKpis(m, m1){
     const judge = (v, limit) => (typeof v === 'number' && limit !== null ? v <= limit : null);
     $('#kpis').innerHTML = [
       {label:'起始应答 P50', value:ms(m.first_audio_p50_ms), hint:'实测：用户说完 → 客服开口（含 ASR）', ok:judge(m.first_audio_p50_ms, 3500)},
-      {label:'无反馈等待', value:`${m.dead_air_rounds}/${m.rounds}`, hint:'静默超过 800ms 的轮数', ok:m.dead_air_rounds===0},
+      {label:'无反馈等待', value:`${m.dead_air_rounds}/${m.rounds}`, hint:'首声超过 3500ms 的轮数（含 ASR）', ok:m.dead_air_rounds===0},
       {label:'模型首字 P50', value:ms(m.llm_ttft_p50_ms), hint:'实测首字延迟', ok:judge(m.llm_ttft_p50_ms, KPI_LIMIT.llm)},
       {label:'语音识别 P50', value:ms(m.asr_p50_ms), hint:'实测转写耗时', ok:judge(m.asr_p50_ms, KPI_LIMIT.asr)},
     ].map(c=>`<div class="kpi ${c.ok===null?'':c.ok?'ok':'bad'}"><div class="label">${c.label}</div><div class="value">${c.value}</div><div class="hint">${c.hint}</div></div>`).join('');

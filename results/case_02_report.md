@@ -2,18 +2,18 @@
 
 - 案例：`case_02`（Technical Issue / Frustrated）
 - 来电人：Maria Rodriguez｜订单：987654｜产品：LAP-2110
-- 生成时间：2026-12-09 21:38:25
+- 生成时间：2026-12-12 12:36:42
 - 门禁结论：v1 **未通过** → v2 **通过**
 
 ## 一、指标对比
 
 | 指标 | v1 基线 | v2 调优后 |
 | --- | --- | --- |
-| 起始应答 P50 / P95 | 1761ms / 1951ms | 608ms / 651ms |
-| 有效回答 P50 / P95 | 1761ms / 1951ms | 624ms / 2208ms |
+| 起始应答 P50 / P95 | 1761ms / 1951ms | 619ms / 662ms |
+| 有效回答 P50 / P95 | 1761ms / 1951ms | 635ms / 2219ms |
 | 无反馈等待轮数 | 6 / 6 | 0 / 6 |
-| 累计静默 | 10399ms | 3532ms |
-| 最长静默 | 1951ms | 651ms |
+| 累计静默 | 10399ms | 3598ms |
+| 最长静默 | 1951ms | 662ms |
 | 意图识别准确率 | 100% | 100% |
 | 关键信息追问率 | 0% | 100% |
 | 答复要点覆盖率 | 33% | 100% |
@@ -34,12 +34,12 @@
 
 | 轮次 | 用户说完→首声 | 静默判定 | 有效回答 | 意图识别 | 追问槽位 | 要点覆盖 |
 | --- | --- | --- | --- | --- | --- | --- |
-| R1 | 490ms | ✅ | 2208ms | identity_and_need ✅ | ✅ purchase_date | ✅ |
-| R2 | 651ms | ✅ | 651ms | fact_check ✅ | ✅ symptom_detail | ✅ |
-| R3 | 624ms | ✅ | 624ms | issue_clarify ✅ | ✅ router_model | ✅ |
-| R4 | 651ms | ✅ | 651ms | resolution ✅ | ✅ error_message | ✅ |
-| R5 | 608ms | ✅ | 608ms | timing_commitment ✅ | ✅ consent | ✅ |
-| R6 | 508ms | ✅ | 508ms | recap_close ✅ | ✅ — | ✅ |
+| R1 | 501ms | ✅ | 2219ms | identity_and_need ✅ | ✅ purchase_date | ✅ |
+| R2 | 662ms | ✅ | 662ms | fact_check ✅ | ✅ symptom_detail | ✅ |
+| R3 | 635ms | ✅ | 635ms | issue_clarify ✅ | ✅ router_model | ✅ |
+| R4 | 662ms | ✅ | 662ms | resolution ✅ | ✅ error_message | ✅ |
+| R5 | 619ms | ✅ | 619ms | timing_commitment ✅ | ✅ consent | ✅ |
+| R6 | 519ms | ✅ | 519ms | recap_close ✅ | ✅ — | ✅ |
 
 ## 四、失败归因（v1）
 
@@ -74,5 +74,5 @@
 
 - v1：未通过，未通过项：关键信息追问率 ≥ 0.95、答复要点覆盖 ≥ 0.9、P95 起始应答 ≤ 700ms、无反馈等待轮数 = 0、收尾复述完整
 - v2：通过，未通过项：无
-- 静默卸载：累计 10399ms → 3532ms（减少 6867ms）
-- 有效回答代价：P50 1761ms → 624ms（-1137ms）
+- 静默卸载：累计 10399ms → 3598ms（减少 6801ms）
+- 有效回答代价：P50 1761ms → 635ms（-1126ms）

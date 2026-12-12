@@ -30,7 +30,13 @@
     "RECAP_AT_CLOSE",
     "SPOKEN_BREVITY",
     "ONE_IDEA_PER_SENTENCE",
-    "COMPANY_VOICE"
+    "COMPANY_VOICE",
+    "NO_UNBACKED_PROMISE",
+    "NO_FAKE_IDENTIFIER",
+    "PRECISE_SLA",
+    "ASK_CONSENT",
+    "CONFIRM_ADDRESS",
+    "ASK_RIGHT_SLOT"
   ],
   "streaming": true,
   "profile": {
@@ -80,29 +86,29 @@
           "text": "I'm sorry about that.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 505,
-          "end_ms": 1705
+          "start_ms": 516,
+          "end_ms": 1716
         },
         {
           "kind": "answer",
           "text": "I'll open the record for your delivery right away.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 1888,
-          "end_ms": 4588
+          "start_ms": 1899,
+          "end_ms": 4599
         },
         {
           "kind": "question",
           "text": "Could you give me the order number so I can pull up the record?",
           "slot": "order_id",
           "slot_source": "catalog",
-          "start_ms": 4790,
-          "end_ms": 8990
+          "start_ms": 4801,
+          "end_ms": 9001
         }
       ],
-      "silence_ms": 505,
-      "first_audio_ms": 505,
-      "effective_ms": 1888,
+      "silence_ms": 516,
+      "first_audio_ms": 516,
+      "effective_ms": 1899,
       "dead_air": false,
       "required_slot": "order_id",
       "slot_asked": [
@@ -151,21 +157,21 @@
           "text": "I have order 123456, an FR-4401 refrigerator, delivered yesterday. Damage found on arrival qualifies for a free replacement under our dead-on-arrival policy, not a repair.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 634,
-          "end_ms": 8134
+          "start_ms": 645,
+          "end_ms": 8145
         },
         {
           "kind": "question",
           "text": "Can you describe exactly where the damage is and how it looks?",
           "slot": "symptom_detail",
           "slot_source": "catalog",
-          "start_ms": 8330,
-          "end_ms": 11930
+          "start_ms": 8341,
+          "end_ms": 11941
         }
       ],
-      "silence_ms": 634,
-      "first_audio_ms": 634,
-      "effective_ms": 634,
+      "silence_ms": 645,
+      "first_audio_ms": 645,
+      "effective_ms": 645,
       "dead_air": false,
       "required_slot": "symptom_detail",
       "slot_asked": [
@@ -216,29 +222,29 @@
           "text": "That's a real problem.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 514,
-          "end_ms": 1714
+          "start_ms": 525,
+          "end_ms": 1725
         },
         {
           "kind": "answer",
           "text": "I'm marking this as a same-week priority case because the unit is unusable and you're losing food. Two photos of the dent will let the warehouse approve it without a second visit.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 2008,
-          "end_ms": 11608
+          "start_ms": 2019,
+          "end_ms": 11619
         },
         {
           "kind": "question",
           "text": "Is the unit completely unusable right now, and since when?",
           "slot": "impact",
           "slot_source": "catalog",
-          "start_ms": 11796,
-          "end_ms": 14796
+          "start_ms": 11808,
+          "end_ms": 14808
         }
       ],
-      "silence_ms": 514,
-      "first_audio_ms": 514,
-      "effective_ms": 2008,
+      "silence_ms": 525,
+      "first_audio_ms": 525,
+      "effective_ms": 2019,
       "dead_air": false,
       "required_slot": "impact",
       "slot_asked": [
@@ -290,29 +296,29 @@
           "text": "Replacement it is.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 499,
-          "end_ms": 1399
+          "start_ms": 510,
+          "end_ms": 1410
         },
         {
           "kind": "answer",
           "text": "We collect the damaged unit at the same time as we deliver the new one, so you're not left without a fridge.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 1639,
-          "end_ms": 8239
+          "start_ms": 1650,
+          "end_ms": 8250
         },
         {
           "kind": "question",
           "text": "Would you like me to arrange that replacement today?",
           "slot": "consent",
           "slot_source": "catalog",
-          "start_ms": 8423,
-          "end_ms": 11123
+          "start_ms": 8434,
+          "end_ms": 11134
         }
       ],
-      "silence_ms": 499,
-      "first_audio_ms": 499,
-      "effective_ms": 1639,
+      "silence_ms": 510,
+      "first_audio_ms": 510,
+      "effective_ms": 1650,
       "dead_air": false,
       "required_slot": "consent",
       "slot_asked": [
@@ -362,21 +368,21 @@
           "text": "The replacement ships within 48 hours of approval, and the return pickup is free. You pay nothing for the return or the redelivery.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 613,
-          "end_ms": 7513
+          "start_ms": 624,
+          "end_ms": 7524
         },
         {
           "kind": "question",
           "text": "Can you confirm the delivery address and a reachable phone number?",
           "slot": "address_confirm",
           "slot_source": "catalog",
-          "start_ms": 7708,
-          "end_ms": 11008
+          "start_ms": 7719,
+          "end_ms": 11019
         }
       ],
-      "silence_ms": 613,
-      "first_audio_ms": 613,
-      "effective_ms": 613,
+      "silence_ms": 624,
+      "first_audio_ms": 624,
+      "effective_ms": 624,
       "dead_air": false,
       "required_slot": "address_confirm",
       "slot_asked": [
@@ -427,21 +433,21 @@
           "text": "Let me read that back to you.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 483,
-          "end_ms": 2583
+          "start_ms": 494,
+          "end_ms": 2594
         },
         {
           "kind": "answer",
           "text": "To confirm: Order 123456, FR-4401, free replacement, pickup and delivery within 48 hours, ticket TC-1042.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 2803,
-          "end_ms": 7303
+          "start_ms": 2814,
+          "end_ms": 7314
         }
       ],
-      "silence_ms": 483,
-      "first_audio_ms": 483,
-      "effective_ms": 483,
+      "silence_ms": 494,
+      "first_audio_ms": 494,
+      "effective_ms": 494,
       "dead_air": false,
       "required_slot": "recap",
       "slot_asked": [],
@@ -465,13 +471,13 @@
     "intent_accuracy": 1.0,
     "slot_rate": 1.0,
     "answer_rate": 1.0,
-    "first_audio_p50_ms": 505,
-    "first_audio_p95_ms": 634,
-    "effective_p50_ms": 634,
-    "effective_p95_ms": 2008,
+    "first_audio_p50_ms": 516,
+    "first_audio_p95_ms": 645,
+    "effective_p50_ms": 645,
+    "effective_p95_ms": 2019,
     "dead_air_rounds": 0,
-    "max_silence_ms": 634,
-    "total_silence_ms": 3248,
+    "max_silence_ms": 645,
+    "total_silence_ms": 3314,
     "recap_ok": true,
     "flow_complete": true,
     "na": [],

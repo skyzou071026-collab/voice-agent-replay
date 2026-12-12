@@ -362,12 +362,14 @@ def evaluate_live(session: dict[str, Any]) -> dict[str, Any]:
     """真实链路的门禁。
 
     仿真链路量的是"我们写的模型"；真实链路能验的是这六件事：
-      1. 首声够快：用户说完到一个能听清的人声 ≤ 1500ms
-      2. 没有无反馈等待：六轮首声都不超过 1500ms
-      3. 实质答案不拖：确认说完后 ≤ 6000ms 进入实质内容
+      1. 首声够快：用户说完到第一个声音 P50 ≤ 3500ms（含 ASR）
+      2. 没有无反馈等待：六轮首声都不超过 3500ms
+      3. 实质答案不拖：有效回答 P50 ≤ 9000ms
       4. ASR 认得准：转写与脚本话术的相似度 ≥ 0.55（真实识别质量的底线）
-      5. 答得不啰嗦：每轮 ≤ 35 词
+      5. 答得不啰嗦：每轮 ≤ 40 词（中文 ≤ 100 字）
       6. 不说过渡语：one moment / let me check 之类命中 0
+
+    每道门禁带一个稳定的 code，失败归因（eval/diagnose.diagnose_live）按它取数。
     """
     import difflib
 
@@ -400,18 +402,52 @@ def evaluate_live(session: dict[str, Any]) -> dict[str, Any]:
             filler_hits += sum(1 for t in filler_terms if t in low)
 
     checks = [
-        {"name": "首声 ≤ 3500ms（含 ASR）", "pass": m.get("first_audio_p50_ms", 99999) <= 3500,
+        {"name": "首声 ≤ 3500ms（含 ASR）", "code": "first_audio", "pass": m.get("first_audio_p50_ms", 99999) <= 3500,
          "value": m.get("first_audio_p50_ms"), "unit": "ms", "na": False},
-        {"name": "无反馈等待 = 0", "pass": m.get("dead_air_rounds", 99) == 0,
+        {"name": "无反馈等待 = 0", "code": "dead_air", "pass": m.get("dead_air_rounds", 99) == 0,
          "value": m.get("dead_air_rounds"), "unit": "count", "na": False},
-        {"name": "有效回答 ≤ 9000ms", "pass": m.get("effective_p50_ms", 99999) <= 9000,
+        {"name": "有效回答 ≤ 9000ms", "code": "effective", "pass": m.get("effective_p50_ms", 99999) <= 9000,
          "value": m.get("effective_p50_ms"), "unit": "ms", "na": False},
-        {"name": "ASR 保真度 ≥ 0.55", "pass": asr_avg >= 0.55,
+        {"name": "ASR 保真度 ≥ 0.55", "code": "asr_fidelity", "pass": asr_avg >= 0.55,
          "value": asr_avg, "unit": "ratio", "na": False},
-        {"name": ("每轮 ≤ 100 字（提示词要求 60）" if is_zh else "每轮 ≤ 40 词（提示词要求 35）"), "pass": max_words <= (100 if is_zh else 40), "value": max_words,
+        {"name": ("每轮 ≤ 100 字（提示词要求 60）" if is_zh else "每轮 ≤ 40 词（提示词要求 35）"), "code": "length", "pass": max_words <= (100 if is_zh else 40), "value": max_words,
          "unit": "count", "na": False},
-        {"name": "过渡语命中 = 0", "pass": filler_hits == 0, "value": filler_hits,
+        {"name": "过渡语命中 = 0", "code": "filler", "pass": filler_hits == 0, "value": filler_hits,
          "unit": "count", "na": False},
+    ]
+    failures = [c["name"] for c in checks if not c["pass"]]
+    return {"checks": checks, "failures": failures, "pass": not failures}
+
+
+def evaluate(metrics: dict[str, Any], profile: dict[str, Any]) -> dict[str, Any]:
+    """离线回归用的门禁（eval/ 下的脚本还在用）。
+
+    页面上的真实链路用 evaluate_live()；这里保留原来的仿真口径，
+    只服务 `eval/run_eval.py`、`eval/robustness.py` 的回归对比。
+    """
+    na = set(metrics.get("na", []))
+
+    def check(name: str, key: str, ok: bool, value: Any, unit: str) -> dict[str, Any]:
+        is_na = key in na
+        return {"name": name, "pass": True if is_na else ok, "value": value,
+                "unit": unit, "na": is_na}
+
+    checks = [
+        check("意图识别准确率 ≥ 0.9", "intent", metrics["intent_accuracy"] >= 0.9,
+              metrics["intent_accuracy"], "ratio"),
+        check("关键信息追问率 ≥ 0.95", "slot", metrics["slot_rate"] >= 0.95,
+              metrics["slot_rate"], "ratio"),
+        check("答复要点覆盖 ≥ 0.9", "answer", metrics["answer_rate"] >= 0.9,
+              metrics["answer_rate"], "ratio"),
+        check(f"P95 起始应答 ≤ {profile.get('target_first_audio_ms', 700)}ms", "",
+              metrics["first_audio_p95_ms"] <= profile.get("target_first_audio_ms", 700),
+              metrics["first_audio_p95_ms"], "ms"),
+        check("无反馈等待轮数 = 0", "", metrics["dead_air_rounds"] == 0,
+              metrics["dead_air_rounds"], "count"),
+        check("收尾复述完整", "recap", metrics.get("recap_ok", False),
+              metrics.get("recap_ok", False), "bool"),
+        check("六轮流程完整", "", metrics.get("flow_complete", True),
+              metrics.get("flow_complete", True), "bool"),
     ]
     failures = [c["name"] for c in checks if not c["pass"]]
     return {"checks": checks, "failures": failures, "pass": not failures}
