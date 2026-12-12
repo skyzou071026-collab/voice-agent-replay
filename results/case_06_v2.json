@@ -36,7 +36,8 @@
     "PRECISE_SLA",
     "ASK_CONSENT",
     "CONFIRM_ADDRESS",
-    "ASK_RIGHT_SLOT"
+    "ASK_RIGHT_SLOT",
+    "NO_REPEAT_ASK"
   ],
   "streaming": true,
   "profile": {
@@ -86,29 +87,29 @@
           "text": "非常抱歉给您添麻烦了。",
           "slot": null,
           "slot_source": null,
-          "start_ms": 504,
-          "end_ms": 804
+          "start_ms": 506,
+          "end_ms": 806
         },
         {
           "kind": "answer",
           "text": "我先把您的订单记录调出来。",
           "slot": null,
           "slot_source": null,
-          "start_ms": 952,
-          "end_ms": 1252
+          "start_ms": 954,
+          "end_ms": 1254
         },
         {
           "kind": "question",
           "text": "方便说一下订单号吗？我这边把记录调出来。",
           "slot": "order_id",
           "slot_source": "catalog",
-          "start_ms": 1401,
-          "end_ms": 1701
+          "start_ms": 1404,
+          "end_ms": 1704
         }
       ],
-      "silence_ms": 504,
-      "first_audio_ms": 504,
-      "effective_ms": 952,
+      "silence_ms": 506,
+      "first_audio_ms": 506,
+      "effective_ms": 954,
       "dead_air": false,
       "required_slot": "order_id",
       "slot_asked": [
@@ -159,21 +160,21 @@
           "text": "我查到订单 800123，WASHER-9000，昨天到货，还在两年保修期内。 在师傅上门之前，建议先不要用脱水功能，剧烈抖动可能会伤到减震件。",
           "slot": null,
           "slot_source": null,
-          "start_ms": 517,
-          "end_ms": 1417
+          "start_ms": 519,
+          "end_ms": 1419
         },
         {
           "kind": "question",
           "text": "能具体说下是哪里坏了、什么表现吗？",
           "slot": "symptom_detail",
           "slot_source": "catalog",
-          "start_ms": 1566,
-          "end_ms": 1866
+          "start_ms": 1568,
+          "end_ms": 1868
         }
       ],
-      "silence_ms": 517,
-      "first_audio_ms": 517,
-      "effective_ms": 517,
+      "silence_ms": 519,
+      "first_audio_ms": 519,
+      "effective_ms": 519,
       "dead_air": false,
       "required_slot": "symptom_detail",
       "slot_asked": [
@@ -223,21 +224,21 @@
           "text": "地脚调平后仍然抖动，大概率是减震器的问题，这属于保修范围。 您方便拍一段十秒的视频吗？师傅上门前可以先判断要带哪个配件。",
           "slot": null,
           "slot_source": null,
-          "start_ms": 505,
-          "end_ms": 1105
+          "start_ms": 507,
+          "end_ms": 1107
         },
         {
           "kind": "question",
           "text": "现在是完全用不了吗？从什么时候开始的？",
           "slot": "impact",
           "slot_source": "catalog",
-          "start_ms": 1255,
-          "end_ms": 1555
+          "start_ms": 1257,
+          "end_ms": 1557
         }
       ],
-      "silence_ms": 505,
-      "first_audio_ms": 505,
-      "effective_ms": 505,
+      "silence_ms": 507,
+      "first_audio_ms": 507,
+      "effective_ms": 507,
       "dead_air": false,
       "required_slot": "impact",
       "slot_asked": [
@@ -287,29 +288,29 @@
           "text": "可以，我给您安排换机。",
           "slot": null,
           "slot_source": null,
-          "start_ms": 505,
-          "end_ms": 805
+          "start_ms": 507,
+          "end_ms": 807
         },
         {
           "kind": "answer",
           "text": "换机走以旧换新流程，旧机我们上门拉走，运费和上门费都不收。",
           "slot": null,
           "slot_source": null,
-          "start_ms": 958,
-          "end_ms": 1258
+          "start_ms": 960,
+          "end_ms": 1260
         },
         {
           "kind": "question",
           "text": "那我现在就按这个方案给您安排，可以吗？",
           "slot": "consent",
           "slot_source": "catalog",
-          "start_ms": 1408,
-          "end_ms": 1708
+          "start_ms": 1410,
+          "end_ms": 1710
         }
       ],
-      "silence_ms": 505,
-      "first_audio_ms": 505,
-      "effective_ms": 958,
+      "silence_ms": 507,
+      "first_audio_ms": 507,
+      "effective_ms": 960,
       "dead_air": false,
       "required_slot": "consent",
       "slot_asked": [
@@ -358,21 +359,21 @@
           "text": "确认后 48 小时内送到，上门费和运费都由我们承担。 另外这次延误我给您补一张运费券。",
           "slot": null,
           "slot_source": null,
-          "start_ms": 527,
-          "end_ms": 1727
+          "start_ms": 529,
+          "end_ms": 1729
         },
         {
           "kind": "question",
           "text": "麻烦确认一下收货地址和联系电话。",
           "slot": "address_confirm",
           "slot_source": "catalog",
-          "start_ms": 1875,
-          "end_ms": 2175
+          "start_ms": 1878,
+          "end_ms": 2178
         }
       ],
-      "silence_ms": 527,
-      "first_audio_ms": 527,
-      "effective_ms": 527,
+      "silence_ms": 529,
+      "first_audio_ms": 529,
+      "effective_ms": 529,
       "dead_air": false,
       "required_slot": "address_confirm",
       "slot_asked": [
@@ -423,21 +424,21 @@
           "text": "我把关键信息跟您核对一下。",
           "slot": null,
           "slot_source": null,
-          "start_ms": 520,
-          "end_ms": 820
+          "start_ms": 522,
+          "end_ms": 822
         },
         {
           "kind": "answer",
           "text": "确认一下：订单 800123，WASHER-9000，免费换机，48 小时内送达，工单 TC-6601。",
           "slot": null,
           "slot_source": null,
-          "start_ms": 989,
-          "end_ms": 2189
+          "start_ms": 992,
+          "end_ms": 2192
         }
       ],
-      "silence_ms": 520,
-      "first_audio_ms": 520,
-      "effective_ms": 520,
+      "silence_ms": 522,
+      "first_audio_ms": 522,
+      "effective_ms": 522,
       "dead_air": false,
       "required_slot": "recap",
       "slot_asked": [],
@@ -461,13 +462,13 @@
     "intent_accuracy": 1.0,
     "slot_rate": 1.0,
     "answer_rate": 1.0,
-    "first_audio_p50_ms": 505,
-    "first_audio_p95_ms": 527,
-    "effective_p50_ms": 520,
-    "effective_p95_ms": 958,
+    "first_audio_p50_ms": 507,
+    "first_audio_p95_ms": 529,
+    "effective_p50_ms": 522,
+    "effective_p95_ms": 960,
     "dead_air_rounds": 0,
-    "max_silence_ms": 527,
-    "total_silence_ms": 3078,
+    "max_silence_ms": 529,
+    "total_silence_ms": 3090,
     "recap_ok": true,
     "flow_complete": true,
     "na": [],

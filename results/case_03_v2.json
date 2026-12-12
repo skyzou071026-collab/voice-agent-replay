@@ -36,7 +36,8 @@
     "PRECISE_SLA",
     "ASK_CONSENT",
     "CONFIRM_ADDRESS",
-    "ASK_RIGHT_SLOT"
+    "ASK_RIGHT_SLOT",
+    "NO_REPEAT_ASK"
   ],
   "streaming": true,
   "profile": {
@@ -86,29 +87,29 @@
           "text": "Happy to help.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 495,
-          "end_ms": 1395
+          "start_ms": 497,
+          "end_ms": 1397
         },
         {
           "kind": "answer",
           "text": "The AC-7892 is a split inverter unit for rooms up to 30 square meters.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 1599,
-          "end_ms": 5799
+          "start_ms": 1601,
+          "end_ms": 5801
         },
         {
           "kind": "question",
           "text": "How many people need to use it at the same time?",
           "slot": "usage_scene",
           "slot_source": "catalog",
-          "start_ms": 5987,
-          "end_ms": 9287
+          "start_ms": 5989,
+          "end_ms": 9289
         }
       ],
-      "silence_ms": 495,
-      "first_audio_ms": 495,
-      "effective_ms": 1599,
+      "silence_ms": 497,
+      "first_audio_ms": 497,
+      "effective_ms": 1601,
       "dead_air": false,
       "required_slot": "usage_scene",
       "slot_asked": [
@@ -158,21 +159,21 @@
           "text": "It is rated at 12,000 BTU, which suits 18 square meters comfortably. Because it is an inverter model, it holds the temperature instead of cycling on and off, so it is quieter at night.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 670,
-          "end_ms": 10870
+          "start_ms": 672,
+          "end_ms": 10872
         },
         {
           "kind": "question",
           "text": "Do you have a budget range in mind?",
           "slot": "budget",
           "slot_source": "catalog",
-          "start_ms": 11045,
-          "end_ms": 13445
+          "start_ms": 11047,
+          "end_ms": 13447
         }
       ],
-      "silence_ms": 670,
-      "first_audio_ms": 670,
-      "effective_ms": 670,
+      "silence_ms": 672,
+      "first_audio_ms": 672,
+      "effective_ms": 672,
       "dead_air": false,
       "required_slot": "budget",
       "slot_asked": [
@@ -222,21 +223,21 @@
           "text": "The remote is included in the box, and there is a wall bracket for it as well. It also pairs with our app over Wi-Fi if you would rather schedule it from your phone.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 660,
-          "end_ms": 10860
+          "start_ms": 662,
+          "end_ms": 10862
         },
         {
           "kind": "question",
           "text": "Can you confirm the delivery address and a reachable phone number?",
           "slot": "address_confirm",
           "slot_source": "catalog",
-          "start_ms": 11054,
-          "end_ms": 14354
+          "start_ms": 11056,
+          "end_ms": 14356
         }
       ],
-      "silence_ms": 660,
-      "first_audio_ms": 660,
-      "effective_ms": 660,
+      "silence_ms": 662,
+      "first_audio_ms": 662,
+      "effective_ms": 662,
       "dead_air": false,
       "required_slot": "address_confirm",
       "slot_asked": [
@@ -285,21 +286,21 @@
           "text": "Standard installation is included: bracket, drilling and a 3-metre pipe run. Extra pipe beyond 3 metres is charged per metre, and the technician quotes it before starting.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 635,
-          "end_ms": 8735
+          "start_ms": 637,
+          "end_ms": 8737
         },
         {
           "kind": "question",
           "text": "When do you need it delivered by?",
           "slot": "timeline",
           "slot_source": "catalog",
-          "start_ms": 8906,
-          "end_ms": 11006
+          "start_ms": 8908,
+          "end_ms": 11008
         }
       ],
-      "silence_ms": 635,
-      "first_audio_ms": 635,
-      "effective_ms": 635,
+      "silence_ms": 637,
+      "first_audio_ms": 637,
+      "effective_ms": 637,
       "dead_air": false,
       "required_slot": "timeline",
       "slot_asked": [
@@ -348,21 +349,21 @@
           "text": "Five years on the compressor and two years on parts and labour. It is in stock now, and delivery slots are usually within three working days.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 600,
-          "end_ms": 8400
+          "start_ms": 602,
+          "end_ms": 8402
         },
         {
           "kind": "question",
           "text": "Would you like me to arrange that replacement today?",
           "slot": "consent",
           "slot_source": "catalog",
-          "start_ms": 8583,
-          "end_ms": 11283
+          "start_ms": 8585,
+          "end_ms": 11285
         }
       ],
-      "silence_ms": 600,
-      "first_audio_ms": 600,
-      "effective_ms": 600,
+      "silence_ms": 602,
+      "first_audio_ms": 602,
+      "effective_ms": 602,
       "dead_air": false,
       "required_slot": "consent",
       "slot_asked": [
@@ -412,21 +413,21 @@
           "text": "Let me read that back to you.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 513,
-          "end_ms": 2613
+          "start_ms": 516,
+          "end_ms": 2616
         },
         {
           "kind": "answer",
           "text": "To confirm: AC-7892, 12,000 BTU, remote included, installation inside 3 metres, 5-year compressor warranty, delivery within 3 working days.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 2856,
-          "end_ms": 8556
+          "start_ms": 2858,
+          "end_ms": 8558
         }
       ],
-      "silence_ms": 513,
-      "first_audio_ms": 513,
-      "effective_ms": 513,
+      "silence_ms": 516,
+      "first_audio_ms": 516,
+      "effective_ms": 516,
       "dead_air": false,
       "required_slot": "recap",
       "slot_asked": [],
@@ -450,13 +451,13 @@
     "intent_accuracy": 1.0,
     "slot_rate": 1.0,
     "answer_rate": 1.0,
-    "first_audio_p50_ms": 600,
-    "first_audio_p95_ms": 670,
-    "effective_p50_ms": 635,
-    "effective_p95_ms": 1599,
+    "first_audio_p50_ms": 602,
+    "first_audio_p95_ms": 672,
+    "effective_p50_ms": 637,
+    "effective_p95_ms": 1601,
     "dead_air_rounds": 0,
-    "max_silence_ms": 670,
-    "total_silence_ms": 3573,
+    "max_silence_ms": 672,
+    "total_silence_ms": 3586,
     "recap_ok": true,
     "flow_complete": true,
     "na": [],

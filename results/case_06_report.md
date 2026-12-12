@@ -2,18 +2,18 @@
 
 - 案例：`case_06`（Complaint / Angry）
 - 来电人：王先生｜订单：800123｜产品：WASHER-9000
-- 生成时间：2026-12-12 12:36:42
+- 生成时间：2026-12-12 18:59:10
 - 门禁结论：v1 **未通过** → v2 **通过**
 
 ## 一、指标对比
 
 | 指标 | v1 基线 | v2 调优后 |
 | --- | --- | --- |
-| 起始应答 P50 / P95 | 964ms / 1047ms | 505ms / 527ms |
-| 有效回答 P50 / P95 | 964ms / 1047ms | 520ms / 958ms |
+| 起始应答 P50 / P95 | 964ms / 1047ms | 507ms / 529ms |
+| 有效回答 P50 / P95 | 964ms / 1047ms | 522ms / 960ms |
 | 无反馈等待轮数 | 6 / 6 | 0 / 6 |
-| 累计静默 | 5866ms | 3078ms |
-| 最长静默 | 1047ms | 527ms |
+| 累计静默 | 5866ms | 3090ms |
+| 最长静默 | 1047ms | 529ms |
 | 意图识别准确率 | 100% | 100% |
 | 关键信息追问率 | 0% | 100% |
 | 答复要点覆盖率 | 50% | 100% |
@@ -34,12 +34,12 @@
 
 | 轮次 | 用户说完→首声 | 静默判定 | 有效回答 | 意图识别 | 追问槽位 | 要点覆盖 |
 | --- | --- | --- | --- | --- | --- | --- |
-| R1 | 504ms | ✅ | 952ms | identity_and_need ✅ | ✅ order_id | ✅ |
-| R2 | 517ms | ✅ | 517ms | fact_check ✅ | ✅ symptom_detail | ✅ |
-| R3 | 505ms | ✅ | 505ms | issue_clarify ✅ | ✅ impact | ✅ |
-| R4 | 505ms | ✅ | 958ms | resolution ✅ | ✅ consent | ✅ |
-| R5 | 527ms | ✅ | 527ms | timing_commitment ✅ | ✅ address_confirm | ✅ |
-| R6 | 520ms | ✅ | 520ms | recap_close ✅ | ✅ — | ✅ |
+| R1 | 506ms | ✅ | 954ms | identity_and_need ✅ | ✅ order_id | ✅ |
+| R2 | 519ms | ✅ | 519ms | fact_check ✅ | ✅ symptom_detail | ✅ |
+| R3 | 507ms | ✅ | 507ms | issue_clarify ✅ | ✅ impact | ✅ |
+| R4 | 507ms | ✅ | 960ms | resolution ✅ | ✅ consent | ✅ |
+| R5 | 529ms | ✅ | 529ms | timing_commitment ✅ | ✅ address_confirm | ✅ |
+| R6 | 522ms | ✅ | 522ms | recap_close ✅ | ✅ — | ✅ |
 
 ## 四、失败归因（v1）
 
@@ -73,5 +73,5 @@
 
 - v1：未通过，未通过项：关键信息追问率 ≥ 0.95、答复要点覆盖 ≥ 0.9、P95 起始应答 ≤ 700ms、无反馈等待轮数 = 0、收尾复述完整
 - v2：通过，未通过项：无
-- 静默卸载：累计 5866ms → 3078ms（减少 2788ms）
-- 有效回答代价：P50 964ms → 520ms（-444ms）
+- 静默卸载：累计 5866ms → 3090ms（减少 2776ms）
+- 有效回答代价：P50 964ms → 522ms（-442ms）

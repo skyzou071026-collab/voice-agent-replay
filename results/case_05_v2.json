@@ -36,7 +36,8 @@
     "PRECISE_SLA",
     "ASK_CONSENT",
     "CONFIRM_ADDRESS",
-    "ASK_RIGHT_SLOT"
+    "ASK_RIGHT_SLOT",
+    "NO_REPEAT_ASK"
   ],
   "streaming": true,
   "profile": {
@@ -86,29 +87,29 @@
           "text": "Sorry, that sounds alarming.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 532,
-          "end_ms": 1732
+          "start_ms": 534,
+          "end_ms": 1734
         },
         {
           "kind": "answer",
           "text": "I have order 765432 for the WASHER-DRYER-COMBO, still inside the two-year warranty.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 1935,
-          "end_ms": 5535
+          "start_ms": 1937,
+          "end_ms": 5537
         },
         {
           "kind": "question",
           "text": "Can you describe exactly where the damage is and how it looks?",
           "slot": "symptom_detail",
           "slot_source": "catalog",
-          "start_ms": 5730,
-          "end_ms": 9330
+          "start_ms": 5733,
+          "end_ms": 9333
         }
       ],
-      "silence_ms": 532,
-      "first_audio_ms": 532,
-      "effective_ms": 1935,
+      "silence_ms": 534,
+      "first_audio_ms": 534,
+      "effective_ms": 1937,
       "dead_air": false,
       "required_slot": "symptom_detail",
       "slot_asked": [
@@ -159,21 +160,21 @@
           "text": "Please stop using the spin cycle until the technician has seen it, because violent shaking can damage the drum bearing. Three causes cover most cases: shipping bolts still in place, an unlevel floor, or a worn shock absorber.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 685,
-          "end_ms": 12085
+          "start_ms": 687,
+          "end_ms": 12087
         },
         {
           "kind": "question",
           "text": "Is the unit completely unusable right now, and since when?",
           "slot": "impact",
           "slot_source": "catalog",
-          "start_ms": 12274,
-          "end_ms": 15274
+          "start_ms": 12276,
+          "end_ms": 15276
         }
       ],
-      "silence_ms": 685,
-      "first_audio_ms": 685,
-      "effective_ms": 685,
+      "silence_ms": 687,
+      "first_audio_ms": 687,
+      "effective_ms": 687,
       "dead_air": false,
       "required_slot": "impact",
       "slot_asked": [
@@ -222,21 +223,21 @@
           "text": "With bolts out and a level floor, the shock absorbers are the likely fault and they are a covered part. I can book an engineer visit rather than ask you to move the machine.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 653,
-          "end_ms": 10853
+          "start_ms": 656,
+          "end_ms": 10856
         },
         {
           "kind": "question",
           "text": "Would you like me to arrange that replacement today?",
           "slot": "consent",
           "slot_source": "catalog",
-          "start_ms": 11037,
-          "end_ms": 13737
+          "start_ms": 11039,
+          "end_ms": 13739
         }
       ],
-      "silence_ms": 653,
-      "first_audio_ms": 653,
-      "effective_ms": 653,
+      "silence_ms": 656,
+      "first_audio_ms": 656,
+      "effective_ms": 656,
       "dead_air": false,
       "required_slot": "consent",
       "slot_asked": [
@@ -285,21 +286,21 @@
           "text": "The first available slot is the day after tomorrow, between 9am and 1pm. The engineer carries the shock absorber kit on the van, so most visits are fixed on the first trip.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 639,
-          "end_ms": 10239
+          "start_ms": 642,
+          "end_ms": 10242
         },
         {
           "kind": "question",
           "text": "Can you confirm the delivery address and a reachable phone number?",
           "slot": "address_confirm",
           "slot_source": "catalog",
-          "start_ms": 10434,
-          "end_ms": 13734
+          "start_ms": 10436,
+          "end_ms": 13736
         }
       ],
-      "silence_ms": 639,
-      "first_audio_ms": 639,
-      "effective_ms": 639,
+      "silence_ms": 642,
+      "first_audio_ms": 642,
+      "effective_ms": 642,
       "dead_air": false,
       "required_slot": "address_confirm",
       "slot_asked": [
@@ -348,21 +349,21 @@
           "text": "The visit and parts are free under warranty; there is no call-out charge. If the part is missing, we rebook within 48 hours and you keep the same case number.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 621,
-          "end_ms": 9621
+          "start_ms": 623,
+          "end_ms": 9623
         },
         {
           "kind": "question",
           "text": "Do you remember the purchase date, roughly?",
           "slot": "purchase_date",
           "slot_source": "catalog",
-          "start_ms": 9796,
-          "end_ms": 11896
+          "start_ms": 9798,
+          "end_ms": 11898
         }
       ],
-      "silence_ms": 621,
-      "first_audio_ms": 621,
-      "effective_ms": 621,
+      "silence_ms": 623,
+      "first_audio_ms": 623,
+      "effective_ms": 623,
       "dead_air": false,
       "required_slot": "purchase_date",
       "slot_asked": [
@@ -412,21 +413,21 @@
           "text": "Let me read that back to you.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 538,
-          "end_ms": 2638
+          "start_ms": 541,
+          "end_ms": 2641
         },
         {
           "kind": "answer",
           "text": "To confirm: Order 765432, WASHER-DRYER-COMBO, engineer visit day after tomorrow 9am-1pm, parts and labour free, ticket TC-5120.",
           "slot": null,
           "slot_source": null,
-          "start_ms": 2871,
-          "end_ms": 7971
+          "start_ms": 2873,
+          "end_ms": 7973
         }
       ],
-      "silence_ms": 538,
-      "first_audio_ms": 538,
-      "effective_ms": 538,
+      "silence_ms": 541,
+      "first_audio_ms": 541,
+      "effective_ms": 541,
       "dead_air": false,
       "required_slot": "recap",
       "slot_asked": [],
@@ -450,13 +451,13 @@
     "intent_accuracy": 1.0,
     "slot_rate": 1.0,
     "answer_rate": 1.0,
-    "first_audio_p50_ms": 621,
-    "first_audio_p95_ms": 685,
-    "effective_p50_ms": 639,
-    "effective_p95_ms": 1935,
+    "first_audio_p50_ms": 623,
+    "first_audio_p95_ms": 687,
+    "effective_p50_ms": 642,
+    "effective_p95_ms": 1937,
     "dead_air_rounds": 0,
-    "max_silence_ms": 685,
-    "total_silence_ms": 3668,
+    "max_silence_ms": 687,
+    "total_silence_ms": 3683,
     "recap_ok": true,
     "flow_complete": true,
     "na": [],

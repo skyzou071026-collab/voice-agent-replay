@@ -2,18 +2,18 @@
 
 - 案例：`case_05`（Complaint / Angry）
 - 来电人：Angela Ramirez｜订单：765432｜产品：WASHER-DRYER-COMBO
-- 生成时间：2026-12-12 12:36:42
+- 生成时间：2026-12-12 18:59:10
 - 门禁结论：v1 **未通过** → v2 **通过**
 
 ## 一、指标对比
 
 | 指标 | v1 基线 | v2 调优后 |
 | --- | --- | --- |
-| 起始应答 P50 / P95 | 1631ms / 1866ms | 621ms / 685ms |
-| 有效回答 P50 / P95 | 1631ms / 1866ms | 639ms / 1935ms |
+| 起始应答 P50 / P95 | 1631ms / 1866ms | 623ms / 687ms |
+| 有效回答 P50 / P95 | 1631ms / 1866ms | 642ms / 1937ms |
 | 无反馈等待轮数 | 6 / 6 | 0 / 6 |
-| 累计静默 | 10048ms | 3668ms |
-| 最长静默 | 1866ms | 685ms |
+| 累计静默 | 10048ms | 3683ms |
+| 最长静默 | 1866ms | 687ms |
 | 意图识别准确率 | 100% | 100% |
 | 关键信息追问率 | 0% | 100% |
 | 答复要点覆盖率 | 33% | 100% |
@@ -34,12 +34,12 @@
 
 | 轮次 | 用户说完→首声 | 静默判定 | 有效回答 | 意图识别 | 追问槽位 | 要点覆盖 |
 | --- | --- | --- | --- | --- | --- | --- |
-| R1 | 532ms | ✅ | 1935ms | identity_and_need ✅ | ✅ symptom_detail | ✅ |
-| R2 | 685ms | ✅ | 685ms | issue_clarify ✅ | ✅ impact | ✅ |
-| R3 | 653ms | ✅ | 653ms | resolution ✅ | ✅ consent | ✅ |
-| R4 | 639ms | ✅ | 639ms | timing_commitment ✅ | ✅ address_confirm | ✅ |
-| R5 | 621ms | ✅ | 621ms | timing_commitment ✅ | ✅ purchase_date | ✅ |
-| R6 | 538ms | ✅ | 538ms | recap_close ✅ | ✅ — | ✅ |
+| R1 | 534ms | ✅ | 1937ms | identity_and_need ✅ | ✅ symptom_detail | ✅ |
+| R2 | 687ms | ✅ | 687ms | issue_clarify ✅ | ✅ impact | ✅ |
+| R3 | 656ms | ✅ | 656ms | resolution ✅ | ✅ consent | ✅ |
+| R4 | 642ms | ✅ | 642ms | timing_commitment ✅ | ✅ address_confirm | ✅ |
+| R5 | 623ms | ✅ | 623ms | timing_commitment ✅ | ✅ purchase_date | ✅ |
+| R6 | 541ms | ✅ | 541ms | recap_close ✅ | ✅ — | ✅ |
 
 ## 四、失败归因（v1）
 
@@ -74,5 +74,5 @@
 
 - v1：未通过，未通过项：关键信息追问率 ≥ 0.95、答复要点覆盖 ≥ 0.9、P95 起始应答 ≤ 700ms、无反馈等待轮数 = 0、收尾复述完整
 - v2：通过，未通过项：无
-- 静默卸载：累计 10048ms → 3668ms（减少 6380ms）
-- 有效回答代价：P50 1631ms → 639ms（-992ms）
+- 静默卸载：累计 10048ms → 3683ms（减少 6365ms）
+- 有效回答代价：P50 1631ms → 642ms（-989ms）

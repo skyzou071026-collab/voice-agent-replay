@@ -2,18 +2,18 @@
 
 - 案例：`case_01`（Complaint / Angry）
 - 来电人：John Davis｜订单：123456｜产品：FR-4401
-- 生成时间：2026-12-12 12:36:42
+- 生成时间：2026-12-12 18:59:10
 - 门禁结论：v1 **未通过** → v2 **通过**
 
 ## 一、指标对比
 
 | 指标 | v1 基线 | v2 调优后 |
 | --- | --- | --- |
-| 起始应答 P50 / P95 | 1515ms / 2076ms | 516ms / 645ms |
-| 有效回答 P50 / P95 | 1515ms / 2076ms | 645ms / 2019ms |
+| 起始应答 P50 / P95 | 1515ms / 2076ms | 518ms / 647ms |
+| 有效回答 P50 / P95 | 1515ms / 2076ms | 647ms / 2021ms |
 | 无反馈等待轮数 | 6 / 6 | 0 / 6 |
-| 累计静默 | 9857ms | 3314ms |
-| 最长静默 | 2076ms | 645ms |
+| 累计静默 | 9857ms | 3330ms |
+| 最长静默 | 2076ms | 647ms |
 | 意图识别准确率 | 100% | 100% |
 | 关键信息追问率 | 0% | 100% |
 | 答复要点覆盖率 | 50% | 100% |
@@ -34,12 +34,12 @@
 
 | 轮次 | 用户说完→首声 | 静默判定 | 有效回答 | 意图识别 | 追问槽位 | 要点覆盖 |
 | --- | --- | --- | --- | --- | --- | --- |
-| R1 | 516ms | ✅ | 1899ms | identity_and_need ✅ | ✅ order_id | ✅ |
-| R2 | 645ms | ✅ | 645ms | fact_check ✅ | ✅ symptom_detail | ✅ |
-| R3 | 525ms | ✅ | 2019ms | issue_clarify ✅ | ✅ impact | ✅ |
-| R4 | 510ms | ✅ | 1650ms | resolution ✅ | ✅ consent | ✅ |
-| R5 | 624ms | ✅ | 624ms | timing_commitment ✅ | ✅ address_confirm | ✅ |
-| R6 | 494ms | ✅ | 494ms | recap_close ✅ | ✅ — | ✅ |
+| R1 | 518ms | ✅ | 1901ms | identity_and_need ✅ | ✅ order_id | ✅ |
+| R2 | 647ms | ✅ | 647ms | fact_check ✅ | ✅ symptom_detail | ✅ |
+| R3 | 528ms | ✅ | 2021ms | issue_clarify ✅ | ✅ impact | ✅ |
+| R4 | 513ms | ✅ | 1653ms | resolution ✅ | ✅ consent | ✅ |
+| R5 | 627ms | ✅ | 627ms | timing_commitment ✅ | ✅ address_confirm | ✅ |
+| R6 | 497ms | ✅ | 497ms | recap_close ✅ | ✅ — | ✅ |
 
 ## 四、失败归因（v1）
 
@@ -73,5 +73,5 @@
 
 - v1：未通过，未通过项：关键信息追问率 ≥ 0.95、答复要点覆盖 ≥ 0.9、P95 起始应答 ≤ 700ms、无反馈等待轮数 = 0、收尾复述完整
 - v2：通过，未通过项：无
-- 静默卸载：累计 9857ms → 3314ms（减少 6543ms）
-- 有效回答代价：P50 1515ms → 645ms（-870ms）
+- 静默卸载：累计 9857ms → 3330ms（减少 6527ms）
+- 有效回答代价：P50 1515ms → 647ms（-868ms）
